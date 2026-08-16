@@ -45,35 +45,10 @@
 }
 
 .brandMark {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  width: 26px;
-  height: 23px;
-}
-
-.brandMark::before,
-.brandMark span {
-  display: block;
-  width: 7px;
-  background: currentColor;
-  content: "";
-}
-
-.brandMark::before {
-  height: 15px;
-  transform: skewY(-16deg);
-}
-
-.brandMark span:first-child {
-  height: 22px;
-  transform: skewY(-16deg);
-}
-
-.brandMark span:last-child {
-  height: 11px;
-  opacity: 0.58;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--ink) 34%, transparent));
 }
 
 .brandName {

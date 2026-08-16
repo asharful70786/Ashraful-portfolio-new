@@ -1,3 +1,5 @@
+import Image from "next/image";
+import brandMark from "@/public/brand-mark.png";
 import styles from "./hero-section.module.css";
 
 /**
@@ -9,10 +11,7 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <a className={styles.brand} href="#top" aria-label="Ashraful Momin home">
-        <span className={styles.brandMark} aria-hidden="true">
-          <span />
-          <span />
-        </span>
+        <Image className={styles.brandMark} src={brandMark} alt="" sizes="32px" />
         <span className={styles.brandName}>AM</span>
       </a>
 
