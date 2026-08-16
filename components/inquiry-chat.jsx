@@ -83,10 +83,7 @@ export function InquiryChat() {
     const nextDraft = event.target.value;
 
     setDraft(nextDraft);
-
-    if (nextDraft.length > 0) {
-      setHasStarted(true);
-    }
+    setHasStarted(nextDraft.length > 0 || messages.length > 0);
   };
 
   return (
