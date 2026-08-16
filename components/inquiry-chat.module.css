@@ -229,7 +229,7 @@
   .chat {
     flex: none;
     min-height: 0;
-    margin: 10px 12px 12px;
+    margin: 0 12px;
   }
 
   .chatLead,
@@ -239,9 +239,24 @@
 
   .composer {
     margin-top: 0;
-    border-color: color-mix(in srgb, var(--white) 14%, transparent);
-    background: transparent;
+    padding: 10px 10px 10px 14px;
+    border-color: color-mix(in srgb, var(--white) 22%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--ink) 42%, transparent);
     backdrop-filter: none;
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+
+  .composer textarea {
+    min-height: 44px;
+    font-size: 0.82rem;
+  }
+
+  .composer button {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
   }
 
   .chat[data-chat-active="true"] {

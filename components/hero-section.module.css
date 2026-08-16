@@ -386,7 +386,7 @@
   .portraitPanel {
     grid-row: auto;
     grid-column: auto;
-    min-height: 70svh;
+    min-height: 100svh;
   }
 
   .portrait {
@@ -395,7 +395,7 @@
 
   .heroCopy {
     right: 20px;
-    bottom: 32px;
+    bottom: 116px;
     left: 20px;
   }
 
@@ -419,6 +419,9 @@
   }
 
   .chatPanel {
+    position: absolute;
+    inset: auto 0 14px;
+    z-index: 6;
     grid-row: auto;
     grid-column: auto;
     min-height: auto;
