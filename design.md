@@ -121,7 +121,7 @@ Use the existing project tokens and CSS variables already defined in the app. Ke
 
 ### Header
 
-- Use the brand mark already in `public/`.
+- Use `public/logo/BLUELOGO.png` as the navbar logo without a separate text monogram.
 - Keep navigation minimal: About, Services, Work, and Pricing on desktop; hide it at narrower breakpoints.
 - Keep the header divider thin and white.
 - Avoid heavy borders or bright white lines.
