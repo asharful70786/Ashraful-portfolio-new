@@ -1,0 +1,260 @@
+.statsSection {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(340px, 1.1fr) minmax(0, 1.65fr);
+  min-height: 314px;
+  margin: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--white) 24%, transparent);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%),
+    linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
+  color: var(--white);
+  box-shadow: none;
+  isolation: isolate;
+}
+
+.statsSection::before {
+  position: absolute;
+  top: -210px;
+  right: -88px;
+  z-index: -1;
+  width: 520px;
+  height: 360px;
+  border: 1px solid color-mix(in srgb, var(--gold) 15%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.statsSection::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--white) 5%, transparent), transparent 40%),
+    linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--primary-dark) 22%, transparent));
+  content: "";
+  pointer-events: none;
+}
+
+.introduction {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(34px, 4vw, 60px);
+}
+
+.eyebrow,
+.introductionCopy,
+.metricValue,
+.metricLabel {
+  margin: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: color-mix(in srgb, var(--white) 72%, transparent);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 18px;
+  height: 1px;
+  background: var(--gold-light);
+  content: "";
+}
+
+.introduction h2 {
+  max-width: 520px;
+  margin: 0 0 22px;
+  font-size: clamp(2.6rem, 4.2vw, 4.7rem);
+  font-weight: 360;
+  line-height: 0.9;
+  letter-spacing: -0.072em;
+}
+
+.introduction h2 span {
+  display: block;
+  color: color-mix(in srgb, var(--white) 52%, transparent);
+}
+
+.introductionCopy {
+  max-width: 470px;
+  color: color-mix(in srgb, var(--white) 74%, transparent);
+  font-size: clamp(0.86rem, 1vw, 1rem);
+  line-height: 1.62;
+}
+
+.metrics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 32px clamp(20px, 2.6vw, 40px);
+  text-align: center;
+}
+
+.metric + .metric {
+  border-left: 1px solid color-mix(in srgb, var(--white) 14%, transparent);
+}
+
+.icon {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 22px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--white) 25%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--white) 6%, transparent);
+  color: var(--white);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--primary-dark) 24%, transparent);
+  transition: border-color 220ms ease, color 220ms ease, transform 220ms ease, background 220ms ease;
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.55;
+}
+
+.metricValue {
+  font-size: clamp(2.2rem, 3vw, 3.4rem);
+  font-weight: 420;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.accent {
+  width: 32px;
+  height: 2px;
+  margin: 16px 0 14px;
+  background: var(--gold-light);
+  transition: width 220ms ease;
+}
+
+.metricLabel {
+  color: color-mix(in srgb, var(--white) 76%, transparent);
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.metric:hover .icon {
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+  background: color-mix(in srgb, var(--gold) 9%, transparent);
+  transform: translateY(-3px);
+}
+
+.metric:hover .accent {
+  width: 46px;
+}
+
+@media (min-width: 1810px) {
+  .statsSection {
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 1040px) {
+  .statsSection {
+    grid-template-columns: 1fr;
+    margin-right: 12px;
+    margin-left: 12px;
+  }
+
+  .introduction {
+    padding-bottom: 28px;
+    border-bottom: 1px solid color-mix(in srgb, var(--white) 14%, transparent);
+  }
+
+  .metrics {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 680px) {
+  .statsSection {
+    min-height: auto;
+    margin: 12px 12px 46px;
+    border-radius: 14px;
+  }
+
+  .introduction {
+    padding: 30px 22px 22px;
+  }
+
+  .introduction h2 {
+    max-width: 360px;
+    font-size: clamp(2.35rem, 11vw, 3.7rem);
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .metric {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 18px;
+    min-height: 126px;
+    padding: 22px;
+    text-align: left;
+  }
+
+  .metric + .metric {
+    border-top: 1px solid color-mix(in srgb, var(--white) 14%, transparent);
+    border-left: 0;
+  }
+
+  .icon {
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+
+  .metricValue {
+    align-self: end;
+  }
+
+  .accent {
+    display: none;
+  }
+
+  .metricLabel {
+    align-self: start;
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .accent {
+    transition: none;
+  }
+}
