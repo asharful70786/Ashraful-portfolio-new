@@ -21,7 +21,6 @@ function ArrowIcon() {
 export function InquiryChat() {
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState([]);
-  const composerRef = useRef(null);
   const nextIdRef = useRef(1);
   const timersRef = useRef([]);
 
@@ -90,15 +89,6 @@ export function InquiryChat() {
           <h2 id="inquiry-title">Tell me what you need</h2>
           <p>Paste a brief or ask anything about your website.</p>
         </div>
-        <button
-          className={styles.openChatButton}
-          type="button"
-          onClick={() => composerRef.current?.focus()}
-          aria-label="Focus the project inquiry field"
-        >
-          <span>Ask</span>
-          <ArrowIcon />
-        </button>
       </div>
 
       <div className={styles.conversation} aria-live="polite">
@@ -122,7 +112,6 @@ export function InquiryChat() {
         <textarea
           id="project-inquiry"
           name="project-inquiry"
-          ref={composerRef}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Describe your project..."

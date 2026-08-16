@@ -61,8 +61,7 @@
   gap: clamp(18px, 2.4vw, 42px);
 }
 
-.primaryNav a,
-.insightLink {
+.primaryNav a {
   position: relative;
   color: color-mix(in srgb, var(--white) 76%, transparent);
   font-size: 0.72rem;
@@ -70,8 +69,7 @@
   transition: color 180ms ease;
 }
 
-.primaryNav a::after,
-.insightLink::after {
+.primaryNav a::after {
   position: absolute;
   right: 0;
   bottom: -7px;
@@ -85,16 +83,12 @@
 }
 
 .primaryNav a:hover,
-.primaryNav a:focus-visible,
-.insightLink:hover,
-.insightLink:focus-visible {
+.primaryNav a:focus-visible {
   color: var(--white);
 }
 
 .primaryNav a:hover::after,
-.primaryNav a:focus-visible::after,
-.insightLink:hover::after,
-.insightLink:focus-visible::after {
+.primaryNav a:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -348,8 +342,7 @@
     grid-template-columns: 1fr auto;
   }
 
-  .primaryNav,
-  .insightLink {
+  .primaryNav {
     display: none;
   }
 
@@ -397,7 +390,7 @@
   }
 
   .portrait {
-    object-position: center 44%;
+    object-position: 18% center;
   }
 
   .heroCopy {

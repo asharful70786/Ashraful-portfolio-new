@@ -11,14 +11,10 @@
 }
 
 .chatLead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(92px, 7.2vw, 126px);
-  gap: 10px;
   min-height: 148px;
 }
 
-.chatPrompt,
-.openChatButton {
+.chatPrompt {
   border: 1px solid color-mix(in srgb, var(--white) 8%, transparent);
   border-radius: 7px;
   background: color-mix(in srgb, var(--ink) 32%, transparent);
@@ -61,39 +57,6 @@
   color: color-mix(in srgb, var(--white) 58%, transparent);
   font-size: 0.65rem;
   line-height: 1.5;
-}
-
-.openChatButton {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 17px;
-  color: var(--white);
-  cursor: pointer;
-  transition: background 180ms ease, border-color 180ms ease;
-}
-
-.openChatButton:hover,
-.openChatButton:focus-visible {
-  border-color: color-mix(in srgb, var(--white) 25%, transparent);
-  background: color-mix(in srgb, var(--white) 13%, transparent);
-}
-
-.openChatButton span {
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.openChatButton svg {
-  align-self: flex-end;
-  width: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.2;
 }
 
 .conversation {
@@ -234,7 +197,6 @@
   border: 0;
 }
 
-.openChatButton:focus-visible,
 .composer button:focus-visible,
 .composer textarea:focus-visible {
   outline: 2px solid var(--white);
@@ -267,10 +229,6 @@
   .chat {
     min-height: 465px;
     margin: 42px 20px 72px;
-  }
-
-  .chatLead {
-    grid-template-columns: minmax(0, 1fr) 104px;
   }
 
   .conversation {

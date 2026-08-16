@@ -23,9 +23,6 @@ export function SiteHeader() {
       </nav>
 
       <div className={styles.headerEnd}>
-        <a className={styles.insightLink} href="#insights">
-          Notes &amp; insights
-        </a>
         <a className={styles.contactButton} href="#contact">
           Start a project
           <span aria-hidden="true">↗</span>
