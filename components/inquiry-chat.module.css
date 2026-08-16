@@ -10,6 +10,10 @@
   animation: reveal-up 850ms 420ms both;
 }
 
+.closeButton {
+  display: none;
+}
+
 .chatLead {
   min-height: 148px;
 }
@@ -26,13 +30,7 @@
 }
 
 .chatLabel {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 21px;
-  color: color-mix(in srgb, var(--white) 72%, transparent);
-  font-size: 0.62rem;
-  letter-spacing: 0.03em;
+  display: none;
 }
 
 .statusDot {
@@ -262,6 +260,38 @@
   .chat[data-chat-active="true"] {
     min-height: calc(100svh - 40px);
     margin: 20px;
+  }
+
+  .closeButton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid color-mix(in srgb, var(--white) 24%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 48%, transparent);
+    color: var(--white);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 26%, transparent);
+    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+  }
+
+  .closeButton span {
+    margin-top: -1px;
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  .closeButton:hover,
+  .closeButton:focus-visible {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--white) 44%, transparent);
+    background: color-mix(in srgb, var(--ink) 58%, transparent);
   }
 
   .chat[data-chat-active="true"] .chatLead {

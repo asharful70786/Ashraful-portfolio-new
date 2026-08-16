@@ -86,16 +86,30 @@ export function InquiryChat() {
     setHasStarted(nextDraft.length > 0 || messages.length > 0);
   };
 
+  const handleClose = () => {
+    setDraft("");
+    setHasStarted(false);
+  };
+
   return (
     <section
       className={styles.chat}
       data-chat-active={hasStarted}
       aria-label="Project conversation"
     >
+      <button
+        type="button"
+        className={styles.closeButton}
+        onClick={handleClose}
+        aria-label="Close chat"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+
       <div className={styles.chatLead}>
         <div className={styles.chatPrompt}>
           <div className={styles.chatLabel}>
-          <span className={styles.statusDot} aria-hidden="true" />
+            <span className={styles.statusDot} aria-hidden="true" />
             <span>Project assistant</span>
           </div>
           <h2 id="inquiry-title">Tell me what you need</h2>
