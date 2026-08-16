@@ -24,7 +24,7 @@
   width: 100%;
   min-height: 76px;
   padding: 0 28px;
-  border-bottom: 1px solid color-mix(in srgb, var(--white) 13%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 72%, transparent);
   color: var(--white);
   animation: reveal-down 700ms 120ms both;
 }
@@ -153,28 +153,7 @@
 }
 
 .gridLines {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  pointer-events: none;
-}
-
-.gridLines span {
-  border-right: 1px solid color-mix(in srgb, var(--white) 10%, transparent);
-}
-
-.gridLines span:first-child {
-  grid-column: 1;
-}
-
-.gridLines span:nth-child(2) {
-  grid-column: 2;
-}
-
-.gridLines span:last-child {
-  grid-column: 3;
+  display: none;
 }
 
 .heroCopy {
@@ -246,25 +225,7 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border-left: 1px solid color-mix(in srgb, var(--white) 11%, transparent);
   background: transparent;
-}
-
-.chatPanel::before,
-.chatPanel::after {
-  position: absolute;
-  inset-block: 0;
-  width: 1px;
-  background: color-mix(in srgb, var(--white) 8%, transparent);
-  content: "";
-}
-
-.chatPanel::before {
-  left: 33%;
-}
-
-.chatPanel::after {
-  left: 66%;
 }
 
 .panelGlow {
