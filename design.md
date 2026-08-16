@@ -1,156 +1,160 @@
-# design.md — Ashraful Momin Brand System
+# design.md — Ashraful Portfolio Hero System
 
-> Reference this file for all UI decisions on this project. Stack: Next.js (App Router) + Tailwind + Prismic. Plain JavaScript (`.jsx`/`.js` with JSDoc) — no TypeScript. When generating or editing components, use the tokens below instead of hardcoded hex values or arbitrary Tailwind values.
+> Reference this file for hero-section decisions on this project. The current implementation is a cinematic personal portfolio hero with a split-screen feel, a transparent chat surface, and a strong mobile takeover state. Stack: Next.js App Router + plain JavaScript (`.jsx` / `.js`) + CSS modules. Keep the UI minimal, premium, and image-led.
 
 ---
 
 ## 1. Design Source
 
-Palette and shape language are derived from the brand mark: a sharp-edged forest-green leaf/pillar form with thin gold structural lines, paired with a high-contrast serif wordmark on a warm-white field. Treat the system as **luxury / minimal / architectural** — not soft, not playful, not rounded-bubbly.
+The hero is built around a personal brand portrait and a lightweight assistant-style chat prompt. The visual direction is:
+
+- cinematic
+- minimal
+- editorial
+- personal
+- premium but not flashy
+
+The left side carries identity and message. The right side carries the interaction surface. On mobile and tablet, the interaction becomes the primary focus once the user starts typing.
 
 ---
 
-## 2. Tailwind Config — Color Tokens
+## 2. Core Hero Structure
 
-Add these to `tailwind.config.js` under `theme.extend.colors`. Agents should always reference `primary` / `gold` / `ink` tokens, never raw hex.
+### Desktop
 
-```js
-// tailwind.config.js
-module.exports = {
-  theme: {
-    extend: {
-      colors: {
-        primary: {
-          DEFAULT: '#0F2D22',
-          dark: '#0A1F17',
-          light: '#1C4C39',
-        },
-        gold: {
-          DEFAULT: '#C9A227',
-          light: '#E8C766',
-        },
-        ink: {
-          DEFAULT: '#1A1A1A',
-          soft: '#3A3A3A',
-        },
-        surface: {
-          bg: '#FDFDFB',
-          card: '#FFFFFF',
-          border: '#E5E2DA',
-        },
-        state: {
-          success: '#2E7D4F',
-          error: '#B3261E',
-        },
-      },
-      fontFamily: {
-        serif: ['var(--font-display)', 'Georgia', 'serif'],
-        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
-      },
-      borderRadius: {
-        sm: '2px',
-        DEFAULT: '4px',
-        lg: '8px',
-        pill: '999px',
-      },
-    },
-  },
-};
-```
+- Full-width framed hero with a soft off-white outer border and rounded corners.
+- Left side: portrait image, brand title, short descriptive line, and availability cue.
+- Right side: transparent chat panel with a small intro, the chat history, and a composer pinned near the lower area.
+- A thin off-white divider line separates the header from the hero body.
+- The visual treatment stays inside the hero image; no extra solid background blocks should interrupt the composition.
 
-### Fonts via `next/font/google`
-```js
-// app/fonts.js
-import { Playfair_Display, Inter } from 'next/font/google';
+### Tablet and Mobile
 
-export const displayFont = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-display',
-  weight: ['500', '600', '700'],
-});
-
-export const bodyFont = Inter({
-  subsets: ['latin'],
-  variable: '--font-body',
-});
-```
-Apply both variable classes on `<html>` or the root layout `<body>`.
+- The hero collapses into a stacked layout.
+- The portrait remains the main background, with the title and description still visible before interaction.
+- The chat input appears directly after the short description.
+- Once the user types, the full chat interface takes over the screen and the title/description fade away.
+- The chat overlay stays transparent so the portrait remains visible behind it.
+- A close button appears at the top-right of the chat overlay so the user can collapse it without refreshing the page.
 
 ---
 
-## 3. Non-Negotiable Rules for Agents
+## 3. Brand Tokens and Surface Rules
 
-1. **No hardcoded hex.** Use `primary`, `gold`, `ink`, `surface-*` classes only. If a new shade is needed, add it to `tailwind.config.js` first, then use it — don't inline arbitrary values like `bg-[#123456]`.
-2. **Border-radius ceiling: `rounded-lg` (8px).** Never use `rounded-xl`, `rounded-2xl`, or `rounded-full` except for pill badges/tags and avatar circles. The mark is sharp-edged — large rounded corners break brand consistency.
-3. **Gold is structural, not decorative fill.** Use it for: 1px borders, dividers (`border-gold`), underlines, icon strokes, active nav indicators, and a single primary CTA per view. Never use gold as a large background fill (hero sections, cards, full buttons at scale) — it reads cheap at large sizes.
-4. **Heading font = serif, body font = sans.** Every `h1`–`h3` and hero/section title uses `font-serif`. Body copy, form fields, nav links use `font-sans`. Do not mix.
-5. **Letter-spacing on caps/labels.** Any all-caps label, eyebrow text, or nav item gets `tracking-wide` or `tracking-[0.03em]` minimum — this mirrors the wordmark's letterforms.
-6. **Gradient direction = 135deg (top-left → bottom-right), green → near-black.** If a component needs a gradient (hero overlay, button hover, image scrim), always go this direction with primary tones. Don't introduce arbitrary gradient angles or unrelated color stops.
-7. **White space over density.** Default section vertical padding: `py-20` desktop / `py-12` mobile minimum. Don't compress sections to fit more content — this is a low-density, premium-feel brand.
-8. **CSS-only fixes preferred.** Per standing project convention: prefer adjusting Tailwind classes / CSS over restructuring components, unless the structural change is explicitly requested.
+Use the existing project tokens and CSS variables already defined in the app. Keep the hero aligned to these rules:
 
----
+- Primary palette: deep green, warm white, and muted gold accents.
+- Use off-white rather than pure white for thin rules and dividers.
+- Keep gold as an accent, not a large fill.
+- Avoid heavy colored panels behind the chat composer on mobile.
+- Preserve transparency in the chat layer whenever the user is interacting.
 
-## 4. Component Patterns
+### Recommended surface behavior
 
-### Buttons
-```jsx
-// Primary
-<button className="bg-primary text-white border border-primary rounded px-7 py-3 font-sans font-semibold tracking-wide transition-all hover:bg-primary-dark hover:ring-1 hover:ring-gold">
-  Get Started
-</button>
-
-// Secondary (outline)
-<button className="bg-transparent text-primary border border-primary rounded px-7 py-3 font-sans font-semibold transition-colors hover:border-gold hover:text-gold">
-  Learn More
-</button>
-
-// Gold CTA — use once per view, max
-<button className="bg-gradient-to-br from-gold-light to-gold text-ink rounded px-7 py-3 font-sans font-semibold hover:brightness-105">
-  Book a Call
-</button>
-
-// Ghost / text link
-<a className="text-primary underline decoration-gold underline-offset-4 font-sans">
-  Read more
-</a>
-```
-
-### Section Divider (mirrors the horizontal rules flanking "ASHRAFUL")
-```jsx
-<div className="flex items-center gap-4">
-  <span className="h-px flex-1 bg-gold/60" />
-  <span className="font-serif tracking-widest text-sm uppercase text-primary">Section Label</span>
-  <span className="h-px flex-1 bg-gold/60" />
-</div>
-```
-
-### Card
-```jsx
-<div className="bg-surface-card border border-surface-border rounded-lg p-6 shadow-sm">
-  {/* content */}
-</div>
-```
+- Hero frame: dark, softly bordered, image-led.
+- Header divider: a thin off-white line that reads as a section break, not a hard rule.
+- Chat surface: glassy/transparent, with blur only when needed for readability.
+- Mobile takeover: transparent overlay, not a solid block.
 
 ---
 
-## 5. Quick Reference
+## 4. Hero Content Rules
 
-| Token | Hex | Tailwind class |
-|---|---|---|
-| Primary | `#0F2D22` | `bg-primary` / `text-primary` |
-| Primary Dark | `#0A1F17` | `bg-primary-dark` |
-| Gold | `#C9A227` | `bg-gold` / `border-gold` |
-| Gold Light | `#E8C766` | `from-gold-light` |
-| Ink | `#1A1A1A` | `text-ink` |
-| Warm White (bg) | `#FDFDFB` | `bg-surface-bg` |
-| Card / Surface | `#FFFFFF` | `bg-surface-card` |
-| Border | `#E5E2DA` | `border-surface-border` |
+### Left side
+
+- One large H1 only.
+- One short supporting line only.
+- One availability cue, small and understated.
+- Keep copy concise and direct.
+
+### Right side
+
+- Treat the chat as a UI interaction, not a real model.
+- The initial state should read like an assistant prompt.
+- When the user types, show a simple system reply such as: “This feature will be enabled soon.”
+- Keep the chat log visually clean and minimal.
+
+### Messaging tone
+
+- Friendly
+- Direct
+- Short
+- No filler
 
 ---
 
-## 6. Open Items
+## 5. Responsive Behavior
 
-- [ ] Confirm whether this is the **personal brand site palette** or a **reusable pattern** for other clients.
-- [ ] Confirm if a dark-hero variant (primary-dark background) is needed for the homepage hero.
-- [ ] Drop this file into `docs/design.md` and reference it from `AGENTS.md` per the existing project convention.
+### Desktop
+
+- Split layout should feel balanced, with the portrait taking most of the visual weight.
+- The chat panel should feel embedded into the same scene rather than detached.
+- Horizontal and vertical separators should remain subtle.
+
+### Tablet
+
+- The layout may compress, but the hero should still feel like one unified section.
+- The chat composer must remain reachable without awkward spacing or duplicate sections.
+
+### Mobile
+
+- Avoid making the page feel like two separate blocks.
+- The chat input belongs immediately after the description.
+- Once typing starts, collapse the marketing copy and let the chat interface take over.
+- Do not add extra background panels or decorative blocks behind the input.
+- The portrait must remain visible behind the interaction layer.
+
+---
+
+## 6. Component Behavior Notes
+
+### Header
+
+- Use the brand mark already in `public/`.
+- Keep navigation minimal.
+- Keep the header divider thin and off-white.
+- Avoid heavy borders or bright white lines.
+
+### Hero image
+
+- Use the existing portrait image as the hero’s visual anchor.
+- The image should remain visible on all breakpoints.
+- Do not obscure the subject with opaque overlays unless required for readability.
+
+### Chat interaction
+
+- Default state: short prompt plus composer.
+- Active state: messages appear above the composer.
+- Mobile active state: full chat takeover with a close button.
+- The close button should reset the chat experience without a full page refresh.
+
+---
+
+## 7. Interaction Principles
+
+1. Keep the interface calm and premium.
+2. Prefer transparency over heavy panels.
+3. Make the hero feel like one scene, not two unrelated sections.
+4. Animate lightly and only where it improves clarity.
+5. Preserve the portrait and brand presence on every breakpoint.
+6. The interaction should feel immediate, but still clearly “coming soon.”
+
+---
+
+## 8. Implementation Guardrails
+
+- Do not add unnecessary colors, gradients, or decorative shapes.
+- Do not introduce additional callouts that compete with the hero headline.
+- Do not turn the chat area into a full product mockup.
+- Do not reintroduce duplicated labels or extra “assistant” branding.
+- Do not hide the portrait behind an opaque mobile background.
+- Keep the divider and frame details subtle and refined.
+
+---
+
+## 9. Open Questions
+
+- [ ] Should the mobile chat takeover also dim the hero image slightly, or keep it fully visible?
+- [ ] Should the hero copy stay fixed in place while the chat expands, or fully fade out immediately?
+- [ ] Do we want to document exact spacing tokens for the hero once the final polish is locked?
+
