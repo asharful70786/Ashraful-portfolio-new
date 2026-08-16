@@ -41,10 +41,7 @@ export function ProofStrip() {
       aria-labelledby="proof-title"
     >
       <div className={styles.introduction}>
-        <div className={styles.eyebrow}>
-          <span aria-hidden="true" />
-          <p>Proof in practice</p>
-        </div>
+      
 
         <h2 id="proof-title">Built on Trust, Scale, and Repeat Client Confidence</h2>
 

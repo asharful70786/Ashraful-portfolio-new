@@ -149,7 +149,7 @@
   width: 44px;
   height: 1px;
   margin: 14px 0 12px;
-  background: color-mix(in srgb, var(--gold) 62%, transparent);
+  background: color-mix(in srgb, var(--primary) 72%, transparent);
   transition: width 220ms ease, background 220ms ease;
 }
 
@@ -188,7 +188,7 @@
 .metricCard:hover .metricDivider,
 .metricCard:focus-within .metricDivider {
   width: 58px;
-  background: color-mix(in srgb, var(--gold) 82%, transparent);
+  background: color-mix(in srgb, var(--primary) 90%, transparent);
 }
 
 .metricCard:hover .metricValue,
