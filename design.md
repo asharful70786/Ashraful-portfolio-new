@@ -22,16 +22,16 @@ The portrait spans the complete hero frame. Brand copy sits over the lower-left 
 
 ### Desktop
 
-- Near-full-viewport hero inset `12px` from the page, with a subtle border, `14px` corner radius, and soft shadow.
+- Near-full-viewport hero inset `12px` from the page, with a subtle border and `14px` corner radius on a plain-white page.
 - The portrait fills the entire frame and remains the dominant visual layer.
 - Lower-left content includes the availability cue, oversized “ashraful” title, “digital studio” label, and one short supporting sentence.
 - The transparent right column contains the inquiry prompt, conversation history, composer, and desktop scroll cue.
-- The absolute header overlays the image and uses a thin warm-white bottom divider.
+- The absolute header overlays the image and uses a thin white bottom divider.
 - Dark image treatments improve text contrast without creating separate opaque content panels.
 
 ### Tablet and Mobile
 
-- The outer hero margin, border, radius, and shadow treatment are removed so the portrait reaches the viewport edges.
+- The outer hero margin, border, and radius are removed so the portrait reaches the viewport edges.
 - The portrait remains the full-screen background, with the title and description visible before interaction.
 - The navigation links and desktop scroll cue are hidden; the brand mark and contact CTA remain.
 - The chat composer sits near the bottom of the portrait.
@@ -45,8 +45,8 @@ The portrait spans the complete hero frame. Brand copy sits over the lower-left 
 
 Use the existing project tokens and CSS variables already defined in the app. Keep the hero aligned to these rules:
 
-- Primary palette: deep green, warm white, and muted gold accents.
-- Use off-white rather than pure white for thin rules and dividers.
+- Primary palette: deep green, plain white, and muted gold accents.
+- Use plain white for thin rules, borders, and dividers.
 - Keep gold as an accent, not a large fill.
 - Avoid heavy colored panels behind the chat composer on mobile.
 - Preserve transparency in the chat layer whenever the user is interacting.
@@ -54,7 +54,7 @@ Use the existing project tokens and CSS variables already defined in the app. Ke
 ### Recommended surface behavior
 
 - Hero frame: dark, softly bordered, image-led.
-- Header divider: a thin off-white line that reads as a section break, not a hard rule.
+- Header divider: a thin white line that reads as a section break, not a hard rule.
 - Chat surface: glassy/transparent, with blur only when needed for readability.
 - Mobile takeover: transparent overlay, not a solid block.
 
@@ -123,9 +123,9 @@ Use the existing project tokens and CSS variables already defined in the app. Ke
 
 - Use the brand mark already in `public/`.
 - Keep navigation minimal: About, Services, Work, and Pricing on desktop; hide it at narrower breakpoints.
-- Keep the header divider thin and off-white.
+- Keep the header divider thin and white.
 - Avoid heavy borders or bright white lines.
-- Keep the “Start a project” CTA as a warm-white rounded rectangle with a `5px` radius, dark text, and northeast arrow.
+- Keep the “Start a project” CTA as a plain-white rounded rectangle with a `5px` radius, dark text, and northeast arrow.
 - The CTA is `42px` tall on desktop and `38px` tall at the responsive breakpoint.
 - On hover and keyboard focus, brighten the surface, add a muted-gold border, and lift it by `2px`.
 

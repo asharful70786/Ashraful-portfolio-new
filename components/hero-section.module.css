@@ -8,7 +8,7 @@
   border: 1px solid color-mix(in srgb, var(--white) 24%, transparent);
   border-radius: 14px;
   background: var(--primary-dark);
-  box-shadow: 0 28px 80px color-mix(in srgb, var(--primary-dark) 24%, transparent);
+  box-shadow: none;
   isolation: isolate;
 }
 
@@ -105,7 +105,7 @@
   padding: 0 18px;
   border: 1px solid color-mix(in srgb, var(--white) 56%, transparent);
   border-radius: 5px;
-  background: color-mix(in srgb, var(--white) 88%, transparent);
+  background: var(--white);
   color: var(--primary-dark);
   font-size: 0.72rem;
   font-weight: 560;

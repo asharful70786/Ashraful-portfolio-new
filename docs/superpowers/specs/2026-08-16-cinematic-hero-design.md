@@ -13,7 +13,7 @@ The hero adapts the supplied Sonido reference into Ashraful Momin's personal bra
 - Apply a controlled dark overlay so foreground copy remains readable while the portrait's colorful setting stays visible.
 - Use a desktop split of approximately 68% portrait/content and 32% chat.
 - Keep corners restrained and the overall surface minimal.
-- Use the established forest-green, warm-white, ink, and structural-gold brand palette.
+- Use the established forest-green, plain-white, ink, and structural-gold brand palette.
 
 ## Header
 
