@@ -16,10 +16,20 @@ const proofPoints = [
     label: "client rating",
     detail: "Clear process, considered delivery",
   },
+  {
+    value: "24h",
+    label: "response time",
+    detail: "Fast replies, direct communication",
+  },
+  {
+    value: "100%",
+    label: "custom builds",
+    detail: "No templates, only tailored work",
+  },
 ];
 
 /**
- * Renders the homepage credibility section with an editorial stat grid.
+ * Renders the homepage credibility section with a wide editorial stats grid.
  *
  * @returns {React.ReactNode} The proof strip section.
  */
@@ -36,49 +46,25 @@ export function ProofStrip() {
           <p>Proof in practice</p>
         </div>
 
-        <h2 id="proof-title">
-          Our Experience in Numbers
-        </h2>
+        <h2 id="proof-title">Built on Trust, Scale, and Repeat Client Confidence</h2>
 
         <p className={styles.introductionCopy}>
           A focused studio shaped around practical websites and dependable
-          execution. Every space reflects care, detail, and the kind of
-          polish that feels calm from first glance.
+          execution. Every space reflects care, detail, and the kind of polish
+          that feels calm from first glance.
         </p>
-
-        <span className={styles.introductionRule} aria-hidden="true" />
       </div>
 
-      <div className={styles.metricGrid} aria-label="Key project metrics">
+      <dl className={styles.metrics} aria-label="Key project metrics">
         {proofPoints.map((proofPoint) => (
-          <article className={styles.metricCard} key={proofPoint.label}>
-            <span className={styles.metricOrb} aria-hidden="true" />
-            <p className={styles.metricValue}>{proofPoint.value}</p>
-            <p className={styles.metricLabel}>{proofPoint.label}</p>
-            <p className={styles.metricDetail}>{proofPoint.detail}</p>
-          </article>
+          <div className={styles.metricCard} key={proofPoint.label}>
+            <dt className={styles.metricValue}>{proofPoint.value}</dt>
+            <dd className={styles.metricDivider} aria-hidden="true" />
+            <dd className={styles.metricLabel}>{proofPoint.label}</dd>
+            <dd className={styles.metricDetail}>{proofPoint.detail}</dd>
+          </div>
         ))}
-
-        <article className={`${styles.metricCard} ${styles.decorativeCard}`}>
-          <span className={styles.metricOrb} aria-hidden="true" />
-          <div className={styles.decorativeCopy}>
-            <p className={styles.decorativeLabel}>Launch support</p>
-            <p className={styles.decorativeDetail}>
-              A calm handoff, thoughtful follow-through, and care that extends
-              beyond the first release.
-            </p>
-          </div>
-
-          <div className={styles.decorativeIllustration} aria-hidden="true">
-            <span className={styles.vaseShadow} />
-            <span className={styles.vaseBase} />
-            <span className={styles.vaseBody} />
-            <span className={`${styles.vaseStem} ${styles.stemLeft}`} />
-            <span className={`${styles.vaseStem} ${styles.stemCenter}`} />
-            <span className={`${styles.vaseStem} ${styles.stemRight}`} />
-          </div>
-        </article>
-      </div>
+      </dl>
     </section>
   );
 }

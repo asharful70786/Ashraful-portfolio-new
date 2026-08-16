@@ -1,17 +1,20 @@
 .proofStrip {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
-  min-height: clamp(155px, 14.5vw, 190px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 2.6vw, 34px);
+  min-height: clamp(320px, 29vw, 390px);
   margin: 0 12px 12px;
+  padding: clamp(24px, 2.8vw, 42px);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, #dbcdb8 82%, transparent);
-  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #d9cbb7 76%, transparent);
+  border-radius: 16px;
   background:
-    radial-gradient(circle at 10% 16%, color-mix(in srgb, var(--gold) 8%, transparent) 0, transparent 19%),
-    radial-gradient(circle at 92% 8%, color-mix(in srgb, #d7c3a2 9%, transparent) 0, transparent 16%),
-    linear-gradient(180deg, #fcfaf5 0%, #f6f0e6 100%);
-  color: #171717;
+    radial-gradient(circle at 10% 14%, color-mix(in srgb, var(--gold) 7%, transparent) 0, transparent 18%),
+    radial-gradient(circle at 94% 12%, color-mix(in srgb, #d9cab1 8%, transparent) 0, transparent 16%),
+    linear-gradient(180deg, #fbf8f1 0%, #f4efe4 100%);
+  color: #1f1b17;
+  box-shadow: 0 26px 60px color-mix(in srgb, var(--primary-dark) 7%, transparent);
   isolation: isolate;
 }
 
@@ -19,30 +22,33 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(color-mix(in srgb, #7c6b57 3%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, #7c6b57 3%, transparent) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, #7e6b56 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, #7e6b56 3%, transparent) 1px, transparent 1px);
   background-size: 46px 46px;
   content: "";
-  mask-image: linear-gradient(90deg, black, transparent 55%);
-  opacity: 0.75;
+  opacity: 0.58;
+  mask-image: linear-gradient(180deg, black, transparent 72%);
   pointer-events: none;
 }
 
-.introduction {
+.introduction,
+.metrics {
   position: relative;
   z-index: 1;
+}
+
+.introduction {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  padding: clamp(12px, 1.45vw, 18px) clamp(16px, 1.85vw, 24px);
+  max-width: 1020px;
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 6px;
-  color: color-mix(in srgb, #2f2f2f 66%, transparent);
+  margin: 0 0 18px;
+  color: color-mix(in srgb, #5a4d3f 76%, transparent);
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -61,225 +67,85 @@
 .metricValue,
 .metricLabel,
 .metricDetail,
-.decorativeLabel,
-.decorativeDetail {
+.metricDivider {
   margin: 0;
 }
 
 .introduction h2 {
-  max-width: none;
-  margin: 0 0 6px;
-  color: #191919;
+  max-width: 100%;
+  margin: 0 0 14px;
+  color: #241d18;
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: clamp(1.15rem, 1.45vw, 1.65rem);
+  font-size: clamp(2.15rem, 2.95vw, 3.45rem);
   font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.06em;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
   white-space: nowrap;
 }
 
-.introduction h2 span {
-  display: inline;
-}
-
 .introductionCopy {
-  max-width: 430px;
-  color: color-mix(in srgb, #181818 72%, transparent);
-  font-size: clamp(0.72rem, 0.66vw, 0.78rem);
-  line-height: 1.4;
+  max-width: 760px;
+  color: color-mix(in srgb, #4a4036 82%, transparent);
+  font-size: clamp(0.92rem, 1vw, 1.08rem);
+  line-height: 1.55;
 }
 
-.introductionRule {
-  width: 52px;
-  height: 1px;
-  margin-top: 8px;
-  background: color-mix(in srgb, var(--gold) 78%, transparent);
-}
-
-.metricGrid {
-  position: relative;
-  z-index: 1;
+.metrics {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
   min-width: 0;
-  height: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #d9cbb7 78%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, #ffffff 72%, #f7f2e8);
 }
 
 .metricCard {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
   min-width: 0;
-  min-height: 0;
-  padding: clamp(10px, 1.1vw, 14px) clamp(14px, 1.45vw, 20px);
-  background: color-mix(in srgb, #ffffff 68%, #f7f1e7);
+  min-height: clamp(150px, 12.5vw, 186px);
+  padding: clamp(18px, 1.8vw, 28px);
+  text-align: center;
+  background: color-mix(in srgb, #fffdf8 92%, #f5efe3);
 }
 
-.metricCard::after {
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, #d9ccba 24%, transparent);
-  content: "";
-  pointer-events: none;
-}
-
-.metricCard:not(:nth-child(-n + 2)) {
-  border-top: 1px solid color-mix(in srgb, #d9ccba 55%, transparent);
-}
-
-.metricCard:not(:nth-child(2n + 1)) {
-  border-left: 1px solid color-mix(in srgb, #d9ccba 55%, transparent);
-}
-
-.metricOrb {
-  position: absolute;
-  top: clamp(10px, 1vw, 14px);
-  right: clamp(10px, 1vw, 14px);
-  width: clamp(26px, 1.7vw, 32px);
-  height: clamp(26px, 1.7vw, 32px);
-  border-radius: 50%;
-  background: color-mix(in srgb, #eadfce 86%, transparent);
+.metricCard + .metricCard {
+  border-left: 1px solid color-mix(in srgb, #d9cbb7 62%, transparent);
 }
 
 .metricValue {
-  position: relative;
-  z-index: 1;
-  max-width: 2.8ch;
-  color: #1c1c1c;
+  color: #2a221b;
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: clamp(1.55rem, 2.1vw, 2.1rem);
+  font-size: clamp(2.05rem, 3.35vw, 3.85rem);
   font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.065em;
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+}
+
+.metricDivider {
+  width: 44px;
+  height: 1px;
+  margin: 14px 0 12px;
+  background: color-mix(in srgb, var(--gold) 62%, transparent);
 }
 
 .metricLabel {
-  position: relative;
-  z-index: 1;
-  margin-top: 4px;
-  color: color-mix(in srgb, #2b2b2b 74%, transparent);
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
+  color: color-mix(in srgb, #3b342d 82%, transparent);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
 }
 
 .metricDetail {
-  position: relative;
-  z-index: 1;
-  max-width: 190px;
-  margin-top: auto;
-  padding-top: 6px;
-  color: color-mix(in srgb, #2b2b2b 58%, transparent);
-  font-size: 0.58rem;
-  line-height: 1.28;
-}
-
-.decorativeCard {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 0;
-  background:
-    radial-gradient(circle at 82% 22%, color-mix(in srgb, #e8ddc8 82%, transparent) 0, transparent 22%),
-    linear-gradient(180deg, #faf6ef 0%, #f3eadb 100%);
-}
-
-.decorativeCopy {
-  position: relative;
-  z-index: 1;
-  max-width: 220px;
-}
-
-.decorativeLabel {
-  color: #1d1d1d;
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: clamp(0.9rem, 1.05vw, 1.05rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-}
-
-.decorativeDetail {
-  max-width: 210px;
-  margin-top: 4px;
-  color: color-mix(in srgb, #2b2b2b 58%, transparent);
-  font-size: 0.58rem;
-  line-height: 1.28;
-}
-
-.decorativeIllustration {
-  position: relative;
-  z-index: 1;
-  align-self: flex-end;
-  width: 68px;
-  height: 88px;
-  margin-top: 4px;
-  margin-right: 12px;
-}
-
-.vaseShadow {
-  position: absolute;
-  right: 10px;
-  bottom: 2px;
-  width: 42px;
-  height: 16px;
-  border-radius: 50%;
-  background: color-mix(in srgb, #d7c8b0 35%, transparent);
-  filter: blur(2px);
-}
-
-.vaseBase {
-  position: absolute;
-  right: 16px;
-  bottom: 10px;
-  width: 30px;
-  height: 48px;
-  border-radius: 46% 46% 40% 40% / 18% 18% 82% 82%;
-  background: linear-gradient(180deg, #f4ead9 0%, #e6d6be 100%);
-  box-shadow:
-    inset -8px 0 12px color-mix(in srgb, #bda98d 20%, transparent),
-    inset 10px 0 12px color-mix(in srgb, #fff7eb 34%, transparent);
-}
-
-.vaseBody {
-  position: absolute;
-  right: 10px;
-  bottom: 42px;
-  width: 38px;
-  height: 20px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #efe2cf 0%, #d7c2a6 100%);
-}
-
-.vaseStem {
-  position: absolute;
-  bottom: 44px;
-  width: 2px;
-  height: 24px;
-  border-radius: 999px;
-  background: color-mix(in srgb, #b1b893 72%, transparent);
-  transform-origin: bottom center;
-}
-
-.stemLeft {
-  right: 58px;
-  transform: rotate(-18deg);
-}
-
-.stemCenter {
-  right: 50px;
-  height: 28px;
-}
-
-.stemRight {
-  right: 42px;
-  transform: rotate(14deg);
-}
-
-.proofStrip:hover .metricOrb {
-  background: color-mix(in srgb, #e2d2b7 92%, transparent);
+  max-width: 180px;
+  margin-top: 14px;
+  color: color-mix(in srgb, #4b4136 62%, transparent);
+  font-size: 0.68rem;
+  line-height: 1.42;
 }
 
 @media (min-width: 1810px) {
@@ -291,7 +157,7 @@
 
 @media (max-width: 1040px) {
   .proofStrip {
-    grid-template-columns: 1fr;
+    gap: 20px;
     min-height: auto;
     margin-right: 0;
     margin-left: 0;
@@ -300,78 +166,67 @@
     border-radius: 0;
   }
 
-  .introduction {
-    padding: 12px 14px 10px;
-  }
-
   .introduction h2 {
-    margin-bottom: 6px;
-    font-size: clamp(1.35rem, 3.8vw, 1.8rem);
     white-space: normal;
   }
 
-  .metricGrid {
+  .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 
   .metricCard {
-    min-height: 96px;
+    min-height: 166px;
+  }
+
+  .metricCard:last-child {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 680px) {
-  .introduction {
-    padding: 10px 14px 8px;
+  .proofStrip {
+    gap: 18px;
+    padding: 18px 16px 16px;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
   }
 
   .introduction h2 {
-    font-size: clamp(1.25rem, 6.8vw, 1.55rem);
+    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 7vw, 1.95rem);
   }
 
   .introductionCopy {
-    max-width: 330px;
+    max-width: 100%;
+    font-size: 0.84rem;
   }
 
-  .metricGrid {
+  .metrics {
     grid-template-columns: 1fr;
   }
 
   .metricCard {
-    min-height: 88px;
-    padding: 10px;
+    min-height: 132px;
+    padding: 18px 16px;
   }
 
-  .metricCard:not(:nth-child(-n + 2)) {
-    border-top: 1px solid color-mix(in srgb, #d9ccba 55%, transparent);
-  }
-
-  .metricCard:not(:nth-child(2n + 1)) {
-    border-left: 0;
-  }
-
-  .metricOrb {
-    width: 24px;
-    height: 24px;
+  .metricCard:last-child {
+    grid-column: auto;
   }
 
   .metricValue {
-    font-size: clamp(1.45rem, 9vw, 2rem);
+    font-size: clamp(1.9rem, 12vw, 2.8rem);
   }
 
   .metricDetail {
-    max-width: 220px;
-    padding-top: 4px;
-  }
-
-  .decorativeIllustration {
-    width: 60px;
-    height: 78px;
+    margin-top: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .proofStrip:hover .metricOrb {
-    background: color-mix(in srgb, #e8dfcf 86%, transparent);
+  .proofStrip::before {
+    opacity: 0.4;
   }
 }
