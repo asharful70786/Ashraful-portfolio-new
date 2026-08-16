@@ -19,7 +19,7 @@ const proofPoints = [
 ];
 
 /**
- * Renders the homepage credibility band with key delivery metrics.
+ * Renders the homepage credibility section with an editorial stat grid.
  *
  * @returns {React.ReactNode} The proof strip section.
  */
@@ -37,30 +37,49 @@ export function ProofStrip() {
         </div>
 
         <h2 id="proof-title">
-          Small studio.
-          <span>Serious output.</span>
+          Our Experience
+          <span>in Numbers</span>
         </h2>
 
         <p className={styles.introductionCopy}>
-          Direct collaboration, thoughtful execution, and websites built to
-          perform long after launch.
+          A focused studio shaped around practical websites and dependable
+          execution. Every space reflects care, detail, and the kind of
+          polish that feels calm from first glance.
         </p>
+
+        <span className={styles.introductionRule} aria-hidden="true" />
       </div>
 
-      <dl className={styles.metrics}>
-        {proofPoints.map((proofPoint, index) => (
-          <div className={styles.metric} key={proofPoint.label}>
-            <dt>
-              {proofPoint.label}
-              <span className={styles.metricIndex} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </dt>
-            <dd className={styles.metricValue}>{proofPoint.value}</dd>
-            <dd className={styles.metricDetail}>{proofPoint.detail}</dd>
-          </div>
+      <div className={styles.metricGrid} aria-label="Key project metrics">
+        {proofPoints.map((proofPoint) => (
+          <article className={styles.metricCard} key={proofPoint.label}>
+            <span className={styles.metricOrb} aria-hidden="true" />
+            <p className={styles.metricValue}>{proofPoint.value}</p>
+            <p className={styles.metricLabel}>{proofPoint.label}</p>
+            <p className={styles.metricDetail}>{proofPoint.detail}</p>
+          </article>
         ))}
-      </dl>
+
+        <article className={`${styles.metricCard} ${styles.decorativeCard}`}>
+          <span className={styles.metricOrb} aria-hidden="true" />
+          <div className={styles.decorativeCopy}>
+            <p className={styles.decorativeLabel}>Launch support</p>
+            <p className={styles.decorativeDetail}>
+              A calm handoff, thoughtful follow-through, and care that extends
+              beyond the first release.
+            </p>
+          </div>
+
+          <div className={styles.decorativeIllustration} aria-hidden="true">
+            <span className={styles.vaseShadow} />
+            <span className={styles.vaseBase} />
+            <span className={styles.vaseBody} />
+            <span className={`${styles.vaseStem} ${styles.stemLeft}`} />
+            <span className={`${styles.vaseStem} ${styles.stemCenter}`} />
+            <span className={`${styles.vaseStem} ${styles.stemRight}`} />
+          </div>
+        </article>
+      </div>
     </section>
   );
 }
