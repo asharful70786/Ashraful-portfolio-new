@@ -20,6 +20,7 @@ function ArrowIcon() {
  */
 export function InquiryChat() {
   const [draft, setDraft] = useState("");
+  const [hasStarted, setHasStarted] = useState(false);
   const [messages, setMessages] = useState([]);
   const nextIdRef = useRef(1);
   const timersRef = useRef([]);
@@ -78,8 +79,22 @@ export function InquiryChat() {
     }
   };
 
+  const handleDraftChange = (event) => {
+    const nextDraft = event.target.value;
+
+    setDraft(nextDraft);
+
+    if (nextDraft.length > 0) {
+      setHasStarted(true);
+    }
+  };
+
   return (
-    <section className={styles.chat} aria-labelledby="inquiry-title">
+    <section
+      className={styles.chat}
+      data-chat-active={hasStarted}
+      aria-label="Project conversation"
+    >
       <div className={styles.chatLead}>
         <div className={styles.chatPrompt}>
           <div className={styles.chatLabel}>
@@ -112,7 +127,7 @@ export function InquiryChat() {
         <textarea
           id="project-inquiry"
           name="project-inquiry"
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={handleDraftChange}
           onKeyDown={handleKeyDown}
           placeholder="Describe your project..."
           rows={1}

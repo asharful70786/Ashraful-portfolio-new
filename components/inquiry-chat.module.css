@@ -225,14 +225,42 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1040px) {
   .chat {
-    min-height: 465px;
-    margin: 42px 20px 72px;
+    flex: none;
+    min-height: 0;
+    margin: 10px 12px 12px;
   }
 
+  .chatLead,
   .conversation {
-    max-height: 220px;
+    display: none;
+  }
+
+  .composer {
+    margin-top: 0;
+    border-color: color-mix(in srgb, var(--white) 14%, transparent);
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .chat[data-chat-active="true"] {
+    min-height: calc(100svh - 40px);
+    margin: 20px;
+  }
+
+  .chat[data-chat-active="true"] .chatLead {
+    display: none;
+  }
+
+  .chat[data-chat-active="true"] .conversation {
+    display: flex;
+    max-height: none;
+    padding-top: 40px;
+  }
+
+  .chat[data-chat-active="true"] .composer {
+    margin-top: auto;
   }
 }
 

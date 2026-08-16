@@ -360,7 +360,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1040px) {
   .hero {
     display: block;
     min-height: auto;
@@ -386,11 +386,11 @@
   .portraitPanel {
     grid-row: auto;
     grid-column: auto;
-    min-height: 68svh;
+    min-height: 70svh;
   }
 
   .portrait {
-    object-position: 18% center;
+    object-position: 28% 18%;
   }
 
   .heroCopy {
@@ -421,11 +421,32 @@
   .chatPanel {
     grid-row: auto;
     grid-column: auto;
-    min-height: 560px;
-    border-top: 1px solid color-mix(in srgb, var(--white) 12%, transparent);
+    min-height: auto;
+    background: transparent;
+    border-top: 0;
     border-left: 0;
   }
 
+  .scrollCue {
+    display: none;
+  }
+
+  .hero:has([data-chat-active="true"]) .header,
+  .hero:has([data-chat-active="true"]) .heroCopy {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hero:has([data-chat-active="true"]) .chatPanel {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    min-height: 100svh;
+    overflow: auto;
+    background: color-mix(in srgb, var(--ink) 84%, transparent);
+    backdrop-filter: blur(18px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
