@@ -1,0 +1,40 @@
+<style>
+  .hero-demo{min-height:310px;padding:22px;background:#fbfaf6;color:#17231d;font-family:Arial,sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.hero-copy small{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#9b7c21}.hero-copy h4{font-family:Georgia,serif;font-size:24px;line-height:1.05;margin:8px 0 10px}.hero-copy p{font-size:10px;line-height:1.5;color:#667069}.chat{background:white;border:1px solid #ddd9cf;padding:12px;min-height:210px;display:flex;flex-direction:column}.chat-top{font-size:8px;color:#778078;border-bottom:1px solid #ebe8e0;padding-bottom:8px}.chat-space{flex:1;padding-top:14px}.bubble-user{font-size:8px;line-height:1.45;background:#eff1ed;padding:8px 10px;margin-left:28px}.bubble-ai{font-size:8px;line-height:1.45;padding:8px 2px;color:#566159}.composer{border:1px solid #d8d8d2;padding:8px 9px;font-size:8px;color:#929890;display:flex;justify-content:space-between;align-items:center}.send{width:18px;height:18px;background:#153c2c;color:white;display:grid;place-items:center}.dark-demo{background:#10271e;color:#fff}.dark-demo .hero-copy p{color:#b9c5bf}.dark-demo .chat{background:#faf9f5;color:#17231d;border:none;box-shadow:0 18px 45px #07130e88}.line-demo{background:white}.line-demo .chat{border:none;border-left:1px solid #c8a83f;background:transparent;padding-left:20px}.line-demo .composer{border-width:0 0 1px 0}.line-demo .bubble-user{background:#f5f3ed}
+</style>
+
+<h2>Choose the hero’s visual character</h2>
+<p class="subtitle">Each option stays minimal: focused copy on the left, working inquiry interaction on the right.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a-editorial" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="hero-demo">
+        <div class="hero-copy"><small>Independent web partner</small><h4>Websites that turn visitors into customers.</h4><p>Fast, conversion-focused websites for growing businesses.</p></div>
+        <div class="chat"><div class="chat-top">Ask Ashraful</div><div class="chat-space"><div class="bubble-user">I need a website for my business.</div><div class="bubble-ai">This feature will be enabled soon.</div></div><div class="composer">Ask about your project <span class="send">↑</span></div></div>
+      </div>
+    </div>
+    <div class="card-body"><h3>A — Editorial Split</h3><p>Warm-white canvas, fine borders, serif headline, compact chat card. Quiet, premium, and easiest to trust.</p></div>
+  </div>
+
+  <div class="card" data-choice="b-dark-stage" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="hero-demo dark-demo">
+        <div class="hero-copy"><small>Web design & development</small><h4>A sharper website for your next stage.</h4><p>Tell me what you need. I’ll help shape the direction.</p></div>
+        <div class="chat"><div class="chat-top">Start a conversation</div><div class="chat-space"><div class="bubble-user">Can you redesign my SaaS site?</div><div class="bubble-ai">This feature will be enabled soon.</div></div><div class="composer">Describe your project <span class="send">↑</span></div></div>
+      </div>
+    </div>
+    <div class="card-body"><h3>B — Dark Stage</h3><p>Deep-green hero with a bright floating chat surface. Stronger contrast and a more dramatic first impression.</p></div>
+  </div>
+
+  <div class="card" data-choice="c-open-canvas" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="hero-demo line-demo">
+        <div class="hero-copy"><small>Design. Build. Grow.</small><h4>Your business deserves a site that works.</h4><p>Minimal websites built around clarity and results.</p></div>
+        <div class="chat"><div class="chat-top">Project assistant</div><div class="chat-space"><div class="bubble-user">How much will my website cost?</div><div class="bubble-ai">This feature will be enabled soon.</div></div><div class="composer">Type your question <span class="send">↑</span></div></div>
+      </div>
+    </div>
+    <div class="card-body"><h3>C — Open Canvas</h3><p>No enclosing card—only a gold divider and an understated composer. The lightest and most unconventional option.</p></div>
+  </div>
+</div>
+
+<p style="margin-top:24px"><strong>Recommendation:</strong> A — Editorial Split. It matches the premium green-and-gold identity, keeps attention on your offer, and makes the chat feel useful without overpowering the hero.</p>
