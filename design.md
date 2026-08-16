@@ -1,6 +1,6 @@
 # design.md — Ashraful Portfolio Hero System
 
-> Reference this file for hero-section decisions on this project. The current implementation is a cinematic personal portfolio hero with a split-screen feel, a transparent chat surface, and a strong mobile takeover state. Stack: Next.js App Router + plain JavaScript (`.jsx` / `.js`) + CSS modules. Keep the UI minimal, premium, and image-led.
+> Reference this file for hero-section decisions on this project. The current implementation is a cinematic, full-bleed portrait hero with an overlaid header, editorial brand copy, a transparent inquiry surface, and a focused mobile chat takeover. Stack: Next.js App Router + plain JavaScript (`.jsx` / `.js`) + CSS Modules. Keep the UI minimal, premium, and image-led.
 
 ---
 
@@ -14,7 +14,7 @@ The hero is built around a personal brand portrait and a lightweight assistant-s
 - personal
 - premium but not flashy
 
-The left side carries identity and message. The right side carries the interaction surface. On mobile and tablet, the interaction becomes the primary focus once the user starts typing.
+The portrait spans the complete hero frame. Brand copy sits over the lower-left of the image, while the inquiry interface occupies a transparent right-side column. On screens up to `1040px`, the interaction becomes the primary focus once the user starts typing.
 
 ---
 
@@ -22,20 +22,22 @@ The left side carries identity and message. The right side carries the interacti
 
 ### Desktop
 
-- Full-width framed hero with a soft off-white outer border and rounded corners.
-- Left side: portrait image, brand title, short descriptive line, and availability cue.
-- Right side: transparent chat panel with a small intro, the chat history, and a composer pinned near the lower area.
-- A thin off-white divider line separates the header from the hero body.
-- The visual treatment stays inside the hero image; no extra solid background blocks should interrupt the composition.
+- Near-full-viewport hero inset `12px` from the page, with a subtle border, `14px` corner radius, and soft shadow.
+- The portrait fills the entire frame and remains the dominant visual layer.
+- Lower-left content includes the availability cue, oversized “ashraful” title, “digital studio” label, and one short supporting sentence.
+- The transparent right column contains the inquiry prompt, conversation history, composer, and desktop scroll cue.
+- The absolute header overlays the image and uses a thin warm-white bottom divider.
+- Dark image treatments improve text contrast without creating separate opaque content panels.
 
 ### Tablet and Mobile
 
-- The hero collapses into a stacked layout.
-- The portrait remains the main background, with the title and description still visible before interaction.
-- The chat input appears directly after the short description.
-- Once the user types, the full chat interface takes over the screen and the title/description fade away.
-- The chat overlay stays transparent so the portrait remains visible behind it.
-- A close button appears at the top-right of the chat overlay so the user can collapse it without refreshing the page.
+- The outer hero margin, border, radius, and shadow treatment are removed so the portrait reaches the viewport edges.
+- The portrait remains the full-screen background, with the title and description visible before interaction.
+- The navigation links and desktop scroll cue are hidden; the brand mark and contact CTA remain.
+- The chat composer sits near the bottom of the portrait.
+- Once the user types, the header and marketing copy are hidden and the chat becomes a fixed full-screen layer.
+- The active chat stays transparent with background blur, preserving the portrait beneath it.
+- A circular close control appears at the top-right and resets the draft without refreshing the page.
 
 ---
 
@@ -55,6 +57,15 @@ Use the existing project tokens and CSS variables already defined in the app. Ke
 - Header divider: a thin off-white line that reads as a section break, not a hard rule.
 - Chat surface: glassy/transparent, with blur only when needed for readability.
 - Mobile takeover: transparent overlay, not a solid block.
+
+### Corner and button shape system
+
+- Use restrained rounded rectangles rather than pill-shaped primary controls.
+- The “Start a project” header CTA uses a `5px` border radius on desktop and mobile.
+- The desktop assistant prompt uses the same `5px` radius so its geometry matches the CTA.
+- Keep the hero frame softer and larger at `14px`; it is a container, not a control.
+- The mobile composer may use `12px` because it is a wider floating surface.
+- Reserve fully circular radii for status dots and round icon controls such as the mobile close button.
 
 ---
 
@@ -111,9 +122,12 @@ Use the existing project tokens and CSS variables already defined in the app. Ke
 ### Header
 
 - Use the brand mark already in `public/`.
-- Keep navigation minimal.
+- Keep navigation minimal: About, Services, Work, and Pricing on desktop; hide it at narrower breakpoints.
 - Keep the header divider thin and off-white.
 - Avoid heavy borders or bright white lines.
+- Keep the “Start a project” CTA as a warm-white rounded rectangle with a `5px` radius, dark text, and northeast arrow.
+- The CTA is `42px` tall on desktop and `38px` tall at the responsive breakpoint.
+- On hover and keyboard focus, brighten the surface, add a muted-gold border, and lift it by `2px`.
 
 ### Hero image
 
@@ -123,10 +137,10 @@ Use the existing project tokens and CSS variables already defined in the app. Ke
 
 ### Chat interaction
 
-- Default state: short prompt plus composer.
+- Default desktop state: a compact glass prompt with a `5px` radius plus the composer.
 - Active state: messages appear above the composer.
 - Mobile active state: full chat takeover with a close button.
-- The close button should reset the chat experience without a full page refresh.
+- The close button resets the draft and collapses the takeover without a full page refresh.
 
 ---
 
@@ -149,12 +163,13 @@ Use the existing project tokens and CSS variables already defined in the app. Ke
 - Do not reintroduce duplicated labels or extra “assistant” branding.
 - Do not hide the portrait behind an opaque mobile background.
 - Keep the divider and frame details subtle and refined.
+- Do not turn the header CTA or desktop prompt into pills; keep both at `5px`.
 
 ---
 
-## 9. Open Questions
+## 9. Locked Hero Decisions
 
-- [ ] Should the mobile chat takeover also dim the hero image slightly, or keep it fully visible?
-- [ ] Should the hero copy stay fixed in place while the chat expands, or fully fade out immediately?
-- [ ] Do we want to document exact spacing tokens for the hero once the final polish is locked?
-
+- Keep the portrait visible beneath the blurred mobile chat takeover.
+- Hide the header and hero copy as soon as the chat becomes active.
+- Keep the hero image, chat layer, and copy visually unified as one scene.
+- Use `5px` corners for the header CTA and desktop assistant prompt.
