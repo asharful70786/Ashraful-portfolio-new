@@ -1,5 +1,5 @@
 import Image from "next/image";
-import brandMark from "@/public/logo/BLUELOGO.png";
+import brandMark from "@/public/logo/blue-logo-transparent.png";
 import styles from "./hero-section.module.css";
 
 /**
