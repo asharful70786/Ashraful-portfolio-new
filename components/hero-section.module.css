@@ -104,7 +104,7 @@
   min-height: 42px;
   padding: 0 18px;
   border: 1px solid color-mix(in srgb, var(--white) 56%, transparent);
-  border-radius: 999px;
+  border-radius: 5px;
   background: color-mix(in srgb, var(--white) 88%, transparent);
   color: var(--primary-dark);
   font-size: 0.72rem;

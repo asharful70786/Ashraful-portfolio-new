@@ -20,7 +20,7 @@
 
 .chatPrompt {
   border: 1px solid color-mix(in srgb, var(--white) 8%, transparent);
-  border-radius: 7px;
+  border-radius: 5px;
   background: color-mix(in srgb, var(--ink) 32%, transparent);
   backdrop-filter: blur(12px);
 }
