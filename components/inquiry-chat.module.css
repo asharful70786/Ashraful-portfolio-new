@@ -1,0 +1,290 @@
+.chat {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: clamp(124px, 16vh, 158px) clamp(22px, 2.4vw, 40px) 74px;
+  color: var(--white);
+  animation: reveal-up 850ms 420ms both;
+}
+
+.chatLead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(92px, 7.2vw, 126px);
+  gap: 10px;
+  min-height: 148px;
+}
+
+.chatPrompt,
+.openChatButton {
+  border: 1px solid color-mix(in srgb, var(--white) 8%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--ink) 32%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.chatPrompt {
+  padding: 17px 18px;
+}
+
+.chatLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 21px;
+  color: color-mix(in srgb, var(--white) 72%, transparent);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.chatPrompt h2 {
+  max-width: 190px;
+  margin: 0 0 10px;
+  font-size: clamp(1rem, 1.15vw, 1.2rem);
+  font-weight: 440;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.chatPrompt p {
+  max-width: 210px;
+  margin: 0;
+  color: color-mix(in srgb, var(--white) 58%, transparent);
+  font-size: 0.65rem;
+  line-height: 1.5;
+}
+
+.openChatButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 17px;
+  color: var(--white);
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.openChatButton:hover,
+.openChatButton:focus-visible {
+  border-color: color-mix(in srgb, var(--white) 25%, transparent);
+  background: color-mix(in srgb, var(--white) 13%, transparent);
+}
+
+.openChatButton span {
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.openChatButton svg {
+  align-self: flex-end;
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.conversation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 80px;
+  max-height: 33vh;
+  padding: 24px 4px 16px 0;
+  overflow-y: auto;
+  scrollbar-color: color-mix(in srgb, var(--white) 22%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.message {
+  width: fit-content;
+  max-width: 88%;
+  animation: message-enter 320ms ease both;
+}
+
+.message > span {
+  display: block;
+  margin-bottom: 5px;
+  color: color-mix(in srgb, var(--white) 42%, transparent);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.message p {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.user {
+  align-self: flex-end;
+}
+
+.user > span {
+  text-align: right;
+}
+
+.user p {
+  border: 1px solid color-mix(in srgb, var(--white) 12%, transparent);
+  border-radius: 8px 8px 2px 8px;
+  background: color-mix(in srgb, var(--white) 12%, transparent);
+}
+
+.assistant {
+  align-self: flex-start;
+}
+
+.assistant p {
+  padding-left: 0;
+  color: color-mix(in srgb, var(--white) 78%, transparent);
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px 8px 8px 15px;
+  border: 1px solid color-mix(in srgb, var(--white) 20%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--white) 8%, transparent);
+  backdrop-filter: blur(14px);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.composer:focus-within {
+  border-color: color-mix(in srgb, var(--white) 62%, transparent);
+  background: color-mix(in srgb, var(--white) 11%, transparent);
+}
+
+.composer textarea {
+  flex: 1;
+  min-height: 40px;
+  max-height: 108px;
+  padding: 10px 0 7px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--white);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.composer textarea::placeholder {
+  color: color-mix(in srgb, var(--white) 38%, transparent);
+}
+
+.composer button {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--white);
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
+}
+
+.composer button:hover:not(:disabled),
+.composer button:focus-visible:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.composer button:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.composer button svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.openChatButton:focus-visible,
+.composer button:focus-visible,
+.composer textarea:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .chat {
+    min-height: 465px;
+    margin: 42px 20px 72px;
+  }
+
+  .chatLead {
+    grid-template-columns: minmax(0, 1fr) 104px;
+  }
+
+  .conversation {
+    max-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat,
+  .message {
+    animation: none;
+  }
+
+  .composer button {
+    transition: none;
+  }
+}
