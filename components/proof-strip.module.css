@@ -111,13 +111,30 @@
   padding: clamp(18px, 1.8vw, 28px);
   text-align: center;
   background: color-mix(in srgb, #fffdf8 92%, #f5efe3);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    background 220ms ease,
+    border-color 220ms ease;
 }
 
 .metricCard + .metricCard {
   border-left: 1px solid color-mix(in srgb, #d9cbb7 62%, transparent);
 }
 
+.metricCard::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 8%, transparent), transparent 44%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
 .metricValue {
+  position: relative;
+  z-index: 1;
   color: #2a221b;
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   font-size: clamp(2.05rem, 3.35vw, 3.85rem);
@@ -127,13 +144,18 @@
 }
 
 .metricDivider {
+  position: relative;
+  z-index: 1;
   width: 44px;
   height: 1px;
   margin: 14px 0 12px;
   background: color-mix(in srgb, var(--gold) 62%, transparent);
+  transition: width 220ms ease, background 220ms ease;
 }
 
 .metricLabel {
+  position: relative;
+  z-index: 1;
   color: color-mix(in srgb, #3b342d 82%, transparent);
   font-size: 0.72rem;
   letter-spacing: 0.28em;
@@ -141,11 +163,37 @@
 }
 
 .metricDetail {
+  position: relative;
+  z-index: 1;
   max-width: 180px;
   margin-top: 14px;
   color: color-mix(in srgb, #4b4136 62%, transparent);
   font-size: 0.68rem;
   line-height: 1.42;
+}
+
+.metricCard:hover,
+.metricCard:focus-within {
+  z-index: 2;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--primary-dark) 10%, transparent);
+  background: color-mix(in srgb, #ffffff 78%, #f4eddf);
+}
+
+.metricCard:hover::before,
+.metricCard:focus-within::before {
+  opacity: 1;
+}
+
+.metricCard:hover .metricDivider,
+.metricCard:focus-within .metricDivider {
+  width: 58px;
+  background: color-mix(in srgb, var(--gold) 82%, transparent);
+}
+
+.metricCard:hover .metricValue,
+.metricCard:focus-within .metricValue {
+  transform: translateY(-2px);
 }
 
 @media (min-width: 1810px) {
@@ -228,5 +276,17 @@
 @media (prefers-reduced-motion: reduce) {
   .proofStrip::before {
     opacity: 0.4;
+  }
+
+  .metricCard,
+  .metricCard::before,
+  .metricDivider {
+    transition: none;
+  }
+
+  .metricCard:hover,
+  .metricCard:focus-within {
+    transform: none;
+    box-shadow: none;
   }
 }
