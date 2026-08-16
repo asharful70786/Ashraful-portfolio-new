@@ -105,7 +105,7 @@
   padding: 0 18px;
   border: 1px solid color-mix(in srgb, var(--white) 56%, transparent);
   border-radius: 5px;
-  background: var(--white);
+  background: #ffffff;
   color: var(--primary-dark);
   font-size: 0.72rem;
   font-weight: 560;
@@ -116,7 +116,7 @@
 .contactButton:hover,
 .contactButton:focus-visible {
   border-color: var(--gold-light);
-  background: var(--white);
+  background: #ffffff;
   transform: translateY(-2px);
 }
 
