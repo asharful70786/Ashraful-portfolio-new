@@ -24,7 +24,7 @@
   width: 100%;
   min-height: 76px;
   padding: 0 28px;
-  border-bottom: 1px solid color-mix(in srgb, var(--white) 72%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 54%, transparent);
   color: var(--white);
   animation: reveal-down 700ms 120ms both;
 }
