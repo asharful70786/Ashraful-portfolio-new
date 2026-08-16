@@ -37,8 +37,7 @@ export function ProofStrip() {
         </div>
 
         <h2 id="proof-title">
-          Our Experience
-          <span>in Numbers</span>
+          Our Experience in Numbers
         </h2>
 
         <p className={styles.introductionCopy}>
