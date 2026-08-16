@@ -1,0 +1,234 @@
+.proofStrip {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.08fr) minmax(0, 1.92fr);
+  min-height: clamp(300px, 31vw, 440px);
+  margin: 0 12px 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary-dark) 14%, transparent);
+  border-radius: 14px;
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--gold-light) 7%, transparent), transparent 38%),
+    var(--surface-card);
+  color: var(--primary-dark);
+  isolation: isolate;
+}
+
+.proofStrip::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--primary-dark) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--primary-dark) 3%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: "";
+  mask-image: linear-gradient(90deg, black, transparent 52%);
+}
+
+.introduction {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 4vw, 64px);
+  border-right: 1px solid color-mix(in srgb, var(--primary-dark) 14%, transparent);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 12%, transparent);
+}
+
+.eyebrow p,
+.introductionCopy,
+.metric dd,
+.metricIndex {
+  margin: 0;
+}
+
+.eyebrow p,
+.metricIndex {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow p {
+  color: color-mix(in srgb, var(--primary-dark) 66%, transparent);
+}
+
+.introduction h2 {
+  max-width: 470px;
+  margin: auto 0 clamp(28px, 3vw, 44px);
+  font-size: clamp(2.6rem, 4.9vw, 5.7rem);
+  font-weight: 360;
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+}
+
+.introduction h2 span {
+  display: block;
+  color: color-mix(in srgb, var(--primary-dark) 42%, transparent);
+}
+
+.introductionCopy {
+  max-width: 390px;
+  color: color-mix(in srgb, var(--primary-dark) 62%, transparent);
+  font-size: clamp(0.78rem, 0.9vw, 0.92rem);
+  line-height: 1.65;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: clamp(28px, 3vw, 46px) clamp(22px, 2.5vw, 40px);
+  transition: background 260ms ease, color 260ms ease;
+}
+
+.metric + .metric {
+  border-left: 1px solid color-mix(in srgb, var(--primary-dark) 14%, transparent);
+}
+
+.metric::after {
+  position: absolute;
+  right: clamp(22px, 2.5vw, 40px);
+  bottom: 0;
+  left: clamp(22px, 2.5vw, 40px);
+  height: 3px;
+  background: var(--gold);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.metric:hover {
+  background: var(--primary-dark);
+  color: var(--white);
+}
+
+.metric:hover::after {
+  transform: scaleX(1);
+}
+
+.metricIndex {
+  position: absolute;
+  top: clamp(28px, 3vw, 46px);
+  right: clamp(22px, 2.5vw, 40px);
+  color: color-mix(in srgb, currentColor 46%, transparent);
+}
+
+.metricValue {
+  order: 1;
+  margin-top: auto;
+  font-size: clamp(3.4rem, 6.4vw, 7.8rem);
+  font-weight: 330;
+  line-height: 0.82;
+  letter-spacing: -0.085em;
+}
+
+.metric dt {
+  order: 2;
+  margin-top: clamp(16px, 2vw, 26px);
+  color: color-mix(in srgb, currentColor 82%, transparent);
+  font-size: clamp(0.76rem, 0.9vw, 0.9rem);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+
+.metricDetail {
+  order: 3;
+  max-width: 170px;
+  margin-top: auto;
+  color: color-mix(in srgb, currentColor 54%, transparent);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1040px) {
+  .proofStrip {
+    grid-template-columns: 1fr;
+    margin: 0;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+
+  .introduction {
+    min-height: 340px;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--primary-dark) 14%, transparent);
+  }
+
+  .introduction h2 {
+    margin-top: 72px;
+  }
+
+  .metrics {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 680px) {
+  .introduction {
+    min-height: 390px;
+    padding: 30px 20px;
+  }
+
+  .introduction h2 {
+    max-width: 330px;
+    margin-top: 88px;
+    font-size: clamp(3rem, 14vw, 4.7rem);
+  }
+
+  .introductionCopy {
+    max-width: 310px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .metric {
+    min-height: 260px;
+    padding: 24px 20px 28px;
+  }
+
+  .metric + .metric {
+    border-top: 1px solid color-mix(in srgb, var(--primary-dark) 14%, transparent);
+    border-left: 0;
+  }
+
+  .metricValue {
+    font-size: clamp(5rem, 26vw, 7.2rem);
+  }
+
+  .metricDetail {
+    max-width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric,
+  .metric::after {
+    transition: none;
+  }
+}

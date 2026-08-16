@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/hero-section";
+import { ProofStrip } from "@/components/proof-strip";
 
 /**
  * Renders the portfolio homepage.
@@ -9,6 +10,7 @@ export default function Home() {
   return (
     <main>
       <HeroSection />
+      <ProofStrip />
     </main>
   );
 }

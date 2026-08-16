@@ -47,7 +47,7 @@ export function HeroSection() {
       <aside className={styles.chatPanel} aria-label="Project inquiry">
         <div className={styles.panelGlow} aria-hidden="true" />
         <InquiryChat />
-        <a className={styles.scrollCue} href="#services">
+        <a className={styles.scrollCue} href="#proof">
           Scroll to explore
           <span aria-hidden="true">⌄</span>
         </a>
