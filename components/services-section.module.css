@@ -46,7 +46,6 @@
   line-height: 1.55;
 }
 
-.headerCta,
 .footerLink {
   display: inline-flex;
   align-items: center;
@@ -66,8 +65,6 @@
     color 180ms ease;
 }
 
-.headerCta:hover,
-.headerCta:focus-visible,
 .footerLink:hover,
 .footerLink:focus-visible {
   transform: translateY(-2px);
@@ -75,7 +72,6 @@
   color: #ffffff;
 }
 
-.headerCta:focus-visible,
 .footerLink:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--gold) 66%, #ffffff);
   outline-offset: 3px;
@@ -84,7 +80,7 @@
 .servicesGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .serviceCard {
@@ -93,7 +89,7 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, #dacdc0 76%, transparent);
-  border-radius: 26px;
+  border-radius: 20px;
   background: rgba(255, 255, 255, 0.74);
   box-shadow: 0 18px 40px color-mix(in srgb, #281e18 7%, transparent);
   backdrop-filter: blur(10px);
@@ -101,7 +97,7 @@
 
 .mediaFrame {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #ddd4c7;
 }
@@ -117,37 +113,17 @@
   transform: scale(1.05);
 }
 
-.cardNumber {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid color-mix(in srgb, #ffffff 60%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, #1b1512 72%, transparent);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  backdrop-filter: blur(10px);
-}
-
 .cardBody {
   display: grid;
-  gap: 14px;
-  padding: 22px 22px 24px;
+  gap: 10px;
+  padding: 18px 18px 20px;
 }
 
 .serviceTitle {
   margin: 0;
   color: #17110f;
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: clamp(1.35rem, 1.6vw, 1.8rem);
+  font-size: clamp(1.25rem, 1.45vw, 1.65rem);
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: -0.05em;
@@ -156,31 +132,8 @@
 .serviceDescription {
   margin: 0;
   color: color-mix(in srgb, #433a33 92%, transparent);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.detailList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.detailItem {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 12px;
-  border: 1px solid color-mix(in srgb, #cfc1b2 78%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, #faf7f1 86%, transparent);
-  color: #55493d;
-  font-size: 0.72rem;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .footerRow {
@@ -226,7 +179,7 @@
   }
 
   .cardBody {
-    padding: 18px 18px 20px;
+    padding: 16px 16px 18px;
   }
 
   .sectionTitle {
@@ -241,15 +194,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mediaImage,
-  .headerCta,
   .footerLink {
     transition: none;
   }
 
   .serviceCard:hover .mediaImage,
   .serviceCard:focus-within .mediaImage,
-  .headerCta:hover,
-  .headerCta:focus-visible,
   .footerLink:hover,
   .footerLink:focus-visible {
     transform: none;
