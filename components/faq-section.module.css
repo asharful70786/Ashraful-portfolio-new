@@ -1,0 +1,208 @@
+.faqSection {
+  position: relative;
+  margin: 0 12px 12px;
+  padding: clamp(32px, 4vw, 60px) clamp(18px, 4vw, 56px) clamp(34px, 4.5vw, 64px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #d9cbb7 74%, transparent);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 34%),
+    linear-gradient(180deg, #fcfaf5 0%, #f4efe5 100%);
+  color: #191512;
+  box-shadow: 0 24px 56px color-mix(in srgb, var(--primary-dark) 7%, transparent);
+}
+
+.faqSection::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, #7e6b56 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, #7e6b56 3%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  content: "";
+  opacity: 0.45;
+  mask-image: linear-gradient(180deg, black, transparent 70%);
+  pointer-events: none;
+}
+
+.intro,
+.accordion {
+  position: relative;
+  z-index: 1;
+}
+
+.intro {
+  display: grid;
+  justify-items: center;
+  max-width: 760px;
+  margin: 0 auto clamp(24px, 3vw, 38px);
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin: 0 0 18px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 16%, #ffffff);
+  color: #c46f3f;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: #14201a;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(2.05rem, 4vw, 3.9rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.lead {
+  max-width: 620px;
+  margin: 16px 0 0;
+  color: color-mix(in srgb, #4f453d 84%, transparent);
+  font-size: clamp(0.92rem, 1vw, 1.06rem);
+  line-height: 1.6;
+}
+
+.accordion {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 880px);
+  margin-inline: auto;
+}
+
+.item {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #ded2c2 76%, transparent);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 28px color-mix(in srgb, #2c221c 5%, transparent);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    background 220ms ease;
+}
+
+.item:hover,
+.item:focus-within,
+.isOpen {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px color-mix(in srgb, #2c221c 8%, transparent);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.questionButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 22px 24px 22px 28px;
+  border: 0;
+  background: transparent;
+  color: #1a1714;
+  cursor: pointer;
+  text-align: left;
+}
+
+.questionButton span:first-child {
+  font-size: clamp(1rem, 1.1vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.questionButton:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--gold) 70%, #ffffff);
+  outline-offset: 3px;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  color: #1f281f;
+}
+
+.iconBar,
+.iconBarVertical {
+  position: absolute;
+  width: 13px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.iconBarVertical {
+  transform: rotate(90deg);
+}
+
+.isOpen .iconBarVertical {
+  opacity: 0;
+  transform: rotate(90deg) scaleX(0.2);
+}
+
+.answerWrap {
+  padding: 0 24px 22px 28px;
+}
+
+.answer {
+  max-width: 680px;
+  margin: 0;
+  color: color-mix(in srgb, #4c443b 88%, transparent);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 720px) {
+  .faqSection {
+    margin-inline: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    padding-inline: 14px;
+  }
+
+  .intro {
+    margin-bottom: 18px;
+  }
+
+  .questionButton {
+    padding: 18px 16px 18px 18px;
+  }
+
+  .answerWrap {
+    padding: 0 16px 18px 18px;
+  }
+
+  .questionButton span:first-child {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .iconBar,
+  .iconBarVertical {
+    transition: none;
+  }
+
+  .item:hover,
+  .item:focus-within,
+  .isOpen {
+    transform: none;
+  }
+}
