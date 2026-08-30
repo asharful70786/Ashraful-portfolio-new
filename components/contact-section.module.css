@@ -15,14 +15,27 @@
 
 .mediaPanel {
   position: relative;
-  min-height: 720px;
+  min-height: 760px;
   background: #b88a59;
   isolation: isolate;
 }
 
+.mediaPanel::before {
+  position: absolute;
+  inset: 0;
+  background-image: url("/ashraful-contact-portrait.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(22px) saturate(0.9);
+  transform: scale(1.08);
+  content: "";
+  opacity: 0.68;
+}
+
 .portrait {
-  object-fit: cover;
-  object-position: 32% center;
+  object-fit: contain;
+  object-position: center center;
 }
 
 .mediaOverlay {
@@ -214,7 +227,7 @@
   }
 
   .mediaPanel {
-    min-height: 460px;
+    min-height: 520px;
   }
 }
 

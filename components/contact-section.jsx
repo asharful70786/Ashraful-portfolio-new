@@ -37,8 +37,8 @@ export function ContactSection() {
       <div className={styles.mediaPanel}>
         <Image
           className={styles.portrait}
-          src="/ashraful-hero.png"
-          alt="Portrait of Ashraful smiling in a colorful interior"
+          src="/ashraful-contact-portrait.png"
+          alt="Portrait of Ashraful smiling in a warm editorial portrait"
           fill
           sizes="(max-width: 900px) 100vw, 42vw"
           priority
