@@ -1,10 +1,12 @@
 .faqSection {
   position: relative;
-  margin: 0 12px 12px;
+  margin: 0;
   padding: clamp(32px, 4vw, 60px) clamp(18px, 4vw, 56px) clamp(34px, 4.5vw, 64px);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, #d9cbb7 74%, transparent);
-  border-radius: 16px;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0;
   background:
     radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 34%),
     linear-gradient(180deg, #fcfaf5 0%, #f4efe5 100%);
