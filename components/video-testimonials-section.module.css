@@ -259,7 +259,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  margin-top: 25px;
+  margin-top: 20px;
   padding-top: 22px;
   border-top: 1px solid color-mix(in srgb, #bfae99 48%, transparent);
 }
@@ -323,10 +323,6 @@
 @media (max-width: 840px) {
   .header {
     display: grid;
-  }
-
-  .intro {
-    max-width: 500px;
   }
 }
 
