@@ -84,7 +84,6 @@
   overflow: hidden;
   border-radius: 7px;
   background: #15251e;
-  box-shadow: 0 22px 54px rgba(16, 33, 26, 0.12);
   isolation: isolate;
 }
 
