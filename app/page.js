@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/hero-section";
+import { ContactSection } from "@/components/contact-section";
 import { FaqSection } from "@/components/faq-section";
 import { ProofStrip } from "@/components/proof-strip";
 import { ServicesSection } from "@/components/services-section";
@@ -17,6 +18,7 @@ export default function Home() {
       <ServicesSection />
       <VideoTestimonialsSection />
       <FaqSection />
+      <ContactSection />
     </main>
   );
 }
