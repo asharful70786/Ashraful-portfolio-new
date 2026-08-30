@@ -2,25 +2,27 @@
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 0;
-  margin: 0 12px 12px;
+  margin: 0;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, #d9cbb7 74%, transparent);
-  border-radius: 18px;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0;
   background: linear-gradient(180deg, #fcfaf5 0%, #f3ede2 100%);
   color: #1a1613;
-  box-shadow: 0 26px 58px color-mix(in srgb, var(--primary-dark) 8%, transparent);
+  box-shadow: none;
 }
 
 .mediaPanel {
   position: relative;
-  min-height: 600px;
+  min-height: 720px;
   background: #b88a59;
   isolation: isolate;
 }
 
 .portrait {
   object-fit: cover;
-  object-position: center top;
+  object-position: 32% center;
 }
 
 .mediaOverlay {
@@ -59,6 +61,9 @@
 }
 
 .contentPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: clamp(20px, 2.6vw, 34px);
   background:
     radial-gradient(circle at top right, color-mix(in srgb, var(--gold) 8%, transparent), transparent 38%),
@@ -68,7 +73,8 @@
 .header {
   display: grid;
   gap: 8px;
-  max-width: 680px;
+  width: min(100%, 760px);
+  margin-inline: auto;
 }
 
 .eyebrow {
@@ -102,6 +108,8 @@
   display: grid;
   gap: 12px;
   margin-top: 18px;
+  width: min(100%, 760px);
+  margin-inline: auto;
 }
 
 .fieldRow {
@@ -206,7 +214,7 @@
   }
 
   .mediaPanel {
-    min-height: 380px;
+    min-height: 460px;
   }
 }
 
@@ -236,7 +244,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contactPill,
   .field input,
   .field select,
   .field textarea,
@@ -244,8 +251,6 @@
     transition: none;
   }
 
-  .contactPill:hover,
-  .contactPill:focus-visible,
   .submitButton:hover,
   .submitButton:focus-visible {
     transform: none;

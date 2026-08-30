@@ -37,8 +37,8 @@ export function ContactSection() {
       <div className={styles.mediaPanel}>
         <Image
           className={styles.portrait}
-          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&fm=jpg&q=80&w=1400"
-          alt="Portrait of a smiling person with warm natural lighting"
+          src="/ashraful-hero.png"
+          alt="Portrait of Ashraful smiling in a colorful interior"
           fill
           sizes="(max-width: 900px) 100vw, 42vw"
           priority
