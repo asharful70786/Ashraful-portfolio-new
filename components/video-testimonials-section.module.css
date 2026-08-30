@@ -60,10 +60,12 @@
   grid-auto-flow: column;
   gap: 16px;
   overflow-x: auto;
-  padding-inline: max(clamp(16px, 3.25vw, 52px), calc((100vw - 1480px) / 2));
+  padding-inline-start: max(clamp(24px, 3vw, 56px), calc((100vw - 1480px) / 2));
+  padding-inline-end: max(clamp(16px, 3.25vw, 52px), calc((100vw - 1480px) / 2));
   padding-bottom: 8px;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: max(clamp(24px, 3vw, 56px), calc((100vw - 1480px) / 2));
   scrollbar-width: none;
 }
 
@@ -342,7 +344,9 @@
 
   .track {
     grid-auto-columns: min(78vw, 310px);
-    padding-inline: 16px;
+    padding-inline-start: 24px;
+    padding-inline-end: 16px;
+    scroll-padding-inline-start: 24px;
   }
 
   .playButton {

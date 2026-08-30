@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./video-testimonials-section.module.css";
 
 const testimonials = [
@@ -50,6 +50,21 @@ export function VideoTestimonialsSection() {
   const trackRef = useRef(null);
   const videoRefs = useRef([]);
   const [activeVideo, setActiveVideo] = useState(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+
+    if (!track) {
+      return undefined;
+    }
+
+    const card = track.querySelector("article");
+    const initialScrollDistance = card ? card.offsetWidth + 16 : track.clientWidth * 0.8;
+
+    track.scrollLeft = initialScrollDistance;
+
+    return undefined;
+  }, []);
 
   const handleToggleVideo = async (index) => {
     const selectedVideo = videoRefs.current[index];
