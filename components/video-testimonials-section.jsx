@@ -201,9 +201,6 @@ export function VideoTestimonialsSection() {
         </div>
       </div>
 
-      <div className={styles.footer}>
-        <p>Five collaborations. One standard: make it feel effortless.</p>
-      </div>
     </section>
   );
 }
