@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/hero-section";
 import { ContactSection } from "@/components/contact-section";
+import { FooterSection } from "@/components/footer-section";
 import { FaqSection } from "@/components/faq-section";
 import { ProofStrip } from "@/components/proof-strip";
 import { ServicesSection } from "@/components/services-section";
@@ -12,13 +13,16 @@ import { VideoTestimonialsSection } from "@/components/video-testimonials-sectio
  */
 export default function Home() {
   return (
-    <main>
-      <HeroSection />
-      <ProofStrip />
-      <ServicesSection />
-      <VideoTestimonialsSection />
-      <FaqSection />
-      <ContactSection />
-    </main>
+    <>
+      <main>
+        <HeroSection />
+        <ProofStrip />
+        <ServicesSection />
+        <VideoTestimonialsSection />
+        <FaqSection />
+        <ContactSection />
+      </main>
+      <FooterSection />
+    </>
   );
 }
