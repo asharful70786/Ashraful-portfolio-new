@@ -1,6 +1,6 @@
 .footerSection {
   padding: 0;
-  background: #efeadb;
+  background: #f3ede2;
 }
 
 .footerShell {
@@ -11,20 +11,20 @@
   padding: clamp(24px, 3vw, 42px) clamp(20px, 3vw, 48px) clamp(28px, 4vw, 56px);
   border-radius: 0;
   background:
-    radial-gradient(circle at 18% 20%, rgba(255, 150, 87, 0.12), transparent 18%),
-    radial-gradient(circle at 82% 14%, rgba(255, 150, 87, 0.08), transparent 16%),
-    linear-gradient(180deg, #700707 0%, #5f0606 100%);
+    radial-gradient(circle at 18% 20%, rgba(201, 162, 39, 0.14), transparent 18%),
+    radial-gradient(circle at 82% 14%, rgba(28, 76, 57, 0.18), transparent 16%),
+    linear-gradient(180deg, #123326 0%, #0f2d22 100%);
   color: #f4ead8;
-  box-shadow: 0 24px 60px rgba(64, 11, 11, 0.2);
+  box-shadow: 0 24px 60px rgba(15, 45, 34, 0.18);
 }
 
 .footerShell::after {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 100%);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 100%);
   background-size: 120px 100%;
   content: "";
-  opacity: 0.12;
+  opacity: 0.18;
   pointer-events: none;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .eyebrow {
-  color: rgba(244, 234, 216, 0.9);
+  color: rgba(244, 234, 216, 0.94);
 }
 
 .socialList {
@@ -69,7 +69,7 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(244, 234, 216, 0.18);
+  border: 1px solid rgba(244, 234, 216, 0.16);
   border-radius: 999px;
   color: rgba(244, 234, 216, 0.88);
   transition:
@@ -88,13 +88,13 @@
 .socialLink:hover,
 .socialLink:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(255, 157, 88, 0.75);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(201, 162, 39, 0.8);
+  background: rgba(201, 162, 39, 0.08);
   color: #ffffff;
 }
 
 .socialLink:focus-visible {
-  outline: 2px solid rgba(255, 157, 88, 0.75);
+  outline: 2px solid rgba(201, 162, 39, 0.82);
   outline-offset: 3px;
 }
 
@@ -111,7 +111,7 @@
 }
 
 .detailLabel {
-  color: rgba(255, 157, 88, 0.9);
+  color: rgba(232, 198, 96, 0.92);
 }
 
 .detailValue {
