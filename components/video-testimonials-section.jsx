@@ -112,10 +112,9 @@ export function VideoTestimonialsSection() {
     >
       <div className={styles.header}>
         <div className={styles.headingBlock}>
-          <h2 id="video-testimonials-title" className={styles.title}>
-            Good work speaks.
-            <br /> Great partners say more.
-          </h2>
+          <h1 id="video-testimonials-title" className={styles.title}>
+            Good work speaks. Great partners say more.
+          </h1>
         </div>
       </div>
 
