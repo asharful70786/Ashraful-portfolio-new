@@ -2,7 +2,7 @@
   width: 100%;
   padding: clamp(28px, 3.5vw, 48px) clamp(20px, 4vw, 64px) 20px;
   border-top: 1px solid rgb(244 240 231 / 14%);
-  background: #0f2d22;
+  background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%), linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
   color: #f4ead8;
 }
 

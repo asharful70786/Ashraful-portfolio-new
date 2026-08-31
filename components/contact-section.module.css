@@ -4,12 +4,12 @@
   gap: 0;
   margin: 0;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, #d9cbb7 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
   border-right: 0;
   border-left: 0;
   border-radius: 0;
-  background: linear-gradient(180deg, #fcfaf5 0%, #f3ede2 100%);
-  color: #1a1613;
+  background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%), linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
+  color: var(--white);
 }
 
 .mediaPanel {
@@ -77,9 +77,7 @@
   flex-direction: column;
   justify-content: center;
   padding: clamp(20px, 2.6vw, 34px);
-  background:
-    radial-gradient(circle at top right, color-mix(in srgb, var(--gold) 8%, transparent), transparent 38%),
-    linear-gradient(180deg, #fffdf9 0%, #f5efe5 100%);
+  background: transparent;
 }
 
 .header {
@@ -91,7 +89,7 @@
 
 .eyebrow {
   margin: 0;
-  color: color-mix(in srgb, #6d5846 78%, transparent);
+  color: color-mix(in srgb, var(--white) 72%, transparent);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -100,7 +98,7 @@
 
 .title {
   margin: 0;
-  color: #191310;
+  color: var(--white);
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   font-size: clamp(1.65rem, 2.8vw, 2.8rem);
   font-weight: 400;
@@ -111,7 +109,7 @@
 .lead {
   max-width: 620px;
   margin: 0;
-  color: color-mix(in srgb, #4f453d 84%, transparent);
+  color: color-mix(in srgb, var(--white) 72%, transparent);
   font-size: clamp(0.86rem, 0.92vw, 0.98rem);
   line-height: 1.6;
 }
@@ -136,7 +134,7 @@
 }
 
 .field span {
-  color: #443930;
+  color: color-mix(in srgb, var(--white) 78%, transparent);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.01em;

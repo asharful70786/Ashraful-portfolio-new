@@ -4,15 +4,15 @@
   margin: 0;
   padding: clamp(66px, 8vw, 116px) clamp(18px, 4vw, 56px) clamp(74px, 8vw, 124px);
   overflow: hidden;
-  border-top: 1px solid #e6e1d9;
-  border-bottom: 1px solid #e6e1d9;
+  border-top: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
   border-left: 0;
   border-right: 0;
   border-right: 0;
   border-left: 0;
   border-radius: 0;
-  background: #fff;
-  color: #111d35;
+  background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%), linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
+  color: var(--white);
 }
 
 .faqSection::before {
@@ -58,7 +58,7 @@
 
 .title {
   margin: 0;
-  color: #111d35;
+  color: var(--white);
   font-size: clamp(2.05rem, 4vw, 3.9rem);
   font-weight: 500;
   line-height: 0.98;
@@ -68,7 +68,7 @@
 .lead {
   max-width: 680px;
   margin: 16px 0 0;
-  color: #40506a;
+  color: color-mix(in srgb, var(--white) 72%, transparent);
   font-size: clamp(0.92rem, 1vw, 1.06rem);
   line-height: 1.6;
 }
@@ -83,9 +83,9 @@
 
 .item {
   overflow: hidden;
-  border: 1px solid #dedfe3;
+  border: 1px solid rgb(255 255 255 / 18%);
   border-radius: 16px;
-  background: #fff;
+  background: rgb(255 255 255 / 8%);
   transition:
     transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
     background 220ms ease;
@@ -95,7 +95,7 @@
 .item:focus-within,
 .isOpen {
   transform: translateY(-2px);
-  background: #fbfcfd;
+  background: rgb(255 255 255 / 14%);
 }
 
 .questionButton {
@@ -107,7 +107,7 @@
   padding: 22px 24px 22px 28px;
   border: 0;
   background: transparent;
-  color: #111d35;
+  color: var(--white);
   cursor: pointer;
   text-align: left;
 }
@@ -131,7 +131,7 @@
   height: 28px;
   flex: 0 0 28px;
   place-items: center;
-  color: #111d35;
+  color: var(--white);
 }
 
 .iconBar,
@@ -160,7 +160,7 @@
 .answer {
   max-width: 680px;
   margin: 0;
-  color: #40506a;
+  color: color-mix(in srgb, var(--white) 72%, transparent);
   font-size: 0.96rem;
   line-height: 1.65;
 }

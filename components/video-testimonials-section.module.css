@@ -3,11 +3,12 @@
   width: 100%;
   overflow: hidden;
   padding: clamp(56px, 7.5vw, 112px) 0 clamp(44px, 5.5vw, 78px);
-  border-bottom: 1px solid color-mix(in srgb, #cdbfae 62%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
   background:
-    linear-gradient(90deg, rgba(15, 45, 34, 0.035) 1px, transparent 1px) 0 0 / 96px 100%,
-    #f8f4ec;
-  color: var(--primary-dark);
+    radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%),
+    linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
+  color: var(--white);
 }
 
 .testimonialsSection::before {
@@ -41,7 +42,7 @@
 .title {
   max-width: none;
   margin: 0;
-  color: #121c18;
+  color: var(--white);
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   font-size: clamp(1.45rem, 3.4vw, 3.2rem);
   font-weight: 400;
@@ -209,9 +210,9 @@
   height: 42px;
   flex: 0 0 42px;
   place-items: center;
-  border: 1px solid rgba(15, 45, 34, 0.12);
+  border: 1px solid rgba(244, 240, 231, 0.2);
   border-radius: 50%;
-  color: var(--primary-dark);
+  color: var(--white);
   font-family: "Iowan Old Style", Georgia, serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -244,14 +245,14 @@
 
 .person h3 {
   margin-bottom: 3px;
-  color: #14201b;
+  color: var(--white);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 
 .person p {
-  color: color-mix(in srgb, var(--primary-dark) 62%, transparent);
+  color: color-mix(in srgb, var(--white) 62%, transparent);
   font-size: 0.71rem;
 }
 
@@ -266,10 +267,10 @@
   height: 46px;
   padding: 0;
   place-items: center;
-  border: 1px solid var(--primary);
+  border: 1px solid color-mix(in srgb, var(--white) 42%, transparent);
   border-radius: 50%;
   background: transparent;
-  color: var(--primary);
+  color: var(--white);
   cursor: pointer;
   transition:
     transform 180ms ease,
@@ -278,8 +279,8 @@
 }
 
 .controls button:last-child {
-  background: var(--primary);
-  color: var(--white);
+  background: var(--white);
+  color: var(--primary-dark);
 }
 
 .controls button:hover,
