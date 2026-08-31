@@ -29,6 +29,11 @@ const faqs = [
     answer:
       "Yes. I can help with post-launch adjustments, content updates, and ongoing improvements so the site keeps feeling sharp after it goes live.",
   },
+  {
+    question: "Can you work with my existing website?",
+    answer:
+      "Yes. I can refine an existing site, rebuild selected sections, or create a new direction while protecting the parts that are already working.",
+  },
 ];
 
 /**
@@ -37,7 +42,7 @@ const faqs = [
  * @returns {React.ReactNode} The FAQ section.
  */
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(null);
 
   const handleToggle = (index) => {
     setOpenIndex((currentOpenIndex) => (currentOpenIndex === index ? null : index));
@@ -46,12 +51,12 @@ export function FaqSection() {
   return (
     <section className={styles.faqSection} id="faq" aria-labelledby="faq-title">
       <div className={styles.intro}>
-        <p className={styles.eyebrow}>Clear the confusion</p>
+        <p className={styles.eyebrow}>FAQ</p>
         <h2 id="faq-title" className={styles.title}>
           Frequently Asked Questions
         </h2>
         <p className={styles.lead}>
-          Everything you need to know about the process, timing, scope, and how we keep the work moving cleanly.
+          Everything you need to know about working together, from scope and timing to launch and support.
         </p>
       </div>
 

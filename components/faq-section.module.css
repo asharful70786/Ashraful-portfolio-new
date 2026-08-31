@@ -1,16 +1,18 @@
 .faqSection {
   position: relative;
+  font-family: var(--font-geist-sans), sans-serif;
   margin: 0;
-  padding: clamp(32px, 4vw, 60px) clamp(18px, 4vw, 56px) clamp(34px, 4.5vw, 64px);
+  padding: clamp(66px, 8vw, 116px) clamp(18px, 4vw, 56px) clamp(74px, 8vw, 124px);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, #d9cbb7 74%, transparent);
+  border-top: 1px solid #e6e1d9;
+  border-bottom: 1px solid #e6e1d9;
+  border-left: 0;
+  border-right: 0;
   border-right: 0;
   border-left: 0;
   border-radius: 0;
-  background:
-    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 34%),
-    linear-gradient(180deg, #fcfaf5 0%, #f4efe5 100%);
-  color: #191512;
+  background: #fff;
+  color: #111d35;
 }
 
 .faqSection::before {
@@ -21,7 +23,7 @@
     linear-gradient(90deg, color-mix(in srgb, #7e6b56 3%, transparent) 1px, transparent 1px);
   background-size: 46px 46px;
   content: "";
-  opacity: 0.45;
+  opacity: 0.18;
   mask-image: linear-gradient(180deg, black, transparent 70%);
   pointer-events: none;
 }
@@ -35,7 +37,7 @@
 .intro {
   display: grid;
   justify-items: center;
-  max-width: 760px;
+  max-width: 980px;
   margin: 0 auto clamp(24px, 3vw, 38px);
   text-align: center;
 }
@@ -44,48 +46,46 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  margin: 0 0 18px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--gold) 16%, #ffffff);
-  color: #c46f3f;
+  min-height: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  color: #b07b37;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .title {
   margin: 0;
-  color: #14201a;
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  color: #111d35;
   font-size: clamp(2.05rem, 4vw, 3.9rem);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.06em;
 }
 
 .lead {
-  max-width: 620px;
+  max-width: 680px;
   margin: 16px 0 0;
-  color: color-mix(in srgb, #4f453d 84%, transparent);
+  color: #40506a;
   font-size: clamp(0.92rem, 1vw, 1.06rem);
   line-height: 1.6;
 }
 
 .accordion {
   display: grid;
-  gap: 12px;
-  width: min(100%, 880px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: min(100%, 1440px);
   margin-inline: auto;
 }
 
 .item {
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, #ded2c2 76%, transparent);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #dedfe3;
+  border-radius: 16px;
+  background: #fff;
   transition:
     transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
     background 220ms ease;
@@ -95,7 +95,7 @@
 .item:focus-within,
 .isOpen {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.94);
+  background: #fbfcfd;
 }
 
 .questionButton {
@@ -107,7 +107,7 @@
   padding: 22px 24px 22px 28px;
   border: 0;
   background: transparent;
-  color: #1a1714;
+  color: #111d35;
   cursor: pointer;
   text-align: left;
 }
@@ -131,7 +131,7 @@
   height: 28px;
   flex: 0 0 28px;
   place-items: center;
-  color: #1f281f;
+  color: #111d35;
 }
 
 .iconBar,
@@ -160,7 +160,7 @@
 .answer {
   max-width: 680px;
   margin: 0;
-  color: color-mix(in srgb, #4c443b 88%, transparent);
+  color: #40506a;
   font-size: 0.96rem;
   line-height: 1.65;
 }
@@ -172,6 +172,10 @@
     border-right: 0;
     border-radius: 0;
     padding-inline: 14px;
+  }
+
+  .accordion {
+    grid-template-columns: 1fr;
   }
 
   .intro {
