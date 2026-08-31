@@ -5,11 +5,11 @@ import { useEffect, useRef } from "react";
 import styles from "./proof-strip.module.css";
 
 const proofStories = [
-  { number: "01", title: "Quiet geometry", detail: "Structure that makes every interaction feel instinctive.", image: "/proof-strip/quiet-geometry.jpg", alt: "Contemporary open-plan interior with clean architectural lines" },
-  { number: "02", title: "Built for clarity", detail: "Clear hierarchy, considered pacing, and nothing without purpose.", image: "/proof-strip/warm-materials.jpg", alt: "Modern timber-clad home framed by trees and open sky" },
-  { number: "03", title: "Warm by design", detail: "Digital experiences that feel human before they feel technical.", image: "/proof-strip/considered-light.jpg", alt: "Sunlit living room with warm wood and natural greenery" },
-  { number: "04", title: "Made to last", detail: "Flexible foundations shaped for the next stage of growth.", image: "/proof-strip/natural-rhythm.jpg", alt: "Refined living space with balanced natural textures" },
-  { number: "05", title: "Detail, resolved", detail: "A final layer of polish that makes the whole experience hold together.", image: "/proof-strip/lasting-detail.jpg", alt: "Bright neutral living room with an editorial arrangement of objects" },
+  { number: "20+", title: "Websites shipped", detail: "From the first conversation to a polished production launch.", image: "/proof-strip/quiet-geometry.jpg", alt: "Contemporary open-plan interior with clean architectural lines" },
+  { number: "05", title: "Countries served", detail: "Trusted by clients and teams working across borders.", image: "/proof-strip/warm-materials.jpg", alt: "Modern timber-clad home framed by trees and open sky" },
+  { number: "5.0", title: "Client rating", detail: "Earned through clear communication and dependable delivery.", image: "/proof-strip/considered-light.jpg", alt: "Sunlit living room with warm wood and natural greenery" },
+  { number: "24h", title: "Response time", detail: "Direct, thoughtful replies that keep every project moving.", image: "/proof-strip/natural-rhythm.jpg", alt: "Refined living space with balanced natural textures" },
+  { number: "100%", title: "Custom builds", detail: "Every experience is shaped around the business—never a template.", image: "/proof-strip/lasting-detail.jpg", alt: "Bright neutral living room with an editorial arrangement of objects" },
 ];
 
 /**
@@ -79,7 +79,7 @@ export function ProofStrip() {
     <section className={styles.proofStrip} id="proof" ref={sectionRef} aria-labelledby="proof-title">
       <div className={styles.stickyFrame}>
         <div className={styles.topline}>
-          <p>Selected principles</p>
+          <p>Proven in practice</p>
           <p className={styles.scrollCue}>
             <span className={styles.scrollLabel} aria-hidden="true">Scroll</span>
             <span className={styles.arrow} aria-hidden="true">→</span>
@@ -89,12 +89,12 @@ export function ProofStrip() {
         <div className={styles.viewport}>
           <div className={styles.track} ref={trackRef}>
             <header className={styles.introduction}>
-              <p className={styles.index}>Proof of process / 2026</p>
-              <h2 id="proof-title">Built with intent.<br />Refined through detail.</h2>
+              <p className={styles.index}>Studio proof / 2026</p>
+              <h2 id="proof-title">Built on trust.<br />Proven by delivery.</h2>
               <p className={styles.introductionCopy}>
-                Good work is more than a polished screen. It is the alignment of
-                structure, feeling, and detail—carried from the first idea to the
-                final interaction.
+                Real outcomes, reliable partnerships, and websites made to work.
+                These numbers reflect the confidence clients place in every
+                project and the consistency behind each delivery.
               </p>
             </header>
 
@@ -104,7 +104,7 @@ export function ProofStrip() {
                   <Image className={styles.image} src={story.image} alt={story.alt} fill sizes="(max-width: 768px) 82vw, 58vw" />
                 </figure>
                 <div className={styles.caption}>
-                  <p className={styles.storyNumber}>({story.number})</p>
+                  <p className={styles.storyNumber}>{story.number}</p>
                   <div>
                     <h3>{story.title}</h3>
                     <p>{story.detail}</p>
@@ -114,7 +114,7 @@ export function ProofStrip() {
             ))}
 
             <div className={styles.closing} aria-hidden="true">
-              <span>Thoughtful</span><span>from every</span><span>angle.</span>
+              <span>Proven</span><span>in every</span><span>delivery.</span>
             </div>
           </div>
         </div>

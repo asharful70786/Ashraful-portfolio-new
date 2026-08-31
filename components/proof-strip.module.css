@@ -73,12 +73,19 @@
   padding: clamp(10px, 2vh, 26px) 0;
 }
 
-.index,
-.storyNumber {
+.index {
   color: #c3a66f;
   font-size: 0.68rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+}
+
+.storyNumber {
+  color: #c3a66f;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(2rem, 2.8vw, 3.4rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
 }
 
 .introduction h2 {
@@ -132,7 +139,7 @@
 
 .caption {
   display: grid;
-  grid-template-columns: minmax(90px, 0.25fr) 1fr;
+  grid-template-columns: minmax(130px, 0.25fr) 1fr;
   gap: 24px;
   padding-top: 20px;
 }
@@ -190,7 +197,8 @@
   .introduction h2 { font-size: clamp(2.9rem, 13vw, 4.4rem); }
   .introductionCopy { max-width: 92%; font-size: 0.86rem; }
   .story { flex-basis: 82vw; height: min(68svh, 600px); scroll-snap-align: center; }
-  .caption { grid-template-columns: 52px 1fr; gap: 10px; padding-top: 14px; }
+  .caption { grid-template-columns: 74px 1fr; gap: 10px; padding-top: 14px; }
+  .storyNumber { font-size: 1.85rem; }
   .caption h3 { font-size: 1.5rem; }
   .caption div > p { max-width: 250px; margin-top: 6px; font-size: 0.72rem; }
   .closing, .progressRail { display: none; }
