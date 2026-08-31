@@ -6,7 +6,7 @@
   min-height: 100svh;
   margin: 0;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--white) 24%, transparent);
+  border: 0;
   border-radius: 0;
   background: var(--primary-dark);
   isolation: isolate;
@@ -132,17 +132,11 @@
 .portraitTreatment {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--ink) 40%, transparent) 0%, transparent 25%),
-    linear-gradient(0deg, color-mix(in srgb, var(--ink) 74%, transparent) 0%, transparent 48%);
+  background: none;
 }
 
 .portraitPanel::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 58%, color-mix(in srgb, var(--ink) 16%, transparent));
-  content: "";
-  pointer-events: none;
+  display: none;
 }
 
 .gridLines {

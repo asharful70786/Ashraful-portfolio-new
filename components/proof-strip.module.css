@@ -4,7 +4,7 @@
   width: 100%;
   margin: 0 0 12px;
   color: #f4f0e7;
-  background: #0d3328;
+  background: #173129;
 }
 
 .stickyFrame {
@@ -15,9 +15,9 @@
   height: 100svh;
   min-height: 650px;
   overflow: hidden;
-  border-top: 1px solid rgb(244 240 231 / 14%);
+  border-top: 1px solid rgb(195 166 111 / 42%);
   border-bottom: 1px solid rgb(244 240 231 / 14%);
-  background: #0d3328;
+  background: #173129;
   isolation: isolate;
 }
 
@@ -167,7 +167,7 @@
 }
 
 @media (max-width: 768px) {
-  .proofStrip { height: auto; margin: 0 0 10px; padding: 0; background: #0d3328; }
+  .proofStrip { height: auto; margin: 0 0 10px; padding: 0; background: #173129; }
   .stickyFrame { position: relative; display: block; height: auto; min-height: 0; padding-bottom: 30px; overflow: hidden; border-right: 0; border-left: 0; border-radius: 0; }
   .viewport { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; scroll-snap-type: x mandatory; }
   .viewport::-webkit-scrollbar { display: none; }
