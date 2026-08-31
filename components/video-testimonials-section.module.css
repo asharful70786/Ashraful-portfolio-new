@@ -31,6 +31,8 @@
 
 .headingBlock {
   display: grid;
+  justify-items: center;
+  text-align: center;
 }
 
 .title {

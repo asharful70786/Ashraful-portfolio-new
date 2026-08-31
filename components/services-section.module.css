@@ -14,13 +14,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: center;
   gap: 18px 26px;
   margin-bottom: clamp(20px, 3vw, 34px);
 }
 
 .titleRow {
   display: grid;
+  justify-items: center;
   gap: 12px;
   flex: 1 1 520px;
   max-width: 760px;
@@ -42,6 +43,7 @@
   color: color-mix(in srgb, var(--white) 74%, transparent);
   font-size: clamp(0.92rem, 1vw, 1.02rem);
   line-height: 1.55;
+  text-align: center;
 }
 
 .footerLink {
@@ -136,18 +138,19 @@
 
 .footerRow {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px 24px;
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
 }
 
 .footerNote {
   max-width: 760px;
   margin: 0;
+  text-align: center;
   color: color-mix(in srgb, var(--white) 68%, transparent);
   font-size: 0.92rem;
   line-height: 1.55;
