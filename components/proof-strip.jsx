@@ -78,14 +78,6 @@ export function ProofStrip() {
   return (
     <section className={styles.proofStrip} id="proof" ref={sectionRef} aria-labelledby="proof-title">
       <div className={styles.stickyFrame}>
-        <div className={styles.topline}>
-          <p>Proven in practice</p>
-          <p className={styles.scrollCue}>
-            <span className={styles.scrollLabel} aria-hidden="true">Scroll</span>
-            <span className={styles.arrow} aria-hidden="true">→</span>
-          </p>
-        </div>
-
         <div className={styles.viewport}>
           <div className={styles.track} ref={trackRef}>
             <header className={styles.introduction}>

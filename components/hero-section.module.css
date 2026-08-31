@@ -2,11 +2,12 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 2.08fr) minmax(330px, 0.92fr);
-  min-height: calc(100svh - 24px);
-  margin: 12px;
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--white) 24%, transparent);
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--primary-dark);
   isolation: isolate;
 }
