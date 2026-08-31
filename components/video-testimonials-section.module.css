@@ -23,8 +23,10 @@
 }
 
 .header {
-  align-items: flex-end;
-  justify-content: space-between;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 32px;
   margin-bottom: clamp(28px, 4vw, 54px);
 }
@@ -33,6 +35,12 @@
   display: grid;
   justify-items: center;
   text-align: center;
+}
+
+.controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
 }
 
 .title {
@@ -304,6 +312,12 @@
 @media (max-width: 840px) {
   .header {
     display: grid;
+    justify-items: center;
+  }
+
+  .controls {
+    position: static;
+    justify-self: end;
   }
 }
 
