@@ -5,11 +5,11 @@ import { useEffect, useRef } from "react";
 import styles from "./proof-strip.module.css";
 
 const proofStories = [
-  { number: "20+", title: "Websites shipped", detail: "From the first conversation to a polished production launch.", image: "/proof-strip/quiet-geometry.jpg", alt: "Contemporary open-plan interior with clean architectural lines" },
-  { number: "05", title: "Countries served", detail: "Trusted by clients and teams working across borders.", image: "/proof-strip/warm-materials.jpg", alt: "Modern timber-clad home framed by trees and open sky" },
-  { number: "5.0", title: "Client rating", detail: "Earned through clear communication and dependable delivery.", image: "/proof-strip/considered-light.jpg", alt: "Sunlit living room with warm wood and natural greenery" },
-  { number: "24h", title: "Response time", detail: "Direct, thoughtful replies that keep every project moving.", image: "/proof-strip/natural-rhythm.jpg", alt: "Refined living space with balanced natural textures" },
-  { number: "100%", title: "Custom builds", detail: "Every experience is shaped around the business—never a template.", image: "/proof-strip/lasting-detail.jpg", alt: "Bright neutral living room with an editorial arrangement of objects" },
+  { number: "20+", title: "Websites shipped", detail: "From the first conversation to a polished production launch.", image: "/proof-strip/projects-shipped.jpg", alt: "Website performance dashboard displayed on a laptop" },
+  { number: "05", title: "Countries served", detail: "Trusted by clients and teams working across borders.", image: "/proof-strip/global-collaboration.jpg", alt: "Bright collaborative studio workspace" },
+  { number: "5.0", title: "Client rating", detail: "Earned through clear communication and dependable delivery.", image: "/proof-strip/client-confidence.jpg", alt: "Digital team working together at their computers" },
+  { number: "24h", title: "Response time", detail: "Direct, thoughtful replies that keep every project moving.", image: "/proof-strip/fast-communication.jpg", alt: "Modern glass-walled office prepared for collaboration" },
+  { number: "100%", title: "Custom builds", detail: "Every experience is shaped around the business—never a template.", image: "/proof-strip/custom-work.jpg", alt: "Creative digital workstation overlooking a city" },
 ];
 
 /**
@@ -101,7 +101,7 @@ export function ProofStrip() {
             {proofStories.map((story) => (
               <article className={styles.story} key={story.title}>
                 <figure className={styles.imageFrame}>
-                  <Image className={styles.image} src={story.image} alt={story.alt} fill sizes="(max-width: 768px) 82vw, 58vw" />
+                  <Image className={styles.image} src={story.image} alt={story.alt} fill sizes="(max-width: 768px) 72vw, 44vw" />
                 </figure>
                 <div className={styles.caption}>
                   <p className={styles.storyNumber}>{story.number}</p>

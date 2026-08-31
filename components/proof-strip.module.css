@@ -1,6 +1,6 @@
 .proofStrip {
   position: relative;
-  height: 430vh;
+  height: 350vh;
   margin: 0 12px 12px;
   color: #f4f0e7;
   background: #282521;
@@ -107,9 +107,9 @@
 
 .story {
   display: grid;
-  flex: 0 0 clamp(680px, 58vw, 1120px);
+  flex: 0 0 clamp(520px, 44vw, 780px);
   grid-template-rows: minmax(0, 1fr) auto;
-  height: 100%;
+  height: min(66vh, 610px);
   min-height: 0;
 }
 
@@ -178,10 +178,10 @@
 .progressBar { display: block; width: 100%; height: 100%; background: #c3a66f; transform: scaleX(0); transform-origin: left center; will-change: transform; }
 
 @media (max-width: 1100px) and (min-width: 769px) {
-  .proofStrip { height: 390vh; margin-right: 0; margin-left: 0; }
+  .proofStrip { height: 330vh; margin-right: 0; margin-left: 0; }
   .stickyFrame { border-right: 0; border-left: 0; border-radius: 0; }
   .introduction { flex-basis: 54vw; }
-  .story { flex-basis: 74vw; }
+  .story { flex-basis: 62vw; height: min(62vh, 540px); }
 }
 
 @media (max-width: 768px) {
@@ -196,7 +196,7 @@
   .introduction { flex-basis: calc(100vw - 36px); min-height: 66svh; padding: 2px 2px 8px; scroll-snap-align: start; }
   .introduction h2 { font-size: clamp(2.9rem, 13vw, 4.4rem); }
   .introductionCopy { max-width: 92%; font-size: 0.86rem; }
-  .story { flex-basis: 82vw; height: min(68svh, 600px); scroll-snap-align: center; }
+  .story { flex-basis: 72vw; height: min(58svh, 510px); scroll-snap-align: center; }
   .caption { grid-template-columns: 74px 1fr; gap: 10px; padding-top: 14px; }
   .storyNumber { font-size: 1.85rem; }
   .caption h3 { font-size: 1.5rem; }
