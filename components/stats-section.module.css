@@ -11,7 +11,6 @@
     radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%),
     linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
   color: var(--white);
-  box-shadow: none;
   isolation: isolate;
 }
 
@@ -128,7 +127,6 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--white) 6%, transparent);
   color: var(--white);
-  box-shadow: 0 14px 30px color-mix(in srgb, var(--primary-dark) 24%, transparent);
   transition: border-color 220ms ease, color 220ms ease, transform 220ms ease, background 220ms ease;
 }
 

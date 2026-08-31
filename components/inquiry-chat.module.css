@@ -242,7 +242,6 @@
     border-radius: 12px;
     background: color-mix(in srgb, var(--ink) 42%, transparent);
     backdrop-filter: none;
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 30%, transparent);
   }
 
   .composer textarea {
@@ -277,7 +276,6 @@
     color: var(--white);
     cursor: pointer;
     backdrop-filter: blur(10px);
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 26%, transparent);
     transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
   }
 

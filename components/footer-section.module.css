@@ -15,7 +15,6 @@
     radial-gradient(circle at 82% 14%, rgba(28, 76, 57, 0.18), transparent 16%),
     linear-gradient(180deg, #123326 0%, #0f2d22 100%);
   color: #f4ead8;
-  box-shadow: 0 24px 60px rgba(15, 45, 34, 0.18);
 }
 
 .footerShell::after {

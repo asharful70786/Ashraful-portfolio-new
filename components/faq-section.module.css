@@ -11,7 +11,6 @@
     radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 34%),
     linear-gradient(180deg, #fcfaf5 0%, #f4efe5 100%);
   color: #191512;
-  box-shadow: 0 24px 56px color-mix(in srgb, var(--primary-dark) 7%, transparent);
 }
 
 .faqSection::before {
@@ -87,10 +86,8 @@
   border: 1px solid color-mix(in srgb, #ded2c2 76%, transparent);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 12px 28px color-mix(in srgb, #2c221c 5%, transparent);
   transition:
     transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
-    box-shadow 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
     background 220ms ease;
 }
 
@@ -98,7 +95,6 @@
 .item:focus-within,
 .isOpen {
   transform: translateY(-2px);
-  box-shadow: 0 18px 38px color-mix(in srgb, #2c221c 8%, transparent);
   background: rgba(255, 255, 255, 0.94);
 }
 

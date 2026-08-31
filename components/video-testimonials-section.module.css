@@ -137,7 +137,6 @@
   background: rgba(248, 244, 236, 0.72);
   color: var(--primary-dark);
   cursor: pointer;
-  box-shadow: 0 12px 36px rgba(7, 19, 14, 0.22);
   backdrop-filter: blur(13px);
   transition:
     transform 220ms ease,

@@ -10,7 +10,6 @@
   border-radius: 0;
   background: linear-gradient(180deg, #fcfaf5 0%, #f3ede2 100%);
   color: #1a1613;
-  box-shadow: none;
 }
 
 .mediaPanel {
@@ -156,7 +155,6 @@
   line-height: 1.45;
   transition:
     border-color 180ms ease,
-    box-shadow 180ms ease,
     transform 180ms ease,
     background 180ms ease;
 }
@@ -176,7 +174,6 @@
 .field textarea:focus {
   outline: none;
   border-color: color-mix(in srgb, var(--gold) 66%, #ffffff);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 12%, transparent);
   background: #ffffff;
 }
 
@@ -205,9 +202,7 @@
   letter-spacing: 0.02em;
   transition:
     transform 180ms ease,
-    background 180ms ease,
-    box-shadow 180ms ease;
-  box-shadow: 0 14px 34px color-mix(in srgb, var(--primary-dark) 15%, transparent);
+    background 180ms ease;
 }
 
 .submitButton:hover,
