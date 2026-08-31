@@ -17,7 +17,7 @@
 
 .mediaPanel {
   position: relative;
-  min-height: 760px;
+  min-height: 560px;
   background: #b88a59;
   isolation: isolate;
 }
@@ -25,7 +25,7 @@
 .mediaPanel::before {
   position: absolute;
   inset: 0;
-  background-image: url("/ashraful-contact-portrait.png");
+  background-image: url("/ashraful-contact-portrait-wide.png");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -36,7 +36,7 @@
 }
 
 .portrait {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center center;
 }
 
@@ -223,7 +223,7 @@
   }
 
   .mediaPanel {
-    min-height: 520px;
+    min-height: 400px;
   }
 }
 
