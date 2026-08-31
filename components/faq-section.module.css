@@ -4,8 +4,8 @@
   margin: 0;
   padding: clamp(66px, 8vw, 116px) clamp(18px, 4vw, 56px) clamp(74px, 8vw, 124px);
   overflow: hidden;
-  border-top: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
+  border-top: 1px solid rgb(195 166 111 / 72%);
+  border-bottom: 0;
   border-left: 0;
   border-right: 0;
   border-right: 0;

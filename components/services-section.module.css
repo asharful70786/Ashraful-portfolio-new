@@ -4,8 +4,8 @@
   padding: clamp(28px, 4vw, 56px) clamp(16px, 3.2vw, 40px)
     clamp(32px, 4.2vw, 60px);
   overflow: hidden;
-  border-top: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
+  border-top: 1px solid rgb(195 166 111 / 72%);
+  border-bottom: 0;
   background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%), linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
   color: var(--white);
 }

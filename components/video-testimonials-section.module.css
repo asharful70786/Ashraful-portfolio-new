@@ -3,8 +3,8 @@
   width: 100%;
   overflow: hidden;
   padding: clamp(56px, 7.5vw, 112px) 0 clamp(44px, 5.5vw, 78px);
-  border-top: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
+  border-top: 1px solid rgb(195 166 111 / 72%);
+  border-bottom: 0;
   background:
     radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%),
     linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
@@ -12,13 +12,7 @@
 }
 
 .testimonialsSection::before {
-  position: absolute;
-  top: 0;
-  right: clamp(28px, 6vw, 96px);
-  width: 1px;
-  height: clamp(46px, 8vw, 112px);
-  background: color-mix(in srgb, var(--gold) 52%, transparent);
-  content: "";
+  display: none;
 }
 
 .header,

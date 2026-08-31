@@ -4,7 +4,10 @@
   gap: 0;
   margin: 0;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--white) 18%, transparent);
+  border-top: 1px solid rgb(195 166 111 / 72%);
+  border-bottom: 0;
+  border-left: 0;
+  border-right: 0;
   border-right: 0;
   border-left: 0;
   border-radius: 0;
