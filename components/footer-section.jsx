@@ -31,7 +31,6 @@ export function FooterSection(props = {}) {
       </div>
       <div className={styles.footerHeader}>
         <a className={styles.brand} href="#top">Ashraful<span aria-hidden="true">.</span></a>
-        <span className={styles.year}>{currentYear}</span>
         <nav className={styles.linkColumn} aria-label="Footer navigation">
           <span className={styles.columnLabel}>Site index</span>
           {siteLinks.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}

@@ -1,7 +1,28 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import styles from "./contact-section.module.css";
+
+const imagePairs = [
+  ["/cta-happy-clients-left.webp", "/cta-happy-client-right.webp"],
+  ["/cta-cafe-owner.webp", "/cta-creative-owner.webp"],
+  ["/cta-startup-founders.webp", "/cta-boutique-owner.webp"],
+];
+
+function ClientImages({ side, activeIndex }) {
+  return imagePairs.map((pair, index) => (
+    <Image
+      key={pair[side]}
+      src={pair[side]}
+      alt=""
+      aria-hidden="true"
+      fill
+      sizes="(max-width: 426px) calc(100vw - 36px), (max-width: 780px) 390px, 27vw"
+      className={`${styles.slide} ${index === activeIndex ? styles.activeSlide : ""}`}
+    />
+  ));
+}
 
 /**
  * Renders the editorial contact section with a minimal callback form.
@@ -9,6 +30,19 @@ import styles from "./contact-section.module.css";
  * @returns {React.ReactNode} The contact section.
  */
 export function ContactSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % imagePairs.length);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [isPaused]);
+
   const handleSubmit = (event) => {
     event.preventDefault();
   };
@@ -16,7 +50,7 @@ export function ContactSection() {
   return (
     <section className={styles.contactSection} id="contact" aria-labelledby="contact-title">
       <div className={`${styles.imageCard} ${styles.leftImage}`}>
-        <Image src="/cta-happy-clients-left.webp" alt="Illustrative scene of happy clients reviewing a website with Ashraful" fill sizes="(max-width: 780px) 100vw, 27vw" />
+        <ClientImages side={0} activeIndex={activeIndex} />
       </div>
       <div className={styles.contentPanel}>
         <p className={styles.eyebrow}>Let&apos;s connect</p>
@@ -27,9 +61,17 @@ export function ContactSection() {
           <label className={styles.field}><span>Phone</span><input type="tel" name="phone" placeholder="Your phone number" autoComplete="tel" required /></label>
           <button className={styles.submitButton} type="submit">Submit</button>
         </form>
+        <button
+          className={styles.rotationButton}
+          type="button"
+          onClick={() => setIsPaused((paused) => !paused)}
+          aria-label={isPaused ? "Resume client image slideshow" : "Pause client image slideshow"}
+        >
+          {isPaused ? "Resume photos" : "Pause photos"}
+        </button>
       </div>
       <div className={`${styles.imageCard} ${styles.rightImage}`}>
-        <Image src="/cta-happy-client-right.webp" alt="Illustrative scene of a smiling client discussing her new website with Ashraful" fill sizes="(max-width: 780px) 100vw, 27vw" />
+        <ClientImages side={1} activeIndex={activeIndex} />
       </div>
     </section>
   );

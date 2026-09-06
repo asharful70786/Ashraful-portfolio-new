@@ -25,7 +25,7 @@
   position: relative;
   z-index: 4;
   display: grid;
-  grid-template-columns: 1fr auto auto auto;
+  grid-template-columns: 1fr auto auto;
   align-items: start;
   gap: clamp(32px, 6vw, 96px);
   padding: 32px clamp(24px, 4vw, 64px);
@@ -38,7 +38,6 @@
 }
 
 .brand span { color: var(--gold-light); }
-.year { padding-top: 5px; font-size: 0.8rem; }
 .linkColumn { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
 .columnLabel { margin-bottom: 9px; color: var(--gold-light); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; }
 .footerSection a { color: inherit; text-decoration: none; transition: opacity 300ms ease; }
@@ -108,7 +107,6 @@
 @media (max-width: 640px) {
   .footerSection { min-height: 720px; max-height: 960px; }
   .footerHeader { grid-template-columns: 1fr auto auto; gap: 22px; padding: 26px 24px; }
-  .year { display: none; }
   .brand { font-size: 1.1rem; }
   .linkColumn { font-size: 0.72rem; gap: 7px; }
   .columnLabel { font-size: 0.52rem; }
