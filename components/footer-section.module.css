@@ -1,126 +1,129 @@
 .footerSection {
+  --footer-cream: #f4ead8;
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  padding: clamp(28px, 3.5vw, 48px) clamp(20px, 4vw, 64px) 20px;
-  border-top: 1px solid rgb(195 166 111 / 72%);
-  background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%), linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
-  color: #f4ead8;
+  height: 100svh;
+  min-height: 640px;
+  max-height: 1100px;
+  overflow: hidden;
+  border-top: 1px solid var(--gold);
+  background: var(--primary-dark);
+  color: var(--footer-cream);
 }
 
-.footerMain {
+.background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.background img { object-fit: cover; }
+
+.footerHeader {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  align-items: start;
+  gap: clamp(32px, 6vw, 96px);
+  padding: 32px clamp(24px, 4vw, 64px);
+}
+
+.brand {
+  width: fit-content;
+  font-size: 1.3rem;
+  letter-spacing: -0.05em;
+}
+
+.brand span { color: var(--gold-light); }
+.year { padding-top: 5px; font-size: 0.8rem; }
+.linkColumn { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; }
+.columnLabel { margin-bottom: 9px; color: var(--gold-light); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.footerSection a { color: inherit; text-decoration: none; transition: opacity 300ms ease; }
+.footerSection a:hover { opacity: 0.6; }
+.footerSection a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 6px; }
+
+.marquee {
+  position: absolute;
+  inset-inline: 0;
+  top: 20%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.marqueeTrack {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  padding-bottom: clamp(28px, 3vw, 42px);
-}
-
-.eyebrow,
-.footerMain h2,
-.footerBottom p {
-  margin: 0;
-}
-
-.eyebrow {
-  margin-bottom: 10px;
-  color: rgb(232 198 96 / 88%);
-  font-size: 0.66rem;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-}
-
-.footerMain h2 {
-  max-width: 660px;
+  width: max-content;
+  white-space: nowrap;
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  font-size: clamp(140px, 21vw, 340px);
   font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  line-height: 1.1;
+  letter-spacing: -0.065em;
+  animation: footer-marquee 30s linear infinite;
 }
 
-.backToTop {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid rgb(244 234 216 / 34%);
-  color: inherit;
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: border-color 180ms ease, color 180ms ease;
+.marqueeTrack span { flex: 0 0 auto; padding-right: 6vw; }
+.footerSection:hover .marqueeTrack,
+.footerSection:focus-within .marqueeTrack { animation-play-state: paused; }
+
+.portrait {
+  position: absolute;
+  z-index: 2;
+  top: 8%;
+  bottom: -12%;
+  left: 50%;
+  width: 60%;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
-.backToTop:hover,
-.backToTop:focus-visible {
-  border-color: #c9a227;
-  color: #e8c766;
-}
+.portrait img { object-fit: contain; object-position: center top; }
+.foreground { position: absolute; z-index: 3; inset: 55% 0 0; pointer-events: none; background: linear-gradient(transparent, var(--primary-dark) 84%); }
 
 .footerBottom {
+  position: absolute;
+  z-index: 4;
+  inset-inline: clamp(24px, 4vw, 64px);
+  bottom: 32px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding-top: 18px;
-  border-top: 1px solid rgb(244 234 216 / 14%);
-  color: rgb(244 234 216 / 58%);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gold);
+  font-size: 0.8rem;
+  line-height: 1.7;
 }
 
-.socialList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-}
+.footerBottom p { margin: 0; }
+.description span { color: var(--gold-light); }
+.signOff { text-align: right; }
+.signOff p { margin-top: 16px; font-size: 0.68rem; color: var(--footer-cream); }
+.backToTop { display: inline-flex; gap: 20px; align-items: center; }
+.backToTop span { color: var(--gold-light); font-size: 1.2rem; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
-.socialList a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 180ms ease;
-}
+@keyframes footer-marquee { to { transform: translateX(-50%); } }
 
-.socialList a:hover,
-.socialList a:focus-visible {
-  color: #f4ead8;
-}
-
-.backToTop:focus-visible,
-.socialList a:focus-visible {
-  outline: 2px solid rgb(201 162 39 / 82%);
-  outline-offset: 4px;
-}
-
-@media (max-width: 680px) {
-  .footerSection {
-    padding: 26px 16px 18px;
-  }
-
-  .footerMain {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 22px;
-    padding-bottom: 26px;
-  }
-
-  .footerMain h2 {
-    max-width: 440px;
-    font-size: clamp(1.65rem, 8vw, 2.35rem);
-  }
-
-  .footerBottom {
-    align-items: flex-start;
-    flex-direction: column-reverse;
-    gap: 16px;
-  }
+@media (max-width: 640px) {
+  .footerSection { min-height: 720px; max-height: 960px; }
+  .footerHeader { grid-template-columns: 1fr auto auto; gap: 22px; padding: 26px 24px; }
+  .year { display: none; }
+  .brand { font-size: 1.1rem; }
+  .linkColumn { font-size: 0.72rem; gap: 7px; }
+  .columnLabel { font-size: 0.52rem; }
+  .marquee { top: 28%; }
+  .marqueeTrack { font-size: clamp(110px, 28vw, 180px); }
+  .portrait { width: 100%; top: 23%; bottom: 0; }
+  .footerBottom { bottom: 24px; padding-top: 20px; gap: 16px; font-size: 0.68rem; }
+  .description { max-width: 170px; }
+  .signOff p { max-width: 125px; font-size: 0.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .backToTop,
-  .socialList a {
-    transition: none;
-  }
+  .marqueeTrack { animation: none; }
+  .footerSection a { transition: none; }
 }
