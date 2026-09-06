@@ -1,5 +1,5 @@
 import Image from "next/image";
-import portrait from "@/public/ashraful-footer-portrait.png";
+import portrait from "@/public/ashraful-footer-portrait-v2.png";
 import background from "@/public/ashraful-footer-background.png";
 import styles from "./footer-section.module.css";
 

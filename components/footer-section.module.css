@@ -66,9 +66,6 @@
 }
 
 .marqueeTrack span { flex: 0 0 auto; padding-right: 6vw; }
-.footerSection:hover .marqueeTrack,
-.footerSection:focus-within .marqueeTrack { animation-play-state: paused; }
-
 .portrait {
   position: absolute;
   z-index: 2;

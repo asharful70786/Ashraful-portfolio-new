@@ -16,7 +16,7 @@ export function ContactSection() {
   return (
     <section className={styles.contactSection} id="contact" aria-labelledby="contact-title">
       <div className={`${styles.imageCard} ${styles.leftImage}`}>
-        <Image src="/ashraful-contact-portrait-wide.png" alt="Ashraful smiling in a warm editorial portrait" fill sizes="(max-width: 780px) 100vw, 27vw" />
+        <Image src="/IMG/myimg/photo_2026-09-06_19-15-17.jpg" alt="Ashraful smiling in a genuine portrait" fill sizes="(max-width: 780px) 100vw, 27vw" />
       </div>
       <div className={styles.contentPanel}>
         <p className={styles.eyebrow}>Let&apos;s connect</p>
@@ -29,7 +29,7 @@ export function ContactSection() {
         </form>
       </div>
       <div className={`${styles.imageCard} ${styles.rightImage}`}>
-        <Image src="/ashraful-client-conversation.png" alt="Ashraful talking with a client over website wireframes" fill sizes="(max-width: 780px) 100vw, 27vw" />
+        <Image src="/IMG/myimg/photo_2026-09-06_19-15-17.jpg" alt="Ashraful smiling in a genuine portrait" fill sizes="(max-width: 780px) 100vw, 27vw" />
       </div>
     </section>
   );
