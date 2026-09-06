@@ -3,23 +3,8 @@
 import Image from "next/image";
 import styles from "./contact-section.module.css";
 
-const projectTypes = [
-  "Portfolio website",
-  "Business website",
-  "Landing page",
-  "SaaS / dashboard",
-  "Other",
-];
-
-const budgetRanges = [
-  "Under $1,000",
-  "$1,000 - $3,000",
-  "$3,000 - $5,000",
-  "$5,000+",
-];
-
 /**
- * Renders the contact/work-order section with a form and visual panel.
+ * Renders the editorial contact section with a minimal callback form.
  *
  * @returns {React.ReactNode} The contact section.
  */
@@ -29,103 +14,22 @@ export function ContactSection() {
   };
 
   return (
-    <section
-      className={styles.contactSection}
-      id="contact"
-      aria-labelledby="contact-title"
-    >
-      <div className={styles.mediaPanel}>
-        <Image
-          className={styles.portrait}
-          src="/ashraful-contact-portrait-wide.png"
-          alt="Portrait of Ashraful smiling in a warm editorial portrait"
-          fill
-          sizes="(max-width: 900px) 100vw, 42vw"
-          priority
-        />
-        <div className={styles.mediaOverlay} />
-        <div className={styles.mediaCaption}>
-          <p>Contact / Work Order</p>
-          <span>Clear brief. Fast reply. Calm process.</span>
-        </div>
+    <section className={styles.contactSection} id="contact" aria-labelledby="contact-title">
+      <div className={`${styles.imageCard} ${styles.leftImage}`}>
+        <Image src="/ashraful-contact-portrait-wide.png" alt="Ashraful smiling in a warm editorial portrait" fill sizes="(max-width: 780px) 100vw, 27vw" />
       </div>
-
       <div className={styles.contentPanel}>
-        <div className={styles.header}>
-          <p className={styles.eyebrow}>Start here</p>
-          <h2 id="contact-title" className={styles.title}>
-            We&apos;d love to hear from you
-          </h2>
-          <p className={styles.lead}>
-            Share the basics below and I&apos;ll get back within one working day with a clear next step.
-          </p>
-        </div>
-
+        <p className={styles.eyebrow}>Let&apos;s connect</p>
+        <h2 id="contact-title" className={styles.title}>Let&apos;s build something meaningful together.</h2>
+        <p className={styles.lead}>Tell me a little about yourself and I&apos;ll be in touch soon.</p>
         <form className={styles.form} onSubmit={handleSubmit}>
-          <div className={styles.fieldRow}>
-            <label className={styles.field}>
-              <span>Name</span>
-              <input type="text" name="name" placeholder="Your name" autoComplete="name" required />
-            </label>
-
-            <label className={styles.field}>
-              <span>Email / WhatsApp</span>
-              <input
-                type="text"
-                name="contact"
-                placeholder="Email or phone"
-                autoComplete="email"
-                required
-              />
-            </label>
-          </div>
-
-          <div className={styles.fieldRow}>
-            <label className={styles.field}>
-              <span>Project type</span>
-              <select name="projectType" defaultValue="" required>
-                <option value="" disabled>
-                  Select project type
-                </option>
-                {projectTypes.map((projectType) => (
-                  <option key={projectType} value={projectType}>
-                    {projectType}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className={styles.field}>
-              <span>Budget range</span>
-              <select name="budgetRange" defaultValue="" required>
-                <option value="" disabled>
-                  Select budget range
-                </option>
-                {budgetRanges.map((budgetRange) => (
-                  <option key={budgetRange} value={budgetRange}>
-                    {budgetRange}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          <label className={styles.field}>
-            <span>Project details</span>
-            <textarea
-              name="details"
-              rows="6"
-              placeholder="Tell me what you need, the timeline, and anything that would help me understand the scope."
-              required
-            />
-          </label>
-
-          <div className={styles.formFooter}>
-            <button className={styles.submitButton} type="submit">
-              Submit Work Order
-            </button>
-          </div>
+          <label className={styles.field}><span>Name</span><input type="text" name="name" placeholder="Your name" autoComplete="name" required /></label>
+          <label className={styles.field}><span>Phone</span><input type="tel" name="phone" placeholder="Your phone number" autoComplete="tel" required /></label>
+          <button className={styles.submitButton} type="submit">Submit</button>
         </form>
+      </div>
+      <div className={`${styles.imageCard} ${styles.rightImage}`}>
+        <Image src="/ashraful-client-conversation.png" alt="Ashraful talking with a client over website wireframes" fill sizes="(max-width: 780px) 100vw, 27vw" />
       </div>
     </section>
   );
