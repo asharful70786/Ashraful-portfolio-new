@@ -2,7 +2,7 @@
   width: 100%;
   padding: clamp(28px, 3vw, 44px) 24px clamp(24px, 2.5vw, 36px);
   color: #111b20;
-  background: #fff;
+  background: var(--surface-bg);
 }
 
 .container {
