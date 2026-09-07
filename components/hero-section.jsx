@@ -32,10 +32,7 @@ export function HeroSection() {
         </div>
 
         <div className={styles.heroCopy}>
-          <div className={styles.availability}>
-            <span aria-hidden="true" />
-            Available for select projects
-          </div>
+          
           <div className={styles.titleRow}>
             <h1 id="hero-title">ashraful</h1>
           </div>
