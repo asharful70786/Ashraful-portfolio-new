@@ -31,17 +31,14 @@ function ClientImages({ side, activeIndex }) {
  */
 export function ContactSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isPaused) return;
-
     const intervalId = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % imagePairs.length);
     }, 5000);
 
     return () => window.clearInterval(intervalId);
-  }, [isPaused]);
+  }, []);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -61,14 +58,6 @@ export function ContactSection() {
           <label className={styles.field}><span>Phone</span><input type="tel" name="phone" placeholder="Your phone number" autoComplete="tel" required /></label>
           <button className={styles.submitButton} type="submit">Submit</button>
         </form>
-        <button
-          className={styles.rotationButton}
-          type="button"
-          onClick={() => setIsPaused((paused) => !paused)}
-          aria-label={isPaused ? "Resume client image slideshow" : "Pause client image slideshow"}
-        >
-          {isPaused ? "Resume photos" : "Pause photos"}
-        </button>
       </div>
       <div className={`${styles.imageCard} ${styles.rightImage}`}>
         <ClientImages side={1} activeIndex={activeIndex} />
