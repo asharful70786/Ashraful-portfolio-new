@@ -18,14 +18,15 @@
   top: 0;
   left: 0;
   display: grid;
-  grid-template-columns: auto auto 1fr;
-  column-gap: clamp(28px, 3.4vw, 54px);
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(16px, 3.4vw, 54px);
   align-items: center;
   width: 100%;
   min-height: 76px;
   padding: 0 28px;
-  border-bottom: 1px solid color-mix(in srgb, var(--white) 54%, transparent);
-  color: var(--white);
+  border-bottom: 1px solid rgb(8 27 20 / 14%);
+  background: transparent;
+  color: var(--primary-dark);
   animation: reveal-down 700ms 120ms both;
 }
 
@@ -48,15 +49,18 @@
   width: auto;
   height: 54px;
   object-fit: contain;
+  filter: brightness(0);
+  opacity: 0.88;
 }
 
 .primaryNav {
+  justify-content: flex-start;
   gap: clamp(18px, 2.4vw, 42px);
 }
 
 .primaryNav a {
   position: relative;
-  color: color-mix(in srgb, var(--white) 76%, transparent);
+  color: #ffffff;
   font-size: 0.72rem;
   text-decoration: none;
   transition: color 180ms ease;
@@ -68,7 +72,7 @@
   bottom: -7px;
   left: 0;
   height: 1px;
-  background: var(--gold-light);
+  background: #ffffff;
   content: "";
   transform: scaleX(0);
   transform-origin: right;
@@ -77,7 +81,7 @@
 
 .primaryNav a:hover,
 .primaryNav a:focus-visible {
-  color: var(--white);
+  color: #ffffff;
 }
 
 .primaryNav a:hover::after,
@@ -96,10 +100,10 @@
   gap: 16px;
   min-height: 42px;
   padding: 0 18px;
-  border: 1px solid color-mix(in srgb, var(--white) 56%, transparent);
+  border: 1px solid var(--primary);
   border-radius: 5px;
-  background: #ffffff;
-  color: var(--primary-dark);
+  background: var(--primary);
+  color: #ffffff;
   font-size: 0.72rem;
   font-weight: 560;
   text-decoration: none;
@@ -108,8 +112,8 @@
 
 .contactButton:hover,
 .contactButton:focus-visible {
-  border-color: var(--gold-light);
-  background: #ffffff;
+  border-color: var(--primary-light);
+  background: var(--primary-light);
   transform: translateY(-2px);
 }
 
@@ -286,11 +290,12 @@
   }
 
   .header {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr);
   }
 
   .primaryNav {
-    display: none;
+    display: flex;
+    gap: clamp(12px, 3vw, 28px);
   }
 
   .titleRow {
