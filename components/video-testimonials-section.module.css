@@ -47,7 +47,7 @@
   max-width: none;
   margin: 0;
   color: var(--white);
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: clamp(1.45rem, 3.4vw, 3.2rem);
   font-weight: 400;
   line-height: 1;
@@ -120,7 +120,7 @@
   z-index: 2;
   margin: 0;
   color: var(--white);
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: clamp(1.15rem, 1.55vw, 1.52rem);
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -217,7 +217,7 @@
   border: 1px solid rgba(244, 240, 231, 0.2);
   border-radius: 50%;
   color: var(--white);
-  font-family: "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
 }

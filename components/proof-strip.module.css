@@ -16,12 +16,16 @@
   gap: 12px;
   justify-items: center;
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .eyebrow {
-  margin: 6px 0 0;
-  font-size: 0.85rem;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4d6660;
   line-height: 1.5;
 }
 
@@ -31,37 +35,39 @@
 
 .introduction h2 {
   margin: 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: clamp(2rem, 3.6vw, 3.35rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .introduction p {
-  max-width: 800px;
-  margin: 16px auto 0;
+  max-width: 760px;
+  margin: 14px auto 0;
   color: #565c60;
   font-size: 0.85rem;
-  line-height: 1.6;
+  line-height: 1.7;
+  text-wrap: pretty;
 }
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 40px);
+  gap: clamp(16px, 2vw, 28px);
   padding-right: 0;
 }
 
-.photoColumn:nth-child(2) { padding-top: 32px; }
-.photoColumn:nth-child(3) { padding-top: 52px; }
+.photoColumn:nth-child(2) { padding-top: 24px; }
+.photoColumn:nth-child(3) { padding-top: 48px; }
 
 .imageFrame {
   position: relative;
   height: clamp(140px, 14vw, 200px);
   margin: 0;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #f0f2f1;
 }
 
@@ -76,21 +82,24 @@
   margin-top: 20px;
   padding: 12px 21px;
   border-radius: 999px;
-  background: #093b56;
+  background: var(--primary);
   color: #fff;
   font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.4;
   text-decoration: none;
   transition: background-color 180ms ease;
 }
 
-.storyLink:hover { background: #145674; }
-.storyLink:focus-visible { outline: 2px solid #093b56; outline-offset: 5px; }
+.storyLink:hover { background: var(--primary-light); }
+.storyLink:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
 
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: clamp(24px, 2.5vw, 36px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid #e9eeeb;
 }
 
 .metric {
@@ -121,9 +130,10 @@
 
 .metric dd {
   margin: 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: clamp(2.6rem, 4.5vw, 4.2rem);
-  font-weight: 700;
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: -0.04em;
 }
