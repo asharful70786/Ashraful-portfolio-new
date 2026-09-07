@@ -19,14 +19,12 @@
 }
 
 .chatPrompt {
-  border: 1px solid color-mix(in srgb, var(--white) 8%, transparent);
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--ink) 32%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-.chatPrompt {
-  padding: 17px 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(8, 27, 20, 0.52);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
 }
 
 .chatLabel {
@@ -41,19 +39,19 @@
 }
 
 .chatPrompt h2 {
-  max-width: 190px;
+  max-width: 220px;
   margin: 0 0 10px;
-  font-size: clamp(1rem, 1.15vw, 1.2rem);
-  font-weight: 440;
-  line-height: 1.05;
+  font-size: clamp(1.02rem, 1.18vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.15;
   letter-spacing: -0.035em;
 }
 
 .chatPrompt p {
-  max-width: 210px;
+  max-width: 220px;
   margin: 0;
-  color: color-mix(in srgb, var(--white) 58%, transparent);
-  font-size: 0.65rem;
+  color: color-mix(in srgb, var(--white) 65%, transparent);
+  font-size: 0.68rem;
   line-height: 1.5;
 }
 
@@ -66,7 +64,7 @@
   max-height: 33vh;
   padding: 24px 4px 16px 0;
   overflow-y: auto;
-  scrollbar-color: color-mix(in srgb, var(--white) 22%, transparent) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
   scrollbar-width: thin;
 }
 
@@ -79,17 +77,18 @@
 .message > span {
   display: block;
   margin-bottom: 5px;
-  color: color-mix(in srgb, var(--white) 42%, transparent);
-  font-size: 0.56rem;
+  color: color-mix(in srgb, var(--white) 48%, transparent);
+  font-size: 0.58rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .message p {
   margin: 0;
-  padding: 10px 12px;
-  font-size: 0.75rem;
-  line-height: 1.45;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  line-height: 1.48;
 }
 
 .user {
@@ -101,9 +100,10 @@
 }
 
 .user p {
-  border: 1px solid color-mix(in srgb, var(--white) 12%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 8px 8px 2px 8px;
-  background: color-mix(in srgb, var(--white) 12%, transparent);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
 }
 
 .assistant {
@@ -112,24 +112,26 @@
 
 .assistant p {
   padding-left: 0;
-  color: color-mix(in srgb, var(--white) 78%, transparent);
+  color: color-mix(in srgb, var(--white) 84%, transparent);
 }
 
 .composer {
   display: flex;
   align-items: flex-end;
   gap: 10px;
-  padding: 8px 8px 8px 15px;
-  border: 1px solid color-mix(in srgb, var(--white) 20%, transparent);
+  padding: 8px 8px 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--white) 8%, transparent);
-  backdrop-filter: blur(14px);
-  transition: border-color 180ms ease, background 180ms ease;
+  background: rgba(8, 27, 20, 0.55);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
 }
 
 .composer:focus-within {
-  border-color: color-mix(in srgb, var(--white) 62%, transparent);
-  background: color-mix(in srgb, var(--white) 11%, transparent);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(8, 27, 20, 0.7);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(201, 162, 39, 0.15);
 }
 
 .composer textarea {
@@ -142,12 +144,12 @@
   outline: 0;
   background: transparent;
   color: var(--white);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.4;
 }
 
 .composer textarea::placeholder {
-  color: color-mix(in srgb, var(--white) 38%, transparent);
+  color: color-mix(in srgb, var(--white) 44%, transparent);
 }
 
 .composer button {
@@ -159,7 +161,7 @@
   border: 1px solid var(--white);
   border-radius: 5px;
   background: var(--white);
-  color: var(--ink);
+  color: var(--primary-dark);
   cursor: pointer;
   transition: filter 180ms ease, opacity 180ms ease, transform 180ms ease;
 }
@@ -181,7 +183,7 @@
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.6;
+  stroke-width: 1.8;
 }
 
 .srOnly {
@@ -238,15 +240,15 @@
   .composer {
     margin-top: 0;
     padding: 10px 10px 10px 14px;
-    border-color: color-mix(in srgb, var(--white) 22%, transparent);
+    border-color: rgba(255, 255, 255, 0.24);
     border-radius: 12px;
-    background: color-mix(in srgb, var(--ink) 42%, transparent);
-    backdrop-filter: none;
+    background: rgba(8, 27, 20, 0.72);
+    backdrop-filter: blur(12px);
   }
 
   .composer textarea {
     min-height: 44px;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
   }
 
   .composer button {
@@ -270,9 +272,9 @@
     place-items: center;
     width: 34px;
     height: 34px;
-    border: 1px solid color-mix(in srgb, var(--white) 24%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--ink) 48%, transparent);
+    background: rgba(8, 27, 20, 0.75);
     color: var(--white);
     cursor: pointer;
     backdrop-filter: blur(10px);
@@ -288,8 +290,8 @@
   .closeButton:hover,
   .closeButton:focus-visible {
     transform: translateY(-1px);
-    border-color: color-mix(in srgb, var(--white) 44%, transparent);
-    background: color-mix(in srgb, var(--ink) 58%, transparent);
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(8, 27, 20, 0.9);
   }
 
   .chat[data-chat-active="true"] .chatLead {

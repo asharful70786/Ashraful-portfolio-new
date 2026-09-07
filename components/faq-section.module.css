@@ -2,17 +2,21 @@
   position: relative;
   font-family: var(--font-inter), sans-serif;
   margin: 0;
-  padding: clamp(66px, 8vw, 116px) clamp(18px, 4vw, 56px) clamp(74px, 8vw, 124px);
+  padding: clamp(72px, 8.5vw, 128px) clamp(20px, 4vw, 64px) clamp(80px, 9vw, 136px);
   overflow: hidden;
-  border-top: 1px solid rgb(195 166 111 / 72%);
+  border-top: 1px solid rgba(195, 166, 111, 0.72);
   border-bottom: 0;
   border-left: 0;
   border-right: 0;
-  border-right: 0;
-  border-left: 0;
   border-radius: 0;
   background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%), linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
   color: var(--white);
+}
+
+.anchorOffset {
+  position: absolute;
+  top: -80px;
+  left: 0;
 }
 
 .faqSection::before {
@@ -38,7 +42,7 @@
   display: grid;
   justify-items: center;
   max-width: 980px;
-  margin: 0 auto clamp(24px, 3vw, 38px);
+  margin: 0 auto clamp(32px, 4vw, 52px);
   text-align: center;
 }
 
@@ -46,12 +50,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 0;
   margin: 0 0 16px;
   padding: 0;
-  color: #b07b37;
-  font-size: 0.7rem;
-  font-weight: 600;
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -59,89 +62,114 @@
 .title {
   margin: 0;
   color: var(--white);
-  font-size: clamp(2.05rem, 4vw, 3.9rem);
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
   font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.06em;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
 }
 
 .lead {
   max-width: 680px;
   margin: 16px 0 0;
-  color: color-mix(in srgb, var(--white) 72%, transparent);
-  font-size: clamp(0.92rem, 1vw, 1.06rem);
+  color: color-mix(in srgb, var(--white) 74%, transparent);
+  font-size: clamp(0.92rem, 1.05vw, 1.06rem);
   line-height: 1.6;
 }
 
 .accordion {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(20px, 2.2vw, 28px);
   width: min(100%, 1440px);
   margin-inline: auto;
 }
 
 .item {
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 16px;
-  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
   transition:
-    transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
-    background 220ms ease;
+    transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    background 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
 }
 
 .item:hover,
-.item:focus-within,
+.item:focus-within {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .isOpen {
-  transform: translateY(-2px);
-  background: rgb(255 255 255 / 14%);
+  border-color: rgba(201, 162, 39, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
 }
 
 .questionButton {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   width: 100%;
-  padding: 22px 24px 22px 28px;
+  padding: clamp(24px, 2.8vw, 32px) clamp(22px, 2.8vw, 36px);
   border: 0;
   background: transparent;
   color: var(--white);
   cursor: pointer;
   text-align: left;
+  transition: color 180ms ease;
 }
 
 .questionButton span:first-child {
-  font-size: clamp(1rem, 1.1vw, 1.2rem);
-  font-weight: 600;
+  font-size: clamp(1.04rem, 1.18vw, 1.22rem);
+  font-weight: 500;
   line-height: 1.35;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .questionButton:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--gold) 70%, #ffffff);
+  outline: 2px solid var(--gold-light);
   outline-offset: 3px;
 }
 
 .icon {
   position: relative;
   display: grid;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--white);
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.item:hover .icon,
+.isOpen .icon {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.isOpen .icon {
+  transform: rotate(90deg);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
 }
 
 .iconBar,
 .iconBarVertical {
   position: absolute;
-  width: 13px;
+  width: 14px;
   height: 2px;
   border-radius: 999px;
   background: currentColor;
-  transition: transform 180ms ease, opacity 180ms ease;
+  transition: transform 220ms ease, opacity 220ms ease;
 }
 
 .iconBarVertical {
@@ -154,51 +182,79 @@
 }
 
 .answerWrap {
-  padding: 0 24px 22px 28px;
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 300ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.isOpen .answerWrap {
+  grid-template-rows: 1fr;
+}
+
+.answerInner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .answer {
-  max-width: 680px;
+  max-width: 740px;
   margin: 0;
-  color: color-mix(in srgb, var(--white) 72%, transparent);
+  padding: 0 clamp(22px, 2.8vw, 36px) clamp(24px, 2.8vw, 34px) clamp(22px, 2.8vw, 36px);
+  color: color-mix(in srgb, var(--white) 78%, transparent);
   font-size: 0.96rem;
-  line-height: 1.65;
+  line-height: 1.7;
+}
+
+@media (max-width: 880px) {
+  .accordion {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
 }
 
 @media (max-width: 720px) {
   .faqSection {
-    margin-inline: 0;
-    border-left: 0;
-    border-right: 0;
-    border-radius: 0;
-    padding-inline: 14px;
-  }
-
-  .accordion {
-    grid-template-columns: 1fr;
+    padding-inline: 16px;
+    padding-block: 56px 68px;
   }
 
   .intro {
-    margin-bottom: 18px;
+    margin-bottom: 24px;
   }
 
   .questionButton {
-    padding: 18px 16px 18px 18px;
+    padding: 20px 20px;
+    gap: 16px;
   }
 
-  .answerWrap {
-    padding: 0 16px 18px 18px;
+  .answer {
+    padding: 0 20px 22px 20px;
+    font-size: 0.92rem;
   }
 
   .questionButton span:first-child {
     font-size: 0.98rem;
   }
+
+  .icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+  }
+
+  .iconBar,
+  .iconBarVertical {
+    width: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .item,
+  .icon,
   .iconBar,
-  .iconBarVertical {
+  .iconBarVertical,
+  .answerWrap {
     transition: none;
   }
 

@@ -21,7 +21,7 @@ const proofMetrics = [
  */
 export function ProofStrip(_props) {
   return (
-    <section className={styles.proofStrip} id="proof" aria-labelledby="proof-title">
+    <section className={styles.proofStrip} id="about" aria-labelledby="proof-title">
       <div className={styles.container}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>Behind the work</p>

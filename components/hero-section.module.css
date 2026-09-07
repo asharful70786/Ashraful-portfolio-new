@@ -17,51 +17,38 @@
   z-index: 20;
   top: 0;
   left: 0;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: clamp(16px, 3.4vw, 54px);
+  display: flex;
+  justify-content: flex-end;
   align-items: center;
   width: 100%;
   min-height: 76px;
-  padding: 0 28px;
-  border-bottom: 1px solid rgb(8 27 20 / 14%);
-  background: transparent;
-  color: var(--primary-dark);
+  padding: 0 clamp(20px, 3.4vw, 48px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(8, 27, 20, 0.65) 0%, rgba(8, 27, 20, 0.2) 80%, transparent 100%);
+  backdrop-filter: blur(12px);
+  color: var(--white);
   animation: reveal-down 700ms 120ms both;
 }
 
-.brand,
-.primaryNav,
-.headerEnd,
-.contactButton {
+.headerEnd {
   display: flex;
   align-items: center;
-}
-
-.brand {
-  width: fit-content;
-  gap: 10px;
-  color: inherit;
-  text-decoration: none;
-}
-
-.brandMark {
-  width: auto;
-  height: 54px;
-  object-fit: contain;
-  filter: brightness(0);
-  opacity: 0.88;
+  justify-content: flex-end;
+  gap: clamp(20px, 2.8vw, 44px);
 }
 
 .primaryNav {
-  justify-content: flex-start;
-  gap: clamp(18px, 2.4vw, 42px);
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 36px);
 }
 
 .primaryNav a {
   position: relative;
-  color: #ffffff;
-  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-decoration: none;
   transition: color 180ms ease;
 }
@@ -69,10 +56,10 @@
 .primaryNav a::after {
   position: absolute;
   right: 0;
-  bottom: -7px;
+  bottom: -6px;
   left: 0;
-  height: 1px;
-  background: #ffffff;
+  height: 1.5px;
+  background: var(--gold-light);
   content: "";
   transform: scaleX(0);
   transform-origin: right;
@@ -90,31 +77,44 @@
   transform-origin: left;
 }
 
-.headerEnd {
-  justify-content: flex-end;
-  gap: 22px;
+.contactButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 5px;
+  background: #ffffff;
+  color: var(--primary-dark);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
-.contactButton {
-  justify-content: center;
-  gap: 16px;
-  min-height: 42px;
-  padding: 0 18px;
-  border: 1px solid var(--primary);
-  border-radius: 5px;
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 560;
-  text-decoration: none;
-  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+.contactArrow {
+  display: inline-block;
+  font-size: 0.88rem;
+  line-height: 1;
+  transition: transform 180ms ease;
 }
 
 .contactButton:hover,
 .contactButton:focus-visible {
-  border-color: var(--primary-light);
-  background: var(--primary-light);
+  border-color: var(--gold-light);
+  background: #ffffff;
+  color: var(--primary-dark);
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 162, 39, 0.25);
+}
+
+.contactButton:hover .contactArrow,
+.contactButton:focus-visible .contactArrow {
+  transform: translate(2px, -2px);
 }
 
 .portraitPanel {
@@ -158,21 +158,30 @@
 }
 
 .availability {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
-  color: color-mix(in srgb, var(--white) 74%, transparent);
+  width: fit-content;
+  margin-bottom: 14px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 0.68rem;
-  letter-spacing: 0.09em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .availability span {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--white);
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+  animation: pulse-dot 2.2s infinite cubic-bezier(0.4, 0, 0.6, 1);
 }
 
 .titleRow {
@@ -284,31 +293,21 @@
   }
 }
 
-@media (max-width: 1040px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.7fr) minmax(310px, 1fr);
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
   }
-
-  .header {
-    grid-template-columns: auto minmax(0, 1fr);
+  70% {
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
   }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
 
+@media (max-width: 860px) {
   .primaryNav {
-    display: flex;
-    gap: clamp(12px, 3vw, 28px);
-  }
-
-  .titleRow {
-    display: block;
-  }
-
-  .titleRow h1 {
-    font-size: clamp(4.5rem, 10vw, 8rem);
-  }
-
-  .titleRow span {
-    display: block;
-    margin-top: 16px;
+    display: none;
   }
 }
 
@@ -329,6 +328,11 @@
   .contactButton {
     min-height: 38px;
     padding: 0 14px;
+    font-size: 0.7rem;
+  }
+
+  .titleRow {
+    display: block;
   }
 
   .portraitPanel {
@@ -347,16 +351,13 @@
     left: 20px;
   }
 
-  .availability {
-    margin-bottom: 14px;
-  }
-
   .titleRow h1 {
-    font-size: clamp(4.6rem, 23vw, 7.6rem);
+    font-size: clamp(4.4rem, 18vw, 7.6rem);
   }
 
   .titleRow span {
-    margin-top: 14px;
+    display: block;
+    margin-top: 12px;
     font-size: 0.82rem;
   }
 
@@ -407,7 +408,9 @@
     animation: none;
   }
 
-  .contactButton {
+  .contactButton,
+  .availability span {
     transition: none;
+    animation: none;
   }
 }

@@ -63,6 +63,7 @@ export function ServicesSection() {
                 sizes="(max-width: 900px) 100vw, 33vw"
                 priority={index === 0}
               />
+              <span className={styles.serviceBadge}>0{index + 1}</span>
             </div>
 
             <div className={styles.cardBody}>
@@ -79,6 +80,7 @@ export function ServicesSection() {
         </p>
         <a className={styles.footerLink} href="#contact">
           Discuss your project
+          <span className={styles.footerArrow} aria-hidden="true">↗</span>
         </a>
       </div>
     </section>

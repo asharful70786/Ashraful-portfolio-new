@@ -31,6 +31,7 @@ function ClientImages({ side, activeIndex }) {
  */
 export function ContactSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
@@ -42,6 +43,7 @@ export function ContactSection() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    setIsSubmitted(true);
   };
 
   return (
@@ -51,13 +53,42 @@ export function ContactSection() {
       </div>
       <div className={styles.contentPanel}>
         <p className={styles.eyebrow}>Let&apos;s connect</p>
-        <h2 id="contact-title" className={styles.title}>Let&apos;s build something meaningful together.</h2>
-        <p className={styles.lead}>Tell me a little about yourself and I&apos;ll be in touch soon.</p>
-        <form className={styles.form} onSubmit={handleSubmit}>
-          <label className={styles.field}><span>Name</span><input type="text" name="name" placeholder="Your name" autoComplete="name" required /></label>
-          <label className={styles.field}><span>Phone</span><input type="tel" name="phone" placeholder="Your phone number" autoComplete="tel" required /></label>
-          <button className={styles.submitButton} type="submit">Submit</button>
-        </form>
+        <h2 id="contact-title" className={styles.title}>
+          Let&apos;s build something meaningful together.
+        </h2>
+        <p className={styles.lead}>
+          Tell me a little about yourself and I&apos;ll be in touch soon.
+        </p>
+
+        {isSubmitted ? (
+          <div className={styles.successMessage} role="status">
+            <div className={styles.successCheck}>✓</div>
+            <h3>Thank you!</h3>
+            <p>Your message has been received. I&apos;ll be in touch within 24 hours.</p>
+            <button
+              type="button"
+              className={styles.resetButton}
+              onClick={() => setIsSubmitted(false)}
+            >
+              Send another message
+            </button>
+          </div>
+        ) : (
+          <form className={styles.form} onSubmit={handleSubmit}>
+            <label className={styles.field}>
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your name" autoComplete="name" required />
+            </label>
+            <label className={styles.field}>
+              <span>Phone</span>
+              <input type="tel" name="phone" placeholder="Your phone number" autoComplete="tel" required />
+            </label>
+            <button className={styles.submitButton} type="submit">
+              Send Message
+              <span className={styles.buttonArrow} aria-hidden="true">↗</span>
+            </button>
+          </form>
+        )}
       </div>
       <div className={`${styles.imageCard} ${styles.rightImage}`}>
         <ClientImages side={1} activeIndex={activeIndex} />

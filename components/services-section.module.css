@@ -1,10 +1,9 @@
 .servicesSection {
   width: 100%;
   margin: 0;
-  padding: clamp(28px, 4vw, 56px) clamp(16px, 3.2vw, 40px)
-    clamp(32px, 4.2vw, 60px);
+  padding: clamp(48px, 6vw, 92px) clamp(20px, 3.4vw, 48px) clamp(52px, 6.5vw, 96px);
   overflow: hidden;
-  border-top: 1px solid rgb(195 166 111 / 72%);
+  border-top: 1px solid rgba(195, 166, 111, 0.72);
   border-bottom: 0;
   background: radial-gradient(circle at 80% 18%, color-mix(in srgb, var(--gold) 11%, transparent) 0, transparent 24%), linear-gradient(135deg, #081b14 0%, #0c2219 56%, #06130f 100%);
   color: var(--white);
@@ -16,13 +15,13 @@
   align-items: flex-end;
   justify-content: center;
   gap: 18px 26px;
-  margin-bottom: clamp(20px, 3vw, 34px);
+  margin-bottom: clamp(32px, 4.2vw, 54px);
 }
 
 .titleRow {
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: 14px;
   flex: 1 1 520px;
   max-width: 760px;
 }
@@ -31,56 +30,28 @@
   margin: 0;
   color: var(--white);
   font-family: var(--font-inter), sans-serif;
-  font-size: clamp(2rem, 2.7vw, 3.2rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  font-size: clamp(2.2rem, 3.2vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-align: center;
 }
 
 .sectionLead {
   max-width: 680px;
   margin: 0;
-  color: color-mix(in srgb, var(--white) 74%, transparent);
-  font-size: clamp(0.92rem, 1vw, 1.02rem);
-  line-height: 1.55;
+  color: color-mix(in srgb, var(--white) 76%, transparent);
+  font-size: clamp(0.92rem, 1.05vw, 1.04rem);
+  line-height: 1.6;
   text-align: center;
-}
-
-.footerLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid color-mix(in srgb, var(--white) 44%, transparent);
-  border-radius: 999px;
-  color: var(--white);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  transition:
-    transform 180ms ease,
-    background 180ms ease,
-    color 180ms ease;
-}
-
-.footerLink:hover,
-.footerLink:focus-visible {
-  transform: translateY(-2px);
-  background: #1b1512;
-  color: #ffffff;
-}
-
-.footerLink:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--gold) 66%, #ffffff);
-  outline-offset: 3px;
 }
 
 .servicesGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(18px, 2.2vw, 28px);
+  max-width: 1380px;
+  margin-inline: auto;
 }
 
 .serviceCard {
@@ -88,72 +59,138 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, #dacdc0 76%, transparent);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  transition: transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.serviceCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 162, 39, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
 .mediaFrame {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #ddd4c7;
+  background: #15251e;
+}
+
+.serviceBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(8, 27, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
 .mediaImage {
   object-fit: cover;
   transform: scale(1.01);
-  transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition: transform 480ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .serviceCard:hover .mediaImage,
 .serviceCard:focus-within .mediaImage {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .cardBody {
   display: grid;
   gap: 10px;
-  padding: 18px 18px 20px;
+  padding: 22px 22px 24px;
 }
 
 .serviceTitle {
   margin: 0;
   color: var(--white);
   font-family: var(--font-inter), sans-serif;
-  font-size: clamp(1.25rem, 1.45vw, 1.65rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.05em;
+  font-size: clamp(1.25rem, 1.45vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
 }
 
 .serviceDescription {
   margin: 0;
   color: color-mix(in srgb, var(--white) 72%, transparent);
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .footerRow {
   display: flex;
   flex-direction: column;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px 24px;
-  margin-top: 24px;
-  padding-top: 18px;
+  gap: 18px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 20px;
 }
 
 .footerNote {
-  max-width: 760px;
+  max-width: 720px;
   margin: 0;
   text-align: center;
-  color: color-mix(in srgb, var(--white) 68%, transparent);
+  color: color-mix(in srgb, var(--white) 70%, transparent);
   font-size: 0.92rem;
-  line-height: 1.55;
+  line-height: 1.6;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.footerArrow {
+  display: inline-block;
+  font-size: 0.88rem;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.footerLink:hover,
+.footerLink:focus-visible {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--primary-dark);
+  box-shadow: 0 6px 20px rgba(201, 162, 39, 0.25);
+}
+
+.footerLink:hover .footerArrow,
+.footerLink:focus-visible .footerArrow {
+  transform: translate(2px, -2px);
+}
+
+.footerLink:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 @media (max-width: 1040px) {
@@ -164,7 +201,7 @@
 
 @media (max-width: 720px) {
   .servicesSection {
-    padding-inline: 12px;
+    padding-inline: 16px;
   }
 
   .headerRow {
@@ -180,25 +217,28 @@
   }
 
   .cardBody {
-    padding: 16px 16px 18px;
+    padding: 18px 18px 20px;
   }
 
   .sectionTitle {
-    font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
   }
 
   .serviceDescription,
   .footerNote {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mediaImage,
-  .footerLink {
+  .footerLink,
+  .footerArrow,
+  .serviceCard {
     transition: none;
   }
 
+  .serviceCard:hover,
   .serviceCard:hover .mediaImage,
   .serviceCard:focus-within .mediaImage,
   .footerLink:hover,

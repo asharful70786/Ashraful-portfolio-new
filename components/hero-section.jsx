@@ -38,7 +38,6 @@ export function HeroSection() {
           </div>
           <div className={styles.titleRow}>
             <h1 id="hero-title">ashraful</h1>
-            <span>digital studio</span>
           </div>
           <p>I design and build websites that turn attention into business.</p>
         </div>

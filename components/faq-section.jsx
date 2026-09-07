@@ -50,6 +50,7 @@ export function FaqSection() {
 
   return (
     <section className={styles.faqSection} id="faq" aria-labelledby="faq-title">
+      <div id="pricing" className={styles.anchorOffset} aria-hidden="true" />
       <div className={styles.intro}>
         <p className={styles.eyebrow}>FAQ</p>
         <h2 id="faq-title" className={styles.title}>
@@ -86,9 +87,10 @@ export function FaqSection() {
                 id={`faq-panel-${index}`}
                 role="region"
                 aria-labelledby={`faq-button-${index}`}
-                hidden={!isOpen}
               >
-                <p className={styles.answer}>{faq.answer}</p>
+                <div className={styles.answerInner}>
+                  <p className={styles.answer}>{faq.answer}</p>
+                </div>
               </div>
             </article>
           );

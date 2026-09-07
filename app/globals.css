@@ -27,6 +27,7 @@
 html {
   background: var(--surface-bg);
   scroll-behavior: smooth;
+  scroll-padding-top: clamp(72px, 8.5vw, 92px);
 }
 
 body {
@@ -35,6 +36,8 @@ body {
   background: var(--surface-bg);
   color: var(--ink);
   font-family: var(--font-inter), sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -52,4 +55,21 @@ a {
 ::selection {
   background: var(--gold-light);
   color: var(--primary-dark);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 45, 34, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 45, 34, 0.48);
 }

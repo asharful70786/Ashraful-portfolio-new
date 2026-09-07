@@ -112,14 +112,16 @@ export function VideoTestimonialsSection() {
   return (
     <section
       className={styles.testimonialsSection}
-      id="testimonials"
+      id="work"
       aria-labelledby="video-testimonials-title"
     >
+      <div id="testimonials" className={styles.anchorOffset} aria-hidden="true" />
       <div className={styles.header}>
         <div className={styles.headingBlock}>
-          <h1 id="video-testimonials-title" className={styles.title}>
+          <p className={styles.eyebrow}>Client Stories</p>
+          <h2 id="video-testimonials-title" className={styles.title}>
             Good work speaks. Great partners say more.
-          </h1>
+          </h2>
         </div>
         <div className={styles.controls} aria-label="Testimonial navigation">
           <button
@@ -186,7 +188,6 @@ export function VideoTestimonialsSection() {
                       </svg>
                     )}
                   </button>
-
                 </div>
 
                 <div className={styles.person}>
@@ -200,7 +201,6 @@ export function VideoTestimonialsSection() {
           })}
         </div>
       </div>
-
     </section>
   );
 }
