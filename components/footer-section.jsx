@@ -3,12 +3,6 @@ import portrait from "@/public/ashraful-footer-portrait-v2.png";
 import background from "@/public/ashraful-footer-background.png";
 import styles from "./footer-section.module.css";
 
-const siteLinks = [
-  { label: "Story", href: "#top" },
-  { label: "Services", href: "#services" },
-  { label: "Message", href: "#contact" },
-];
-
 const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "Instagram", href: "https://instagram.com/" },
@@ -30,11 +24,6 @@ export function FooterSection(props = {}) {
         <Image src={background} alt="" fill sizes="100vw" />
       </div>
       <div className={styles.footerHeader}>
-        <a className={styles.brand} href="#top">Ashraful<span aria-hidden="true">.</span></a>
-        <nav className={styles.linkColumn} aria-label="Footer navigation">
-          <span className={styles.columnLabel}>Site index</span>
-          {siteLinks.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}
-        </nav>
         <nav className={styles.linkColumn} aria-label="Social links">
           <span className={styles.columnLabel}>Find me</span>
           {socialLinks.map((link) => (

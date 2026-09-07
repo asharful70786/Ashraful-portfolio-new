@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/hero-section";
+import { ClientGallerySection } from "@/components/client-gallery-section";
 import { ContactSection } from "@/components/contact-section";
 import { FooterSection } from "@/components/footer-section";
 import { FaqSection } from "@/components/faq-section";
@@ -16,7 +17,8 @@ export default function Home() {
     <>
       <main>
         <HeroSection />
-        <ProofStrip />
+        <ClientGallerySection />
+        
         <ServicesSection />
         <VideoTestimonialsSection />
         <FaqSection />
