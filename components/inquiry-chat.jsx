@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { SharedHeading } from "./shared-heading";
 import styles from "./inquiry-chat.module.css";
-
-const automatedReply = "This feature will be enabled soon.";
 
 function ArrowIcon() {
   return (
@@ -15,7 +13,7 @@ function ArrowIcon() {
 }
 
 /**
- * Renders a local-only project inquiry conversation.
+ * Renders an AI-powered project inquiry conversation.
  *
  * @returns {React.ReactNode} The interactive inquiry chat.
  */
@@ -23,49 +21,41 @@ export function InquiryChat() {
   const [draft, setDraft] = useState("");
   const [hasStarted, setHasStarted] = useState(false);
   const [messages, setMessages] = useState([]);
-  const nextIdRef = useRef(1);
-  const timersRef = useRef([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  useEffect(() => {
-    const timers = timersRef.current;
-
-    return () => {
-      timers.forEach((timer) => window.clearTimeout(timer));
-    };
-  }, []);
-
-  const submitMessage = () => {
+  const submitMessage = async () => {
     const content = draft.trim();
 
-    if (!content) {
+    if (!content || isLoading) {
       return;
     }
 
-    const userMessage = {
-      id: nextIdRef.current,
-      role: "user",
-      content,
-    };
-
-    nextIdRef.current += 1;
+    const nextMessages = [...messages, { role: "user", content }];
     setDraft("");
-    setMessages((currentMessages) => [...currentMessages, userMessage]);
+    setMessages(nextMessages);
+    setHasStarted(true);
+    setErrorMessage("");
+    setIsLoading(true);
 
-    const timer = window.setTimeout(() => {
-      const assistantMessage = {
-        id: nextIdRef.current,
-        role: "assistant",
-        content: automatedReply,
-      };
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: nextMessages }),
+      });
+      const result = await response.json();
 
-      nextIdRef.current += 1;
-      setMessages((currentMessages) => [
-        ...currentMessages,
-        assistantMessage,
-      ]);
-    }, 460);
+      if (!response.ok) {
+        throw new Error(result.error || "The assistant could not respond.");
+      }
 
-    timersRef.current.push(timer);
+      setMessages([...nextMessages, { role: "assistant", content: result.message }]);
+    } catch (error) {
+      setErrorMessage(error.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleSubmit = (event) => {
@@ -118,16 +108,18 @@ export function InquiryChat() {
 
       <div className={styles.conversation} aria-live="polite">
         {messages.length > 0 ? (
-          messages.map((message) => (
+          messages.map((message, index) => (
             <div
               className={`${styles.message} ${styles[message.role]}`}
-              key={message.id}
+              key={`${message.role}-${index}`}
             >
               <span>{message.role === "user" ? "You" : "Ashraful"}</span>
               <p>{message.content}</p>
             </div>
           ))
         ) : null}
+        {isLoading ? <p className={styles.loadingMessage}>Thinking…</p> : null}
+        {errorMessage ? <p className={styles.errorMessage}>{errorMessage}</p> : null}
       </div>
 
       <form className={styles.composer} onSubmit={handleSubmit}>

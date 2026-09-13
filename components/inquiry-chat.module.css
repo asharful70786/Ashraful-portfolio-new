@@ -115,6 +115,21 @@
   color: color-mix(in srgb, var(--white) 84%, transparent);
 }
 
+.loadingMessage,
+.errorMessage {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.loadingMessage {
+  color: color-mix(in srgb, var(--white) 58%, transparent);
+}
+
+.errorMessage {
+  color: #f1c6ad;
+}
+
 .composer {
   display: flex;
   align-items: flex-end;
