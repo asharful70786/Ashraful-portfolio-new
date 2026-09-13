@@ -5,39 +5,34 @@ import styles from "./client-gallery-section.module.css";
 const galleryCards = [
   {
     id: "field",
-    title: "On-the-go Operations",
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&fm=jpg&q=80&w=800",
-    alt: "Field manager managing systems on a digital tablet",
+    title: "Retail",
+    image: "/generated/industry-retail.png",
+    alt: "Retail shop owner helping a customer at checkout",
   },
   {
     id: "logistics",
-    title: "Smart Logistics",
-    image:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&fm=jpg&q=80&w=800",
-    alt: "Warehouse supervisor tracking orders on a handheld tablet",
+    title: "Logistics",
+    image: "/generated/industry-logistics.png",
+    alt: "Logistics worker checking inventory in a warehouse",
   },
   {
     id: "founder",
-    title: "Remote Studio",
-    image:
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&fm=jpg&q=80&w=800",
-    alt: "Creative founder running business operations on a laptop in a bright studio",
+    title: "Professional Services",
+    image: "/generated/industry-services.png",
+    alt: "Professional services business owner in a modest office",
     isFeatured: true,
   },
   {
     id: "boardroom",
-    title: "Executive Strategy",
-    image:
-      "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&fm=jpg&q=80&w=800",
-    alt: "Corporate team presenting dashboard insights around a digital display",
+    title: "Home Services",
+    image: "/generated/industry-home-service.png",
+    alt: "Home-service professional reviewing work with a client",
   },
   {
     id: "analytics",
-    title: "Financial Engineering",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&fm=jpg&q=80&w=800",
-    alt: "Dual screen workstation running analytics and financial monitors",
+    title: "Operations",
+    image: "/generated/industry-dashboard.png",
+    alt: "Laptop displaying a clean analytics dashboard on a warm desk",
   },
 ];
 
@@ -55,9 +50,9 @@ export function ClientGallerySection() {
     >
       <SharedHeading
         className={styles.intro}
-        subheading="Global Success Stories"
-        heading="Driving Impact Across Industries"
-        description="Our clients work from everywhere after they work with the power of systems."
+        subheading="WHO I BUILD FOR"
+        heading="Built for businesses that run on their website"
+        description="From single-location clinics to logistics teams, retail brands, and home-service businesses — every project starts with how your customers actually search, decide, and book."
         headingId="gallery-title"
       />
 

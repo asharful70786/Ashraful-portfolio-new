@@ -8,32 +8,32 @@ const faqs = [
   {
     question: "What kinds of websites do you build?",
     answer:
-      "I design and develop portfolio sites, service websites, and custom product pages for people who want something considered, fast, and easy to manage.",
+      "Marketing sites, business websites, and full web applications — from a clean single-page site for a local business to a multi-page site with booking, e-commerce, or a client portal. If you're not sure which one you need, that's part of the first conversation.",
   },
   {
     question: "Do you handle both design and development?",
     answer:
-      "Yes. I keep the process unified so the visual direction, copy rhythm, and implementation all stay aligned from start to finish.",
+      "Yes — design and development are one process here, not two hand-offs. You work with one person from the first wireframe through to the live, working site, which means fewer miscommunications and no waiting on a second team to translate the design.",
   },
   {
     question: "How long does a typical project take?",
     answer:
-      "Most small to mid-size sites take around two to four weeks depending on scope, content readiness, and how many sections or pages are involved.",
+      "Most marketing websites take a few weeks from kickoff to launch; custom SaaS builds take longer depending on scope. You'll get a realistic timeline before any work starts, not after.",
   },
   {
     question: "Can you work with my existing brand assets?",
     answer:
-      "Absolutely. I can build within your current palette, typography, and brand cues, or refine them if the foundation needs a cleaner system.",
+      "Yes. If you already have a logo, brand colors, or style guide, I build around them. If you don't have those yet, that can be part of the project too.",
   },
   {
     question: "Do you offer support after launch?",
     answer:
-      "Yes. I can help with post-launch adjustments, content updates, and ongoing improvements so the site keeps feeling sharp after it goes live.",
+      "Yes — every project includes a support window after launch to fix issues and make small adjustments, and ongoing support is available after that if you want it.",
   },
   {
     question: "Can you work with my existing website?",
     answer:
-      "Yes. I can refine an existing site, rebuild selected sections, or create a new direction while protecting the parts that are already working.",
+      "Often, yes — whether that means a redesign, adding new functionality, or fixing specific problems without a full rebuild. Send me the site and I'll tell you honestly what makes sense.",
   },
 ];
 

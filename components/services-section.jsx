@@ -6,26 +6,23 @@ const services = [
   {
     title: "UI/UX Design",
     description:
-      "Clear, user-focused interfaces shaped around the way people actually browse, tap, and decide.",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&fm=jpg&q=80&w=1200",
-    imageAlt: "Designer reviewing a user interface on a laptop in a bright workspace",
+      "Every extra click costs you a customer. I design interfaces around how people actually browse, tap, and decide — not how it looks in a mockup.",
+    image: "/generated/service-design.png",
+    imageAlt: "Design team collaborating around interface sketches on a whiteboard",
   },
   {
     title: "Website Development",
     description:
-      "Responsive websites built for speed, polish, and a clean handoff that supports your business goals.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&fm=jpg&q=80&w=1200",
-    imageAlt: "Developer working on a website project at a desktop computer",
+      "A slow, outdated site quietly turns leads away before they ever contact you. I build fast, mobile-first websites that load in seconds and are built to convert — not just to look nice.",
+    image: "/generated/service-development.png",
+    imageAlt: "Laptop showing a website layout in progress on a developer's desk",
   },
   {
     title: "Custom SaaS Development",
     description:
-      "End-to-end SaaS product builds with dashboards, auth flows, admin areas, and production-ready logic.",
-    image:
-      "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&fm=jpg&q=80&w=1200",
-    imageAlt: "Team collaborating around software planning notes and laptops",
+      "If your business still runs on spreadsheets and manual workarounds, I build the internal tool or customer-facing product that replaces them — dashboards, logins, admin panels, production-ready from day one.",
+    image: "/generated/service-saas.png",
+    imageAlt: "Two colleagues reviewing a dashboard together on a desktop monitor",
   },
 ];
 
@@ -74,7 +71,7 @@ export function ServicesSection() {
 
       <div className={styles.footerRow}>
         <a className={styles.footerLink} href="#contact">
-          Discuss your project
+          Let&apos;s Discuss My Project
         </a>
       </div>
     </section>

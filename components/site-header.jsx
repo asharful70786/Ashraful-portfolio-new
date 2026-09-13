@@ -17,7 +17,7 @@ export function SiteHeader() {
         </nav>
 
         <a className={styles.contactButton} href="#contact">
-          Start a project
+          Start My Project
         </a>
       </div>
     </header>

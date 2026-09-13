@@ -119,7 +119,9 @@
   letter-spacing: 0.02em;
 }
 
-.field input {
+.field input,
+.field select,
+.field textarea {
   width: 100%;
   padding: 14px 16px;
   border: 1px solid rgba(67, 66, 54, 0.3);
@@ -132,15 +134,31 @@
   transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
-.field input::placeholder {
+.field input::placeholder,
+.field textarea::placeholder {
   color: #838171;
 }
 
-.field input:focus {
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
   outline: none;
   border-color: #0f2d22;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(15, 45, 34, 0.15);
+}
+
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #555344 50%), linear-gradient(135deg, #555344 50%, transparent 50%);
+  background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+  background-repeat: no-repeat;
+  background-size: 5px 5px, 5px 5px;
+}
+
+.field textarea {
+  min-height: 106px;
+  resize: vertical;
 }
 
 .submitButton {

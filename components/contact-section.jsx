@@ -6,9 +6,8 @@ import { useEffect, useState } from "react";
 import styles from "./contact-section.module.css";
 
 const imagePairs = [
-  ["/cta-happy-clients-left.webp", "/cta-happy-client-right.webp"],
-  ["/cta-cafe-owner.webp", "/cta-creative-owner.webp"],
-  ["/cta-startup-founders.webp", "/cta-boutique-owner.webp"],
+  ["/generated/contact-collaboration.png", "/generated/contact-project-review.png"],
+  ["/generated/contact-project-review.png", "/generated/contact-collaboration.png"],
 ];
 
 function ClientImages({ side, activeIndex }) {
@@ -55,8 +54,8 @@ export function ContactSection() {
       <div className={styles.contentPanel}>
         <SharedHeading
           subheading={"Let's connect"}
-          heading="Let&apos;s build something meaningful together."
-          description="Tell me a little about yourself and I&apos;ll be in touch soon."
+          heading="Let&apos;s build a website that works as hard as you do."
+          description="Tell me a bit about your business and what&apos;s not working — I&apos;ll reply personally within one business day."
           headingId="contact-title"
         />
 
@@ -64,7 +63,7 @@ export function ContactSection() {
           <div className={styles.successMessage} role="status">
             <div className={styles.successCheck}>✓</div>
             <h3>Thank you!</h3>
-            <p>Your message has been received. I&apos;ll be in touch within 24 hours.</p>
+            <p>Your message has been received. I&apos;ll reply personally within one business day.</p>
             <button
               type="button"
               className={styles.resetButton}
@@ -83,8 +82,26 @@ export function ContactSection() {
               <span>Phone</span>
               <input type="tel" name="phone" placeholder="Your phone number" autoComplete="tel" required />
             </label>
+            <label className={styles.field}>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@company.com" autoComplete="email" required />
+            </label>
+            <label className={styles.field}>
+              <span>What do you need help with?</span>
+              <select name="projectType" defaultValue="" required>
+                <option value="" disabled>Select one</option>
+                <option value="new-website">New website</option>
+                <option value="redesign">Redesign</option>
+                <option value="custom-software">Custom software</option>
+                <option value="not-sure">Not sure yet</option>
+              </select>
+            </label>
+            <label className={styles.field}>
+              <span>Tell me a little about the project</span>
+              <textarea name="projectDetails" placeholder="What are you hoping to improve?" rows="4" />
+            </label>
             <button className={styles.submitButton} type="submit">
-              Send Message
+              Let&apos;s Discuss My Project
             </button>
           </form>
         )}
