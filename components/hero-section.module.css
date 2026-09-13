@@ -138,8 +138,7 @@
   inset: 0;
   background:
     radial-gradient(circle at 27% 38%, rgba(255, 220, 166, 0.2) 0%, rgba(255, 220, 166, 0.08) 16%, transparent 34%),
-    linear-gradient(180deg, transparent 40%, rgba(5, 12, 9, 0.72) 100%),
-    linear-gradient(90deg, rgba(5, 12, 9, 0.28), transparent 56%);
+    linear-gradient(180deg, transparent 40%, rgba(5, 12, 9, 0.72) 100%);
 }
 
 .portraitPanel::after {
@@ -359,8 +358,7 @@
   .portraitTreatment {
     background:
       radial-gradient(circle at 30% 36%, rgba(255, 220, 166, 0.2) 0%, rgba(255, 220, 166, 0.08) 16%, transparent 36%),
-      linear-gradient(180deg, transparent 40%, rgba(5, 12, 9, 0.72) 100%),
-      linear-gradient(90deg, rgba(5, 12, 9, 0.28), transparent 56%);
+      linear-gradient(180deg, transparent 40%, rgba(5, 12, 9, 0.72) 100%);
   }
 
   .heroCopy {
