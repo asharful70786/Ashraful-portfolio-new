@@ -229,9 +229,12 @@
   display: flex;
   align-items: flex-end;
   gap: clamp(14px, 2vw, 28px);
+  width: max-content;
+  max-width: 100%;
 }
 
 .titleRow h1 {
+  width: max-content;
   max-width: none;
   margin: 0;
   color: color-mix(in srgb, var(--white) 94%, transparent);
@@ -422,6 +425,8 @@
 
   .titleRow {
     display: block;
+    width: auto;
+    max-width: 100%;
   }
 
   .portraitPanel {
@@ -447,6 +452,7 @@
   }
 
   .titleRow h1 {
+    width: auto;
     max-width: 390px;
     font-size: 41px;
     line-height: 1.02;
