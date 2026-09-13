@@ -188,6 +188,16 @@
   animation: reveal-up 900ms 260ms both;
 }
 
+.eyebrow {
+  margin: 0 0 14px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
 .availability {
   display: inline-flex;
   align-items: center;
@@ -241,12 +251,60 @@
   white-space: nowrap;
 }
 
-.heroCopy>p {
+.heroDescription {
   max-width: 560px;
   margin: clamp(26px, 4vh, 52px) 0 0;
   color: color-mix(in srgb, var(--white) 86%, transparent);
   font-size: clamp(0.88rem, 1.1vw, 1.06rem);
   line-height: 1.55;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.heroPrimaryAction,
+.heroSecondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.heroPrimaryAction {
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: var(--primary-dark);
+}
+
+.heroSecondaryAction {
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  background: rgba(8, 27, 20, 0.18);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+.heroPrimaryAction:hover,
+.heroPrimaryAction:focus-visible,
+.heroSecondaryAction:hover,
+.heroSecondaryAction:focus-visible {
+  transform: translateY(-2px);
+}
+
+.heroSecondaryAction:hover,
+.heroSecondaryAction:focus-visible {
+  border-color: var(--gold-light);
+  background: rgba(8, 27, 20, 0.42);
 }
 
 .chatPanel {
@@ -408,10 +466,14 @@
     font-size: 0.82rem;
   }
 
-  .heroCopy>p {
+  .heroDescription {
     max-width: 330px;
     margin-top: 18px;
     font-size: 0.86rem;
+  }
+
+  .heroActions {
+    margin-top: 18px;
   }
 
   .chatPanel {
@@ -457,6 +519,8 @@
   }
 
   .contactButton,
+  .heroPrimaryAction,
+  .heroSecondaryAction,
   .availability span {
     transition: none;
     animation: none;

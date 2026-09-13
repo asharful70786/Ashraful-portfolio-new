@@ -32,9 +32,22 @@ export function HeroSection() {
         </div>
 
         <div className={styles.heroCopy}>
-          
+          <p className={styles.eyebrow}>Website &amp; product design for growing businesses</p>
           <div className={styles.titleRow}>
-            <h1 id="hero-title">Want more leads? Scroll down.</h1>
+            <h1 id="hero-title">Want more leads? It starts with a website built to get them.</h1>
+          </div>
+          <p className={styles.heroDescription}>
+            I design and build fast, professional websites and custom software for small and
+            mid-sized businesses — strategy, design, and development handled by one person,
+            start to finish, so nothing gets lost between hand-offs.
+          </p>
+          <div className={styles.heroActions}>
+            <a className={styles.heroPrimaryAction} href="#contact">
+              Start My Project
+            </a>
+            <a className={styles.heroSecondaryAction} href="#work">
+              See How I Work
+            </a>
           </div>
         </div>
       </div>
