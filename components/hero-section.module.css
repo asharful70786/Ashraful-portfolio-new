@@ -505,6 +505,10 @@
 }
 
 @media (max-width: 480px) {
+  .hero {
+    min-height: max(100svh, 720px);
+  }
+
   .header {
     min-height: 58px;
     padding-inline: 14px;
@@ -518,8 +522,16 @@
 
   .heroCopy {
     right: 16px;
-    bottom: 126px;
+    bottom: 150px;
     left: 16px;
+  }
+
+  .portraitPanel {
+    min-height: max(100svh, 720px);
+  }
+
+  .portrait {
+    object-position: 34% 18%;
   }
 
   .titleRow h1 {
@@ -543,6 +555,20 @@
   .heroSecondaryAction {
     width: fit-content;
     min-height: 42px;
+  }
+}
+
+@media (max-width: 360px) {
+  .heroCopy {
+    bottom: 146px;
+  }
+
+  .titleRow h1 {
+    font-size: 2rem;
+  }
+
+  .heroDescription {
+    font-size: 0.78rem;
   }
 }
 

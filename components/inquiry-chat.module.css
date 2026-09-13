@@ -290,7 +290,7 @@
     top: 10px;
     right: 10px;
     z-index: 2;
-    display: grid;
+    display: none;
     place-items: center;
     width: 34px;
     height: 34px;
@@ -314,6 +314,10 @@
     transform: translateY(-1px);
     border-color: rgba(255, 255, 255, 0.5);
     background: rgba(8, 27, 20, 0.9);
+  }
+
+  .chat[data-chat-active="true"] .closeButton {
+    display: grid;
   }
 
   .chat[data-chat-active="true"] .chatLead {
