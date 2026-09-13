@@ -82,22 +82,6 @@
   background: #15251e;
 }
 
-.serviceBadge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(8, 27, 20, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  color: var(--gold-light);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-
 .mediaImage {
   object-fit: cover;
   transform: scale(1.01);
