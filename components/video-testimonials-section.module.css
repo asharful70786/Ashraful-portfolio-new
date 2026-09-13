@@ -272,6 +272,7 @@
 
   .header {
     width: calc(100% - 32px);
+    gap: 14px;
   }
 
   .title {
@@ -283,6 +284,13 @@
     padding-inline-start: 20px;
     padding-inline-end: 16px;
     scroll-padding-inline-start: 20px;
+  }
+
+  .quote {
+    right: 16px;
+    bottom: 18px;
+    left: 16px;
+    font-size: 1.05rem;
   }
 
   .playButton {

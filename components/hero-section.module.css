@@ -504,6 +504,48 @@
   }
 }
 
+@media (max-width: 480px) {
+  .header {
+    min-height: 58px;
+    padding-inline: 14px;
+  }
+
+  .contactButton {
+    min-height: 42px;
+    padding-inline: 13px;
+    font-size: 0.68rem;
+  }
+
+  .heroCopy {
+    right: 16px;
+    bottom: 126px;
+    left: 16px;
+  }
+
+  .titleRow h1 {
+    max-width: 100%;
+    font-size: clamp(2rem, 10vw, 2.55rem);
+  }
+
+  .heroDescription {
+    max-width: 100%;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .heroActions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .heroPrimaryAction,
+  .heroSecondaryAction {
+    width: fit-content;
+    min-height: 42px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .header,

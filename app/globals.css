@@ -26,18 +26,27 @@
 
 html {
   background: var(--surface-bg);
+  overflow-x: hidden;
   scroll-behavior: smooth;
   scroll-padding-top: clamp(72px, 8.5vw, 92px);
 }
 
 body {
+  max-width: 100%;
   min-width: 320px;
   margin: 0;
+  overflow-x: hidden;
   background: var(--surface-bg);
   color: var(--ink);
   font-family: var(--font-inter), sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+video {
+  max-width: 100%;
 }
 
 button,

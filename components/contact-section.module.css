@@ -322,6 +322,14 @@
   .field textarea {
     min-height: 112px;
   }
+
+  .form {
+    width: min(100%, 520px);
+  }
+
+  .fullWidth {
+    grid-column: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

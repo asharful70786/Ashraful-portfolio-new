@@ -22,7 +22,7 @@
   margin: 0;
   color: inherit;
   font-family: var(--font-inter), sans-serif;
-  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-size: 2rem;
   font-weight: 500;
   letter-spacing: -0.055em;
   line-height: 1.06;
@@ -41,7 +41,7 @@
 
 @media (max-width: 720px) {
   .heading {
-    font-size: clamp(1.85rem, 8vw, 2.6rem);
+    font-size: 2rem;
     text-wrap: balance;
   }
 }

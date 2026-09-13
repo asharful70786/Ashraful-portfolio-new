@@ -229,6 +229,10 @@
     gap: 16px;
   }
 
+  .faqSection {
+    overflow-x: clip;
+  }
+
   .answer {
     padding: 0 20px 22px 20px;
     font-size: 0.92rem;
