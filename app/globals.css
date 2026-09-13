@@ -57,6 +57,11 @@ a {
   color: var(--primary-dark);
 }
 
+/* Hide the Video Speed Controller extension badge over testimonial videos. */
+.vsc-controller {
+  display: none !important;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
