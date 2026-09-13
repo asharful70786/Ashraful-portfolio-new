@@ -3,8 +3,8 @@
   grid-template-columns: minmax(180px, 0.85fr) minmax(360px, 1.3fr) minmax(180px, 0.85fr);
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
-  min-height: 580px;
-  padding: clamp(52px, 7vw, 104px) clamp(20px, 4vw, 64px);
+  min-height: 0;
+  padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 64px);
   overflow: hidden;
   background: #d5d4b8;
   color: #282722;
@@ -12,7 +12,7 @@
 
 .imageCard {
   position: relative;
-  min-height: 380px;
+  min-height: 320px;
   overflow: hidden;
   border: 1px solid rgba(67, 66, 54, 0.28);
   border-radius: 16px;
@@ -101,14 +101,14 @@
 
 .form {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   width: min(100%, 380px);
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
 .field {
   display: grid;
-  gap: 7px;
+  gap: 5px;
   text-align: left;
 }
 
@@ -123,7 +123,7 @@
 .field select,
 .field textarea {
   width: 100%;
-  padding: 14px 16px;
+  padding: 11px 14px;
   border: 1px solid rgba(67, 66, 54, 0.3);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.65);
@@ -157,7 +157,7 @@
 }
 
 .field textarea {
-  min-height: 106px;
+  min-height: 82px;
   resize: vertical;
 }
 
@@ -166,8 +166,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 50px;
-  margin-top: 8px;
+  min-height: 46px;
+  margin-top: 4px;
   border: 0;
   border-radius: 8px;
   background: var(--primary-dark);
@@ -277,8 +277,8 @@
 @media (max-width: 780px) {
   .contactSection {
     grid-template-columns: 1fr;
-    gap: 36px;
-    padding-block: 56px;
+    gap: 28px;
+    padding-block: 44px;
   }
 
   .contentPanel {
@@ -287,7 +287,7 @@
 
   .imageCard {
     width: min(100%, 390px);
-    min-height: 300px;
+    min-height: 260px;
     margin-inline: auto;
   }
 }
