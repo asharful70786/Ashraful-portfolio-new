@@ -21,16 +21,33 @@
   justify-content: flex-end;
   align-items: center;
   width: 100%;
-  min-height: 76px;
+  min-height: 64px;
   padding: 0 clamp(20px, 3.4vw, 48px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(180deg, rgba(8, 27, 20, 0.65) 0%, rgba(8, 27, 20, 0.2) 80%, transparent 100%);
-  backdrop-filter: blur(12px);
+  background: transparent;
   color: var(--white);
   animation: reveal-down 700ms 120ms both;
 }
 
+.header::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 30%,
+    rgba(8, 27, 20, 0.12) 48%,
+    rgba(8, 27, 20, 0.58) 76%,
+    rgba(8, 27, 20, 0.72) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
 .headerEnd {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
