@@ -6,7 +6,6 @@ import styles from "./footer-section.module.css";
 const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "Instagram", href: "https://instagram.com/" },
-  { label: "Behance", href: "https://www.behance.net/" },
   { label: "GitHub", href: "https://github.com/" },
 ];
 
