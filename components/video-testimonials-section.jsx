@@ -12,16 +12,16 @@ const testimonials = [
     video: "/testimonials/amanTestimonial.mp4",
   },
   {
-    name: "Clinic",
-    role: "Client testimonial",
-    quote: "A smoother digital experience from first idea to launch.",
-    video: "/testimonials/clinic.mp4",
-  },
-  {
     name: "Muslekha",
     role: "Client testimonial",
     quote: "Client story — video testimonial.",
     video: "/testimonials/muslekha.mp4",
+  },
+  {
+    name: "Clinic",
+    role: "Client testimonial",
+    quote: "A smoother digital experience from first idea to launch.",
+    video: "/testimonials/clinic.mp4",
   },
 ];
 
