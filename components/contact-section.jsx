@@ -96,11 +96,11 @@ export function ContactSection() {
                 <option value="not-sure">Not sure yet</option>
               </select>
             </label>
-            <label className={styles.field}>
+            <label className={`${styles.field} ${styles.fullWidth}`}>
               <span>Tell me a little about the project</span>
               <textarea name="projectDetails" placeholder="What are you hoping to improve?" rows="4" />
             </label>
-            <button className={styles.submitButton} type="submit">
+            <button className={`${styles.submitButton} ${styles.fullWidth}`} type="submit">
               Let&apos;s Discuss My Project
             </button>
           </form>

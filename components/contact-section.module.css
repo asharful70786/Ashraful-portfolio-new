@@ -114,7 +114,7 @@
 .form {
   display: grid;
   gap: 12px;
-  width: min(100%, 380px);
+  width: min(100%, 680px);
   margin-top: 24px;
 }
 
@@ -171,6 +171,10 @@
 .field textarea {
   min-height: 82px;
   resize: vertical;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
 }
 
 .submitButton {
@@ -301,6 +305,22 @@
     width: min(100%, 390px);
     min-height: 260px;
     margin-inline: auto;
+  }
+}
+
+@media (min-width: 1100px) {
+  .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .field input,
+  .field select {
+    min-height: 50px;
+  }
+
+  .field textarea {
+    min-height: 112px;
   }
 }
 
