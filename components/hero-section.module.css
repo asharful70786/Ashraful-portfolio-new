@@ -166,6 +166,7 @@
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(90deg, rgba(5, 12, 9, 0.38) 0%, rgba(5, 12, 9, 0.16) 46%, transparent 72%),
     radial-gradient(circle at 27% 38%, rgba(255, 220, 166, 0.2) 0%, rgba(255, 220, 166, 0.08) 16%, transparent 34%),
     linear-gradient(180deg, transparent 40%, rgba(5, 12, 9, 0.72) 100%);
 }
@@ -184,15 +185,6 @@
   right: clamp(28px, 3.4vw, 58px);
   bottom: clamp(38px, 5.4vh, 72px);
   left: clamp(28px, 3.4vw, 58px);
-  padding: 18px 26px 22px;
-  border-radius: 12px;
-  background: linear-gradient(
-    90deg,
-    rgba(4, 14, 10, 0.68) 0%,
-    rgba(4, 14, 10, 0.42) 58%,
-    rgba(4, 14, 10, 0) 100%
-  );
-  backdrop-filter: blur(2px);
   color: var(--white);
   animation: reveal-up 900ms 260ms both;
 }
@@ -458,13 +450,6 @@
     right: 20px;
     bottom: 116px;
     left: 20px;
-    padding: 16px 18px 18px;
-    background: linear-gradient(
-      90deg,
-      rgba(4, 14, 10, 0.68) 0%,
-      rgba(4, 14, 10, 0.34) 88%,
-      rgba(4, 14, 10, 0) 100%
-    );
   }
 
   .titleRow h1 {
