@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SharedHeading } from "./shared-heading";
 import styles from "./inquiry-chat.module.css";
 
@@ -23,6 +23,15 @@ export function InquiryChat() {
   const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const conversationRef = useRef(null);
+
+  useEffect(() => {
+    const conversation = conversationRef.current;
+
+    if (conversation) {
+      conversation.scrollTop = conversation.scrollHeight;
+    }
+  }, [messages, isLoading, errorMessage]);
 
   const submitMessage = async () => {
     const content = draft.trim();
@@ -47,7 +56,10 @@ export function InquiryChat() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "The assistant could not respond.");
+        throw new Error(
+          [result.error, result.details].filter(Boolean).join(" ") ||
+            "The assistant could not respond.",
+        );
       }
 
       setMessages([...nextMessages, { role: "assistant", content: result.message }]);
@@ -79,7 +91,9 @@ export function InquiryChat() {
 
   const handleClose = () => {
     setDraft("");
+    setMessages([]);
     setHasStarted(false);
+    setErrorMessage("");
   };
 
   return (
@@ -107,7 +121,12 @@ export function InquiryChat() {
         </div>
       </div>
 
-      <div className={styles.conversation} aria-live="polite">
+      <div
+        ref={conversationRef}
+        className={styles.conversation}
+        aria-live="polite"
+        aria-busy={isLoading}
+      >
         {messages.length > 0 ? (
           messages.map((message, index) => (
             <div
@@ -133,6 +152,7 @@ export function InquiryChat() {
           onChange={handleDraftChange}
           onKeyDown={handleKeyDown}
           placeholder="Describe your project..."
+          maxLength={1600}
           rows={1}
           value={draft}
         />
