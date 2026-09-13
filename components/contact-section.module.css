@@ -306,6 +306,14 @@
     min-height: 260px;
     margin-inline: auto;
   }
+
+  .form {
+    width: min(100%, 520px);
+  }
+
+  .fullWidth {
+    grid-column: auto;
+  }
 }
 
 @media (min-width: 1100px) {
@@ -321,14 +329,6 @@
 
   .field textarea {
     min-height: 112px;
-  }
-
-  .form {
-    width: min(100%, 520px);
-  }
-
-  .fullWidth {
-    grid-column: auto;
   }
 }
 
