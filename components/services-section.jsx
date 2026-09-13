@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SharedHeading } from "./shared-heading";
 import styles from "./services-section.module.css";
 
 const services = [
@@ -41,14 +42,12 @@ export function ServicesSection() {
       aria-labelledby="services-title"
     >
       <div className={styles.headerRow}>
-        <div className={styles.titleRow}>
-          <h2 id="services-title" className={styles.sectionTitle}>
-            Selected Services
-          </h2>
-          <p className={styles.sectionLead}>
-            Three focused offers for clients who want design, development, and product work handled by one person.
-          </p>
-        </div>
+        <SharedHeading
+          className={styles.titleRow}
+          heading="Selected Services"
+          description="Three focused offers for clients who want design, development, and product work handled by one person."
+          headingId="services-title"
+        />
       </div>
 
       <div className={styles.servicesGrid} aria-label="Services offered">

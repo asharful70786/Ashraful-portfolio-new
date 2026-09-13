@@ -1,4 +1,5 @@
 import styles from "./stats-section.module.css";
+import { SharedHeading } from "./shared-heading";
 
 const proofPoints = [
   { icon: "launch", value: "20+", label: "Sites shipped" },
@@ -44,17 +45,13 @@ export function StatsSection() {
       id="stats"
       aria-labelledby="stats-title"
     >
-      <div className={styles.introduction}>
-        <p className={styles.eyebrow}>Proof in practice</p>
-        <h2 id="stats-title">
-          Numbers that back
-          <span>the work.</span>
-        </h2>
-        <p className={styles.introductionCopy}>
-          Focused digital work, delivered with the same care from first idea
-          through launch.
-        </p>
-      </div>
+      <SharedHeading
+        className={styles.introduction}
+        subheading="Proof in practice"
+        heading="Numbers that back the work."
+        description="Focused digital work, delivered with the same care from first idea through launch."
+        headingId="stats-title"
+      />
 
       <ul className={styles.metrics} aria-label="Delivery metrics">
         {proofPoints.map((proofPoint) => (

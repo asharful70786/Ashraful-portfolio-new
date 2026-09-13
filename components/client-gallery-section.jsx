@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SharedHeading } from "./shared-heading";
 import styles from "./client-gallery-section.module.css";
 
 const galleryCards = [
@@ -52,15 +53,13 @@ export function ClientGallerySection() {
       id="gallery"
       aria-labelledby="gallery-title"
     >
-      <div className={styles.intro}>
-        <p className={styles.eyebrow}>Global Success Stories</p>
-        <h2 id="gallery-title" className={styles.title}>
-          Driving Impact Across Industries
-        </h2>
-        <p className={styles.lead}>
-          Our clients work from everywhere after they work with the power of systems.
-        </p>
-      </div>
+      <SharedHeading
+        className={styles.intro}
+        subheading="Global Success Stories"
+        heading="Driving Impact Across Industries"
+        description="Our clients work from everywhere after they work with the power of systems."
+        headingId="gallery-title"
+      />
 
       <div className={styles.trackShell}>
         <div className={styles.track} aria-label="Client work gallery">

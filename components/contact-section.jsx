@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { SharedHeading } from "./shared-heading";
 import { useEffect, useState } from "react";
 import styles from "./contact-section.module.css";
 
@@ -52,13 +53,12 @@ export function ContactSection() {
         <ClientImages side={0} activeIndex={activeIndex} />
       </div>
       <div className={styles.contentPanel}>
-        <p className={styles.eyebrow}>Let&apos;s connect</p>
-        <h2 id="contact-title" className={styles.title}>
-          Let&apos;s build something meaningful together.
-        </h2>
-        <p className={styles.lead}>
-          Tell me a little about yourself and I&apos;ll be in touch soon.
-        </p>
+        <SharedHeading
+          subheading={"Let's connect"}
+          heading="Let&apos;s build something meaningful together."
+          description="Tell me a little about yourself and I&apos;ll be in touch soon."
+          headingId="contact-title"
+        />
 
         {isSubmitted ? (
           <div className={styles.successMessage} role="status">

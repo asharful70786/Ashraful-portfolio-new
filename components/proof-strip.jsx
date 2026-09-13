@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SharedHeading } from "./shared-heading";
 import styles from "./proof-strip.module.css";
 
 const proofImages = [
@@ -24,15 +25,13 @@ export function ProofStrip(_props) {
     <section className={styles.proofStrip} id="about" aria-labelledby="proof-title">
       <div className={styles.container}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Behind the work</p>
-          <div className={styles.introduction}>
-            <h2 id="proof-title">Built on trust. Proven by delivery.</h2>
-            <p>
-              Thoughtful design, dependable development, and a personal approach.
-              I help businesses turn their ideas into websites that work beautifully
-              and build lasting confidence with their customers.
-            </p>
-          </div>
+          <SharedHeading
+            className={styles.introduction}
+            subheading="Behind the work"
+            heading="Built on trust. Proven by delivery."
+            description="Thoughtful design, dependable development, and a personal approach. I help businesses turn their ideas into websites that work beautifully and build lasting confidence with their customers."
+            headingId="proof-title"
+          />
         </header>
 
         <div className={styles.gallery}>

@@ -15,6 +15,8 @@
   align-items: flex-end;
   justify-content: center;
   gap: 18px 26px;
+  width: min(100%, 1380px);
+  margin-inline: auto;
   margin-bottom: clamp(32px, 4.2vw, 54px);
 }
 
@@ -23,7 +25,8 @@
   justify-items: center;
   gap: 14px;
   flex: 1 1 520px;
-  max-width: 760px;
+  width: 100%;
+  max-width: none;
 }
 
 .sectionTitle {

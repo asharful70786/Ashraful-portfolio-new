@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SharedHeading } from "./shared-heading";
 import styles from "./faq-section.module.css";
 
 const faqs = [
@@ -51,15 +52,13 @@ export function FaqSection() {
   return (
     <section className={styles.faqSection} id="faq" aria-labelledby="faq-title">
       <div id="pricing" className={styles.anchorOffset} aria-hidden="true" />
-      <div className={styles.intro}>
-        <p className={styles.eyebrow}>FAQ</p>
-        <h2 id="faq-title" className={styles.title}>
-          Frequently Asked Questions
-        </h2>
-        <p className={styles.lead}>
-          Everything you need to know about working together, from scope and timing to launch and support.
-        </p>
-      </div>
+      <SharedHeading
+        className={styles.intro}
+        subheading="FAQ"
+        heading="Frequently Asked Questions"
+        description="Everything you need to know about working together, from scope and timing to launch and support."
+        headingId="faq-title"
+      />
 
       <div className={styles.accordion} aria-label="Frequently asked questions">
         {faqs.map((faq, index) => {

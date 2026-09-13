@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SharedHeading } from "./shared-heading";
 import styles from "./inquiry-chat.module.css";
 
 const automatedReply = "This feature will be enabled soon.";
@@ -108,12 +109,17 @@ export function InquiryChat() {
 
       <div className={styles.chatLead}>
         <div className={styles.chatPrompt}>
-          <div className={styles.chatLabel}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            <span>Project assistant</span>
-          </div>
-          <h2 id="inquiry-title">Tell me what you need</h2>
-          <p>Paste a brief or ask anything about your website.</p>
+          <SharedHeading
+            subheading={
+              <span className={styles.chatLabel}>
+                <span className={styles.statusDot} aria-hidden="true" />
+                Project assistant
+              </span>
+            }
+            heading="Tell me what you need"
+            description="Paste a brief or ask anything about your website."
+            headingId="inquiry-title"
+          />
         </div>
       </div>
 

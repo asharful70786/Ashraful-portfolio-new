@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SharedHeading } from "./shared-heading";
 import styles from "./video-testimonials-section.module.css";
 
 const testimonials = [
@@ -117,12 +118,12 @@ export function VideoTestimonialsSection() {
     >
       <div id="testimonials" className={styles.anchorOffset} aria-hidden="true" />
       <div className={styles.header}>
-        <div className={styles.headingBlock}>
-          <p className={styles.eyebrow}>Client Stories</p>
-          <h2 id="video-testimonials-title" className={styles.title}>
-            Good work speaks. Great partners say more.
-          </h2>
-        </div>
+        <SharedHeading
+          className={styles.headingBlock}
+          subheading="Client Stories"
+          heading="Good work speaks. Great partners say more."
+          headingId="video-testimonials-title"
+        />
         <div className={styles.controls} aria-label="Testimonial navigation">
           <button
             type="button"
