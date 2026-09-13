@@ -27,40 +27,32 @@
   backdrop-filter: blur(16px);
 }
 
-.chatLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: color-mix(in srgb, var(--white) 58%, transparent);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--white);
+.chatPrompt > div {
+  text-align: left;
 }
 
 .chatPrompt h2 {
-  max-width: 220px;
+  width: 100%;
+  max-width: none;
   margin: 0 0 10px;
   font-size: clamp(1.02rem, 1.18vw, 1.25rem);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-align: left;
 }
 
 .chatPrompt p {
-  max-width: 220px;
+  width: 100%;
+  max-width: none;
   margin: 0;
   color: color-mix(in srgb, var(--white) 65%, transparent);
   font-size: 0.68rem;
   line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
 .conversation {

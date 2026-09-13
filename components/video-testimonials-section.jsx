@@ -6,39 +6,16 @@ import styles from "./video-testimonials-section.module.css";
 
 const testimonials = [
   {
-    name: "Maya Collins",
-    role: "Founder, Northline",
-    quote: "The final product felt clear, considered, and completely ours.",
-    video:
-      "https://videos.pexels.com/video-files/8688204/8688204-hd_1080_1920_25fps.mp4",
+    name: "Aman",
+    role: "Client testimonial",
+    quote: "A thoughtful build with a clear, confident result.",
+    video: "/testimonials/amanTestimonial.mp4",
   },
   {
-    name: "Ethan Brooks",
-    role: "Product Lead, Forma",
-    quote: "Ashraful made a complicated idea feel remarkably simple.",
-    video:
-      "https://videos.pexels.com/video-files/7552612/7552612-hd_1080_1920_25fps.mp4",
-  },
-  {
-    name: "Noah Bennett",
-    role: "Director, Studio Field",
-    quote: "Fast, thoughtful, and polished at every stage of the build.",
-    video:
-      "https://videos.pexels.com/video-files/8246970/8246970-hd_1080_1920_25fps.mp4",
-  },
-  {
-    name: "Ava Reynolds",
-    role: "COO, Common Works",
-    quote: "We left with a sharper product and a much stronger story.",
-    video:
-      "https://videos.pexels.com/video-files/8170535/8170535-hd_1080_1920_25fps.mp4",
-  },
-  {
-    name: "Liam Carter",
-    role: "Founder, Hush Labs",
-    quote: "A rare mix of strong design instincts and technical care.",
-    video:
-      "https://videos.pexels.com/video-files/8246862/8246862-hd_1080_1920_25fps.mp4",
+    name: "Clinic",
+    role: "Client testimonial",
+    quote: "A smoother digital experience from first idea to launch.",
+    video: "/testimonials/clinic.mp4",
   },
 ];
 

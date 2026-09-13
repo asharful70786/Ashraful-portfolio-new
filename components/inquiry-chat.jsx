@@ -110,14 +110,7 @@ export function InquiryChat() {
       <div className={styles.chatLead}>
         <div className={styles.chatPrompt}>
           <SharedHeading
-            subheading={
-              <span className={styles.chatLabel}>
-                <span className={styles.statusDot} aria-hidden="true" />
-                Project assistant
-              </span>
-            }
             heading="Tell me what you need"
-            description="Paste a brief or ask anything about your website."
             headingId="inquiry-title"
           />
         </div>
