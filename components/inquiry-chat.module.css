@@ -5,7 +5,7 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  margin: clamp(124px, 16vh, 158px) clamp(22px, 2.4vw, 40px) 74px;
+  margin: clamp(108px, 14vh, 138px) clamp(22px, 2.4vw, 40px) 60px;
   color: var(--white);
   animation: reveal-up 850ms 420ms both;
 }
@@ -89,6 +89,7 @@
   padding: 10px 14px;
   font-size: 0.78rem;
   line-height: 1.48;
+  white-space: pre-wrap;
 }
 
 .user {
