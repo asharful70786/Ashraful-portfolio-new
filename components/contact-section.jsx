@@ -85,7 +85,6 @@ export function ContactSection() {
             </label>
             <button className={styles.submitButton} type="submit">
               Send Message
-              <span className={styles.buttonArrow} aria-hidden="true">↗</span>
             </button>
           </form>
         )}

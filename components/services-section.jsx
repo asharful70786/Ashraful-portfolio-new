@@ -75,7 +75,6 @@ export function ServicesSection() {
       <div className={styles.footerRow}>
         <a className={styles.footerLink} href="#contact">
           Discuss your project
-          <span className={styles.footerArrow} aria-hidden="true">↗</span>
         </a>
       </div>
     </section>

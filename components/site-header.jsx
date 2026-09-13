@@ -18,9 +18,6 @@ export function SiteHeader() {
 
         <a className={styles.contactButton} href="#contact">
           Start a project
-          <span className={styles.contactArrow} aria-hidden="true">
-            ↗
-          </span>
         </a>
       </div>
     </header>

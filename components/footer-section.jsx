@@ -48,7 +48,7 @@ export function FooterSection(props = {}) {
       <div className={styles.footerBottom}>
         <p className={styles.description}><br />Digital crafter<br /><span>Built with care. Made to matter.</span></p>
         <div className={styles.signOff}>
-          <a className={styles.backToTop} href="#top">Back to top <span aria-hidden="true">↗</span></a>
+          <a className={styles.backToTop} href="#top">Back to top</a>
           <p>© {currentYear} Ashraful Momin</p>
         </div>
       </div>
