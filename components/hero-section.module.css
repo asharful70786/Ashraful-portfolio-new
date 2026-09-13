@@ -136,7 +136,10 @@
 .portraitTreatment {
   position: absolute;
   inset: 0;
-  background: none;
+  background:
+    radial-gradient(circle at 27% 38%, rgba(255, 220, 166, 0.2) 0%, rgba(255, 220, 166, 0.08) 16%, transparent 34%),
+    linear-gradient(180deg, transparent 40%, rgba(5, 12, 9, 0.72) 100%),
+    linear-gradient(90deg, rgba(5, 12, 9, 0.28), transparent 56%);
 }
 
 .portraitPanel::after {
@@ -191,12 +194,15 @@
 }
 
 .titleRow h1 {
+  max-width: 760px;
   margin: 0;
   color: color-mix(in srgb, var(--white) 94%, transparent);
-  font-size: clamp(5.7rem, 11vw, 13rem);
+  font-size: clamp(3.4rem, 6.4vw, 7rem);
   font-weight: 330;
-  line-height: 0.72;
-  letter-spacing: -0.085em;
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.38);
+  text-wrap: balance;
 }
 
 .titleRow span {
@@ -350,6 +356,13 @@
     object-position: 28% 18%;
   }
 
+  .portraitTreatment {
+    background:
+      radial-gradient(circle at 30% 36%, rgba(255, 220, 166, 0.2) 0%, rgba(255, 220, 166, 0.08) 16%, transparent 36%),
+      linear-gradient(180deg, transparent 40%, rgba(5, 12, 9, 0.72) 100%),
+      linear-gradient(90deg, rgba(5, 12, 9, 0.28), transparent 56%);
+  }
+
   .heroCopy {
     right: 20px;
     bottom: 116px;
@@ -357,7 +370,9 @@
   }
 
   .titleRow h1 {
-    font-size: clamp(4.4rem, 18vw, 7.6rem);
+    max-width: 520px;
+    font-size: clamp(2.8rem, 10vw, 5.6rem);
+    line-height: 0.98;
   }
 
   .titleRow span {

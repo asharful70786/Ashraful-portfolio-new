@@ -34,9 +34,8 @@ export function HeroSection() {
         <div className={styles.heroCopy}>
           
           <div className={styles.titleRow}>
-            <h1 id="hero-title">ashraful</h1>
+            <h1 id="hero-title">Want more leads? Scroll down.</h1>
           </div>
-          <p>I design and build websites that turn attention into business.</p>
         </div>
       </div>
 
