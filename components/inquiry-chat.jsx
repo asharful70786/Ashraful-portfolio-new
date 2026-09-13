@@ -100,7 +100,8 @@ export function InquiryChat() {
       <div className={styles.chatLead}>
         <div className={styles.chatPrompt}>
           <SharedHeading
-            heading="Tell me what you need"
+            heading="Ask me anything"
+            description="Tell me what you’re building, and I’ll point you in the right direction."
             headingId="inquiry-title"
           />
         </div>
