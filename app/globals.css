@@ -87,3 +87,10 @@ a {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(15, 45, 34, 0.48);
 }
+
+@media (max-width: 720px) {
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
