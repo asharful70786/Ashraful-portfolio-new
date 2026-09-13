@@ -184,6 +184,15 @@
   right: clamp(28px, 3.4vw, 58px);
   bottom: clamp(38px, 5.4vh, 72px);
   left: clamp(28px, 3.4vw, 58px);
+  padding: 18px 26px 22px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 14, 10, 0.68) 0%,
+    rgba(4, 14, 10, 0.42) 58%,
+    rgba(4, 14, 10, 0) 100%
+  );
+  backdrop-filter: blur(2px);
   color: var(--white);
   animation: reveal-up 900ms 260ms both;
 }
@@ -243,7 +252,7 @@
   line-height: 1;
   letter-spacing: -0.065em;
   white-space: nowrap;
-  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.38);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
 .heroDescription {
@@ -449,6 +458,13 @@
     right: 20px;
     bottom: 116px;
     left: 20px;
+    padding: 16px 18px 18px;
+    background: linear-gradient(
+      90deg,
+      rgba(4, 14, 10, 0.68) 0%,
+      rgba(4, 14, 10, 0.34) 88%,
+      rgba(4, 14, 10, 0) 100%
+    );
   }
 
   .titleRow h1 {
