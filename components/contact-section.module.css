@@ -12,7 +12,7 @@
 
 .imageCard {
   position: relative;
-  min-height: 320px;
+  min-height: clamp(380px, 35vw, 520px);
   overflow: hidden;
   border: 1px solid rgba(67, 66, 54, 0.28);
   border-radius: 16px;
