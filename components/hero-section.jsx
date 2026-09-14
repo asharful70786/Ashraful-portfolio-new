@@ -34,7 +34,7 @@ export function HeroSection() {
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Website &amp; product design for growing businesses</p>
           <div className={styles.titleRow}>
-            <h1 id="hero-title">Want more leads? It starts with a website built to get them.</h1>
+            <h1 id="hero-title">Web design that helps you win more leads.</h1>
           </div>
           <p className={styles.heroDescription}>
             I design and build fast, professional websites and custom software for small and

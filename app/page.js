@@ -18,7 +18,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <ClientGallerySection />
-        
+        <ProofStrip />
         <ServicesSection />
         <VideoTestimonialsSection />
         <FaqSection />
