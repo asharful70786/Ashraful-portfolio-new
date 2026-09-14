@@ -3,7 +3,6 @@ import { ClientGallerySection } from "@/components/client-gallery-section";
 import { ContactSection } from "@/components/contact-section";
 import { FooterSection } from "@/components/footer-section";
 import { FaqSection } from "@/components/faq-section";
-import { ProofStrip } from "@/components/proof-strip";
 import { ServicesSection } from "@/components/services-section";
 import { VideoTestimonialsSection } from "@/components/video-testimonials-section";
 
@@ -18,7 +17,6 @@ export default function Home() {
       <main>
         <HeroSection />
         <ClientGallerySection />
-        <ProofStrip />
         <ServicesSection />
         <VideoTestimonialsSection />
         <FaqSection />
