@@ -32,6 +32,8 @@ function ClientImages({ side, activeIndex }) {
 export function ContactSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
@@ -41,9 +43,33 @@ export function ContactSection() {
     return () => window.clearInterval(intervalId);
   }, []);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    const form = event.currentTarget;
+    const submission = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(submission),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "We could not send your message.");
+      }
+
+      setIsSubmitted(true);
+      form.reset();
+    } catch (error) {
+      setSubmitError(error.message || "We could not send your message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -100,8 +126,13 @@ export function ContactSection() {
               <span>Tell me a little about the project</span>
               <textarea name="projectDetails" placeholder="What are you hoping to improve?" rows="4" />
             </label>
-            <button className={`${styles.submitButton} ${styles.fullWidth}`} type="submit">
-              Let&apos;s Discuss My Project
+            {submitError ? (
+              <p className={`${styles.formMessage} ${styles.errorMessage}`} role="alert">
+                {submitError}
+              </p>
+            ) : null}
+            <button className={`${styles.submitButton} ${styles.fullWidth}`} type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "Sending…" : "Let's Discuss My Project"}
             </button>
           </form>
         )}

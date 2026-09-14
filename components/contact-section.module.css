@@ -316,6 +316,23 @@
   }
 }
 
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.formMessage {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.errorMessage {
+  color: #8b2e26;
+}
+
 @media (min-width: 1100px) {
   .form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
