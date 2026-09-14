@@ -4,9 +4,9 @@ import background from "@/public/ashraful-footer-background.png";
 import styles from "./footer-section.module.css";
 
 const socialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { label: "Instagram", href: "https://instagram.com/" },
-  { label: "GitHub", href: "https://github.com/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ashraful-momin/" },
+  { label: "Instagram", href: "https://www.instagram.com/codercamp2024?igsh=M2RocGY1bnQydjd5&utm_source=qr" },
+  { label: "GitHub", href: "https://github.com/asharful70786" },
 ];
 
 /**
