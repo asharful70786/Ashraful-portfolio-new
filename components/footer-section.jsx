@@ -1,13 +1,8 @@
 import Image from "next/image";
 import portrait from "@/public/ashraful-footer-portrait-v2.png";
 import background from "@/public/ashraful-footer-background.png";
+import { socialLinks } from "@/app/site-config";
 import styles from "./footer-section.module.css";
-
-const socialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/ashraful-momin/" },
-  { label: "Instagram", href: "https://www.instagram.com/codercamp2024?igsh=M2RocGY1bnQydjd5&utm_source=qr" },
-  { label: "GitHub", href: "https://github.com/asharful70786" },
-];
 
 /**
  * Renders the editorial portfolio footer with a scrolling name and portrait.

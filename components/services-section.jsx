@@ -48,7 +48,7 @@ export function ServicesSection() {
       </div>
 
       <div className={styles.servicesGrid} aria-label="Services offered">
-        {services.map((service, index) => (
+        {services.map((service) => (
           <article key={service.title} className={styles.serviceCard}>
             <div className={styles.mediaFrame}>
               <Image
@@ -57,7 +57,6 @@ export function ServicesSection() {
                 alt={service.imageAlt}
                 fill
                 sizes="(max-width: 900px) 100vw, 33vw"
-                priority={index === 0}
               />
             </div>
 

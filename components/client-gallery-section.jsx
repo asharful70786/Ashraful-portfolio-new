@@ -45,9 +45,10 @@ export function ClientGallerySection() {
   return (
     <section
       className={styles.gallerySection}
-      id="gallery"
+      id="about"
       aria-labelledby="gallery-title"
     >
+      <span id="gallery" aria-hidden="true" />
       <SharedHeading
         className={styles.intro}
         subheading="WHO I BUILD FOR"
