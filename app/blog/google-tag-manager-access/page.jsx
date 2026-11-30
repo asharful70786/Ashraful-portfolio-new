@@ -7,7 +7,7 @@ const title = "How to share Google Tag Manager access";
 const description = "Give our team access to your Google Tag Manager container with this simple step-by-step guide.";
 const tagManagerUrl = "https://tagmanager.google.com/";
 const email = "contact@mediagirii.com";
-const screenshots = "/Google Tag Manager Access";
+const screenshots = "/Google%20Tag%20Manager%20Access/ss";
 
 export const metadata = {
   title: `${title} | ${siteName}`,
@@ -18,7 +18,7 @@ export const metadata = {
 };
 
 const steps = [
-  ["open", "Open Google Tag Manager", <>Sign in to <a href={tagManagerUrl} target="_blank" rel="noreferrer">Google Tag Manager</a> and choose your website’s account.</>, 1, "Tag Manager account list"],
+  ["open", "Open Google Tag Manager", <>Sign in to <a href={tagManagerUrl} target="_blank" rel="noreferrer">Google Tag Manager</a> and choose your website’s account.</>, null, ""],
   ["settings", "Click the settings icon", <>On the account list, click the <strong>settings icon</strong> beside your account.</>, 2, "Account settings icon"],
   ["user-management", "Open User Management", <>Under <strong>Account</strong>, select <strong>User Management</strong>.</>, 3, "Account User Management option"],
   ["add", "Click the add button", <>Click the blue <strong>+</strong> button in Account permissions.</>, 4, "Add access button"],
@@ -34,9 +34,9 @@ const steps = [
 
 export default function GoogleTagManagerAccessPost() {
   return <div className={styles.page}><main className={styles.main}>
-    <div className={styles.hero}><h1>{title}</h1><p className={styles.intro}>Share your website’s Tag Manager container with MediaGiri so we can configure tags, analytics, and conversion tracking safely.</p><a className={styles.analyticsLink} href={tagManagerUrl} target="_blank" rel="noreferrer">Open Google Tag Manager</a><p className={styles.note}><strong>Before you start</strong><br />You’ll need Administrator access to the Tag Manager account or container.</p></div>
+    <div className={styles.hero}><h1>{title}</h1><p className={styles.intro}>Share your website’s Tag Manager container with MediaGiri so we can configure tags, analytics, and conversion tracking safely.</p><a className={styles.analyticsLink} href={tagManagerUrl} target="_blank" rel="noreferrer">Open Google Tag Manager</a><p className={styles.note}><strong>Before you start</strong><br />You’ll need Administrator access to the Tag Manager account or container. Use <strong>{email}</strong> when inviting us; the email visible in some example screenshots is different.</p></div>
     <div className={styles.layout}><nav aria-label="Guide steps" className={styles.navigation}><h2>On this page</h2><ol>{steps.map(([id, heading]) => <li key={id}><a href={`#${id}`}>{heading}</a></li>)}</ol></nav>
-      <article aria-label={title} className={styles.article}>{steps.map(([id, heading, instruction, number, alt], index) => { const src = `${screenshots}/step-${number}.svg`; return <section id={id} key={id} className={styles.step}><span className={styles.number} aria-hidden="true">{index + 1}</span><h2>{heading}</h2><p>{instruction}</p><a href={src} target="_blank" rel="noreferrer" className={styles.screenshot} aria-label={`Open illustration. ${alt}`}><Image src={src} width={1400} height={760} alt={alt} /></a></section>; })}
+      <article aria-label={title} className={styles.article}>{steps.map(([id, heading, instruction, number, alt], index) => { const src = number ? `${screenshots}/img${number - 1}.png` : null; return <section id={id} key={id} className={styles.step}><span className={styles.number} aria-hidden="true">{index + 1}</span><h2>{heading}</h2><p>{instruction}</p>{src && <a href={src} target="_blank" rel="noreferrer" className={styles.screenshot} aria-label={`Open full-size screenshot. ${alt}`}><Image src={src} width={number === 2 ? 2169 : 1913} height={number === 2 ? 725 : 822} alt={alt} sizes="(max-width: 800px) 92vw, (max-width: 1200px) 68vw, 850px" /></a>}</section>; })}
         <footer className={styles.footer}><p><strong>Need help?</strong> If the menu looks different, make sure you selected the correct Tag Manager account and container.</p><div className={styles.completion}><p>Please inform us in the WhatsApp group after completing, thank you.</p><p>We’ll revert back to you within 24 hours.</p><PostReactions /></div></footer>
       </article></div>
   </main></div>;
