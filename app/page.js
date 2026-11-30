@@ -4,7 +4,7 @@ import { ContactSection } from "@/components/contact-section";
 import { FooterSection } from "@/components/footer-section";
 import { FaqSection } from "@/components/faq-section";
 import { ServicesSection } from "@/components/services-section";
-import { VideoTestimonialsSection } from "@/components/video-testimonials-section";
+// import { VideoTestimonialsSection } from "@/components/video-testimonials-section";
 import {
   faqs,
   siteDescription,
@@ -97,7 +97,7 @@ export default function Home() {
         <HeroSection />
         <ClientGallerySection />
         <ServicesSection />
-        <VideoTestimonialsSection />
+        {/* <VideoTestimonialsSection /> */}
         <FaqSection />
         <ContactSection />
       </main>

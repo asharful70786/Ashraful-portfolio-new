@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { analyticsPostPath, siteName } from "../../site-config";
+import PostReactions from "./post-reactions";
 import styles from "./post.module.css";
 
 const title = "How to share Google Analytics 4 access";
@@ -56,7 +57,7 @@ const steps = [
   {
     id: "verify-access",
     title: "Verify the new access",
-    instruction: <>Back in <strong>Property access management</strong>, search for the recipient’s email and confirm the role. Let your project team know which property you shared.</>,
+    instruction: <>Back in <strong>Property access management</strong>, search for the recipient’s email and confirm the role.</>,
     image: [5, 1915, 821, "Property access management table showing user emails and their assigned roles"],
   },
 ];
@@ -101,6 +102,11 @@ export default function GoogleAnalyticsAccessPost() {
             <footer className={styles.footer}>
               <p><strong>Can’t add a user?</strong> Check that you selected the intended property and that your account has the Administrator role there.</p>
               <a href="https://support.google.com/analytics/answer/9305788">Google Analytics Help</a>
+              <div className={styles.completion}>
+                <p>Please let us know in the WhatsApp group once you’ve shared access. Thank you!</p>
+                <p>We’ll get back to you within 24 hours.</p>
+                <PostReactions />
+              </div>
             </footer>
           </article>
         </div>

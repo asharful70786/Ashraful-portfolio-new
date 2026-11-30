@@ -176,6 +176,65 @@
   margin-top: .5rem;
 }
 
+.completion {
+  display: grid;
+  gap: clamp(1.75rem, 5vw, 3.5rem);
+  margin-top: 2.5rem;
+  color: var(--primary-dark);
+  text-align: center;
+}
+
+.completion p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(100%, 33rem) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(0rem, 2vw, 1.25rem);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.completion p::before,
+.completion p::after {
+  border-top: 1px solid #c8d3c9;
+  content: "";
+}
+
+.reactions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+}
+
+.reactions button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid #a6b8ae;
+  border-radius: 50%;
+  background: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.reactions button[aria-pressed="false"] span {
+  filter: grayscale(1);
+}
+
+.reactions button:hover,
+.reactions button[aria-pressed="true"] {
+  border-color: var(--primary-light);
+  background: #e4ede2;
+}
+
+@media (max-width: 620px) {
+  .completion p {
+    display: block;
+  }
+}
+
 @media (max-width: 800px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
