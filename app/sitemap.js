@@ -1,4 +1,4 @@
-import { analyticsPostPath, siteUrl } from "./site-config";
+import { analyticsPostPath, tagManagerPostPath, siteUrl } from "./site-config";
 
 /**
  * Defines the public URLs available for search engines.
@@ -15,6 +15,12 @@ export default function sitemap() {
     },
     {
       url: `${siteUrl}${analyticsPostPath}`,
+      lastModified: new Date("2026-11-30"),
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
+      url: `${siteUrl}${tagManagerPostPath}`,
       lastModified: new Date("2026-11-30"),
       changeFrequency: "yearly",
       priority: 0.6,

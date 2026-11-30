@@ -1,6 +1,7 @@
 export const siteUrl = "https://ashraful.in";
 export const siteName = "Ashraful Momin";
 export const analyticsPostPath = "/blog/google-analytics-access";
+export const tagManagerPostPath = "/blog/google-tag-manager-access";
 export const siteTitle = "Ashraful Momin | Web Designer & Full Stack Developer";
 export const siteDescription =
   "Ashraful Momin designs and builds fast websites and full-stack software for startups and growing businesses. Turn your next idea into a polished product.";
